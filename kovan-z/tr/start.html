@@ -26,7 +26,7 @@
 <main id="text"><article><h1 id="başlangıç-ajanlarınız-iphoneunuzda">Başlangıç: ajanlarınız iPhone'unuzda</h1>
 <p>Bir kez, yaklaşık on dakika sürer. Sonrasında uygulamayı açmanız yeterli.</p>
 <blockquote>
-<p><strong>Şimdilik Xcode kurulu bir Mac gerekiyor.</strong> Uygulama bugün iPhone'a yalnızca oradan, kabloyla yüklenebiliyor: <a href="develop.html#put-the-app-on-a-phone">nasıl yapılır</a>; bu da birkaç dakika daha ister. Yalnız Linux bilgisayarınız varsa bilgisayar tarafını kurabilirsiniz; telefon, uygulama App Store'a gelene kadar bekler.</p>
+<p><strong>Şimdilik Xcode kurulu bir Mac gerekiyor.</strong> Uygulama bugün iPhone'a yalnızca oradan, kabloyla yüklenebiliyor: <a href="develop.html#uygulamayı-telefona-yükleyin">nasıl yapılır</a>; bu da birkaç dakika daha ister. Yalnızca Linux yüklü bir bilgisayarınız varsa bilgisayar tarafını kurabilirsiniz; telefon, uygulama App Store'a gelene kadar bekler.</p>
 </blockquote>
 <p><strong>Gerekenler</strong></p>
 <ul>
@@ -90,6 +90,13 @@ chmod +x ~/.local/bin/kovan-app
 </code></pre>
 <p>Bu komut birkaç satır yazar, hiçbir şeyi değiştirmez. Satırları bilgisayardaki <code>~/.claude/settings.json</code> dosyasına, orada duranların yanına koyun. Dosyada <code>hooks</code> bölümü zaten varsa yalnız içindeki <code>PermissionRequest</code> bölümünü ekleyin. Bundan sonra başlattığınız Claude Code oturumları telefonda <strong>İzin ver</strong> ve <strong>Reddet</strong> gösterir. Soru bilgisayarda da durur; ilk yanıt geçerlidir.</p>
 <p>Bu ayar olmadan, telefondan da terminalde yanıtlarsınız.</p>
+<h2 id="çalışan-bir-ajana-yazma">Çalışan bir ajana yazma <a class="here" href="#çalışan-bir-ajana-yazma" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Her zamanki gibi yazın. Ajan çalışırken mesajınız sohbette <strong>Hazır olunca gidecek</strong> yazısıyla durur ve ajan işini bitirince kendiliğinden gider. Bilgisayarda değil telefonunuzda bekler; bu yüzden o zamana kadar sohbeti açık tutun. Daha önce sohbetten çıkarsanız bir şey kaybolmaz: döndüğünüzde yazdıklarınız yazı alanında durur, yeniden gönderirsiniz.</p>
+<ul>
+<li><strong>Geri al</strong>, yazdıklarınızı yazı alanına döndürür.</li>
+<li><strong>Şimdi gönder</strong> beklemez. Ajan sözünü yarıda keser ve mesajınızı okur; çalışan bir komut arka planda sürer. Bu düğme Claude Code'da, bilgisayar onun sürümünü tanıyorsa görünür.</li>
+</ul>
+<p>Ajan size bir şey sorarken ona mesaj gitmez. Önce sorusunu yanıtlayın.</p>
 <h2 id="mesajı-sesle-yazma">Mesajı sesle yazma <a class="here" href="#mesajı-sesle-yazma" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Sohbette yazı alanının yanındaki mikrofona dokunun ve konuşun. Sözler siz konuşurken yazı alanına gelir; bitirmek için yeniden dokunun, okuyun ve kendiniz gönderin. Telefon onları uygulamanın dilinde, kendi başına yazıya çevirir. Bunun için o dilde dikte açık olmalıdır: telefonun Ayarlar'ı, Genel, Klavye. <a href="privacy.html#gizlilik">Sesinize ne olur</a></p>
 <h2 id="listeden-komut-seçme">Listeden komut seçme <a class="here" href="#listeden-komut-seçme" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -176,8 +183,8 @@ chmod 600 ~/.config/kovan-app/machines.toml
 <p>Başka bir şey mi oldu? Her iletinin yanıtı <a href="troubleshooting.html">Sorun giderme</a> sayfasında.</p>
 <p>Sonrası: sunucuyu açık tutmak, <a href="mac.html">Mac'te</a> ya da <a href="linux.html">Linux'ta</a> · <a href="pairing.html">eşleştirme sizi nasıl korur</a> · <a href="privacy.html#gizlilik">gizlilik</a></p>
 </article><div class="steps"><a class="next" href="pairing.html"><small>Sonraki</small>Eşleştirme</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/start.md">Bu sayfanın metni GitHub'da</a></p></main>
-<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bilgisayardaki-işi-ajanınız-yapsın">Bilgisayardaki işi ajanınız yapsın</a><a class="h2" href="#1-küçük-sunucuyu-indirin">1. Küçük sunucuyu indirin</a><a class="h2" href="#2-başlatın">2. Başlatın</a><a class="h2" href="#3-kodu-gösterin">3. Kodu gösterin</a><a class="h2" href="#4-okutun">4. Okutun</a><a class="h2" href="#bilgisayar-yeniden-başlayınca">Bilgisayar yeniden başlayınca</a><a class="h2" href="#telefonda-i̇zin-ver-ve-reddet">Telefonda İzin ver ve Reddet</a><a class="h2" href="#mesajı-sesle-yazma">Mesajı sesle yazma</a><a class="h2" href="#listeden-komut-seçme">Listeden komut seçme</a><a class="h2" href="#fotoğraf-ya-da-dosya-gönderme">Fotoğraf ya da dosya gönderme</a><a class="h2" href="#ajanınızdan-dosya-alma">Ajanınızdan dosya alma</a><a class="h2" href="#neyin-değiştiğini-görme">Neyin değiştiğini görme</a><a class="h2" href="#hangi-ajanların-işi-bitti">Hangi ajanların işi bitti?</a><a class="h2" href="#evde-ve-dışarıda">Evde ve dışarıda</a><a class="h2" href="#i̇kinci-bilgisayar-kod-okutmadan">İkinci bilgisayar, kod okutmadan</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></aside>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bilgisayardaki-işi-ajanınız-yapsın">Bilgisayardaki işi ajanınız yapsın</a><a class="h2" href="#1-küçük-sunucuyu-indirin">1. Küçük sunucuyu indirin</a><a class="h2" href="#2-başlatın">2. Başlatın</a><a class="h2" href="#3-kodu-gösterin">3. Kodu gösterin</a><a class="h2" href="#4-okutun">4. Okutun</a><a class="h2" href="#bilgisayar-yeniden-başlayınca">Bilgisayar yeniden başlayınca</a><a class="h2" href="#telefonda-i̇zin-ver-ve-reddet">Telefonda İzin ver ve Reddet</a><a class="h2" href="#çalışan-bir-ajana-yazma">Çalışan bir ajana yazma</a><a class="h2" href="#mesajı-sesle-yazma">Mesajı sesle yazma</a><a class="h2" href="#listeden-komut-seçme">Listeden komut seçme</a><a class="h2" href="#fotoğraf-ya-da-dosya-gönderme">Fotoğraf ya da dosya gönderme</a><a class="h2" href="#ajanınızdan-dosya-alma">Ajanınızdan dosya alma</a><a class="h2" href="#neyin-değiştiğini-görme">Neyin değiştiğini görme</a><a class="h2" href="#hangi-ajanların-işi-bitti">Hangi ajanların işi bitti?</a><a class="h2" href="#evde-ve-dışarıda">Evde ve dışarıda</a><a class="h2" href="#i̇kinci-bilgisayar-kod-okutmadan">İkinci bilgisayar, kod okutmadan</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

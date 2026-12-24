@@ -20,7 +20,7 @@ import graph
 
 HERE = Path(__file__).parent
 OUT = HERE.parent / "kovan-z"
-KEPT = {"gizlilik.html"}   # written by hand, linked from the stores
+KEPT = {"gizlilik.html"}   # linked from the stores; privacy.py makes it
 ALLOWED = {"details", "summary", "br", "kbd"}
 e = html.escape
 
