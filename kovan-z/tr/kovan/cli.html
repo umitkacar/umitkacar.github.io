@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<title>CLI reference · KOVAN</title>
-<meta name="description" content="CLI reference">
+<title>Komut başvurusu · KOVAN</title>
+<meta name="description" content="Komut başvurusu">
 <link rel="alternate" hreflang="en" href="../../en/kovan/cli.html">
 <link rel="icon" href="../../look/logo.png">
 <link rel="stylesheet" href="../../look/site.css">
@@ -22,409 +22,399 @@
 <a class="lang" href="../../en/kovan/cli.html" lang="en" hreflang="en">English</a>
 </header>
 <div class="all">
-<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html" aria-current=page><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
-<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
-<h1 id="cli-reference">CLI reference</h1>
-<p>This page covers every verb that <code>kovan --help</code> lists for 0.9.0-alpha.8, the subcommand help screens (<code>kovan flow --help</code>, <code>kovan inbox --help</code>, <code>kovan review --help</code>) and the internal verbs KOVAN starts for itself. Field-by-field JSON schemas are in <a href="../kovan/json-api.html">json-api.md</a>. How the processes fit together is in <a href="../kovan/architecture.html">architecture.md</a>.</p>
-<p>Notation: brackets mark optional parts and <code>A | B</code> means one of the two. Uppercase words are placeholders. <code>%ID</code> is a tmux pane ID such as <code>%5</code>.</p>
-<h2 id="global-form">Global form <a class="here" href="#global-form" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>For a read-only provider snapshot, pipe <code>claude agents --json</code> to
-<code>kovan observe claude</code>, or send one App Server notification to
-<code>kovan observe codex</code>. Add <code>--v2</code> before the provider for a normalized view.
-<code>kovan observe --catalog</code> lists public states and their evidence requirements.
-<code>kovan observe --replay claude|codex</code> checks one caller-correlated event history.
-<code>kovan observe --timeline SOURCE</code> reads ordered samples for one subject. Sources
-are <code>kovan</code>, <code>herdr</code>, <code>orca</code>, <code>ruflo</code>, <code>ruflo-task</code> and <code>t3</code>.
-See the <a href="../kovan/agent-state-v2.html">twenty-label trigger map and replay example</a>.</p>
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>KOVAN&#x27;ı denemenin üç yolu</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal rehberi</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Bir görevi istekten incelemeye izleyin</span></a><a href="../kovan/workflows.html"><span>İş tarifleri</span></a><a href="../kovan/workspace-recovery.html"><span>Görev başlatma ve çalışma alanını kurtarma</span></a><a href="../kovan/live-events.html"><span>Claude Code ve Codex&#x27;in canlı olayları</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 ön yüzü</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html" aria-current=page><span>Komut başvurusu</span></a><a href="../kovan/settings.html"><span>Ayarlar</span></a><a href="../kovan/json-api.html"><span>Otomasyon için JSON arayüzleri</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.tr.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/README.md">Belgeler</a> / <a href="../kovan/cli.html">English</a></p>
+<h1 id="komut-başvurusu">Komut başvurusu</h1>
+<p>Bu sayfa, 0.9.0-alpha.8 sürümünde <code>kovan --help</code> ile listelenen her komutu, alt komutların yardım ekranlarını (<code>kovan flow --help</code>, <code>kovan inbox --help</code>, <code>kovan review --help</code>) ve KOVAN'ın kendisi için başlattığı iç komutları anlatır. JSON alanlarının tek tek açıklaması <a href="../kovan/json-api.html">json-api.md</a>, süreçlerin birbirine nasıl bağlandığı <a href="../kovan/architecture.html">architecture.md (İngilizce)</a> sayfasındadır.</p>
+<p>Yazım: köşeli ayraç isteğe bağlı bölümü, <code>A | B</code> ikisinden birini gösterir. Büyük harfli sözcüklerin yerine kendi değerinizi yazarsınız. <code>%ID</code>, <code>%5</code> gibi bir tmux panel kimliğidir. Kutulardaki yardım metinleri ve hata iletileri, programın İngilizce yazdığı biçimdedir.</p>
+<h2 id="genel-biçim">Genel biçim <a class="here" href="#genel-biçim" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bir ajan programının yalnızca okunan görüntüsü için <code>claude agents --json</code> çıktısını <code>kovan observe claude</code> komutuna bağlayın ya da tek bir App Server bildirimini <code>kovan observe codex</code> komutuna gönderin. Ortak biçim için programın adından önce <code>--v2</code> ekleyin. <code>kovan observe --catalog</code>, herkese açık durumları ve istedikleri kanıtı listeler. <code>kovan observe --replay claude|codex</code>, çağıranın bağladığı tek bir olay geçmişini denetler. <code>kovan observe --timeline SOURCE</code>, tek bir konunun sıralı örneklerini okur; kaynaklar <code>kovan</code>, <code>herdr</code>, <code>orca</code>, <code>ruflo</code>, <code>ruflo-task</code> ve <code>t3</code>. Bkz. <a href="../kovan/agent-state-v2.html">yirmi etiketin haritası ve yeniden oynatma örneği (İngilizce)</a>.</p>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] VERB [ARGS...]
 </code></pre>
-<p>The order is fixed: the server selector comes first, then <code>-t</code>, then the verb. An option placed anywhere else is read as an ordinary argument and usually ends in the usage error.</p>
+<p>Sıra sabittir: önce sunucu seçimi, sonra <code>-t</code>, sonra komut. Başka bir yere yazılan seçenek sıradan bir değer olarak okunur ve çoğu zaman kullanım hatasıyla biter.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Option</th>
-<th>Meaning</th>
+<th>Seçenek</th>
+<th>Anlamı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Option"><code>-L NAME</code></td>
-<td data-label="Meaning">Use the named tmux server <code>NAME</code> through KOVAN's bundled tmux core.</td>
+<td data-label="Seçenek"><code>-L NAME</code></td>
+<td data-label="Anlamı">KOVAN'ın kendi tmux çekirdeğiyle, <code>NAME</code> adlı tmux sunucusunu kullanır.</td>
 </tr>
 <tr>
-<td data-label="Option"><code>-S SOCKET</code></td>
-<td data-label="Meaning">Use the tmux server at socket path <code>SOCKET</code>. The path must be absolute, its directory must belong to you without group or other write access, and an existing socket must be owned by you. A path that does not exist yet is accepted (first start, offline <code>history</code>).</td>
+<td data-label="Seçenek"><code>-S SOCKET</code></td>
+<td data-label="Anlamı"><code>SOCKET</code> yolundaki tmux sunucusunu kullanır. Yol tam olmalı, klasörü size ait olmalı ve grup ya da başkaları için yazma izni bulunmamalı; var olan soket de sizin olmalıdır. Henüz olmayan bir yol kabul edilir (ilk başlatma, çevrimdışı <code>history</code>).</td>
 </tr>
 <tr>
-<td data-label="Option"><code>-t SESSION</code></td>
-<td data-label="Meaning">Select one session by its exact name. Accepted before <code>list</code>, <code>preview</code>, <code>open</code>, <code>next</code>, <code>desk</code>, <code>board</code>, <code>task</code>, <code>lane</code>, <code>wait</code>, <code>inbox</code>, <code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>save-workspace</code> and <code>history</code>.</td>
+<td data-label="Seçenek"><code>-t SESSION</code></td>
+<td data-label="Anlamı">Tek bir oturumu tam adıyla seçer. <code>list</code>, <code>preview</code>, <code>open</code>, <code>next</code>, <code>desk</code>, <code>board</code>, <code>task</code>, <code>lane</code>, <code>wait</code>, <code>inbox</code>, <code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>save-workspace</code> ve <code>history</code> komutlarından önce kabul edilir.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Session names, host labels, project names, worker names, skills, task IDs and request IDs share one rule: 1–48 ASCII letters, digits, <code>_</code> or <code>-</code>, not starting with <code>-</code>.
-How <code>-t</code> is resolved: for <code>wait</code> and <code>history</code> KOVAN targets the exact name (<code>=NAME:</code>) without a lookup. For every other verb it lists the sessions on the selected server and fails with <code>target session not found</code> when no session has that exact name.
-Without <code>-L</code> or <code>-S</code>, a command run inside tmux anchors to the calling pane (<code>$TMUX_PANE</code>). Outside tmux it talks to the tmux core's default server.
-KOVAN never looks up <code>tmux</code> on <code>PATH</code>. Every query runs the core with <code>-u</code>, so tmux output is UTF-8 regardless of the locale. It runs the tmux core installed beside the executable (<code>../lib/kovan/tmux</code> for an installed <code>bin/kovan</code>, otherwise <code>core/tmux</code> next to or above the executable).</p>
-<h3 id="exit-status">Exit status <a class="here" href="#exit-status" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Oturum adları, bilgisayar etiketleri, proje adları, çalışan adları, beceriler, görev ve istek kimlikleri aynı kurala uyar: 1–48 ASCII harf, rakam, <code>_</code> ya da <code>-</code>; <code>-</code> ile başlayamaz.</p>
+<p><code>-t</code> nasıl çözülür: <code>wait</code> ve <code>history</code> için KOVAN, aramadan doğrudan tam adı (<code>=NAME:</code>) hedefler. Öteki bütün komutlarda seçilen sunucudaki oturumları listeler ve tam o adda bir oturum yoksa <code>target session not found</code> ile biter.</p>
+<p><code>-L</code> ya da <code>-S</code> olmadan, tmux içinde çalıştırılan komut kendisini çağıran panele (<code>$TMUX_PANE</code>) bağlanır. tmux dışında, çekirdeğin varsayılan sunucusuyla konuşur.</p>
+<p>KOVAN, <code>PATH</code> üzerinde <code>tmux</code> aramaz. Her sorgu çekirdeği <code>-u</code> ile çalıştırır; bu yüzden tmux çıktısı dil ayarından bağımsız olarak UTF-8'dir. Kullandığı çekirdek, programın yanına kurulmuş olandır (<code>bin/kovan</code> için <code>../lib/kovan/tmux</code>, değilse programın yanındaki ya da üstündeki <code>core/tmux</code>).</p>
+<h3 id="çıkış-kodları">Çıkış kodları <a class="here" href="#çıkış-kodları" aria-hidden="true" tabindex="-1">#</a></h3>
 <div class="table"><table>
 <thead>
 <tr>
-<th style="text-align:right">Status</th>
-<th>Meaning</th>
+<th style="text-align:right">Kod</th>
+<th>Anlamı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:right" data-label="Status">0</td>
-<td data-label="Meaning">Success.</td>
+<td style="text-align:right" data-label="Kod">0</td>
+<td data-label="Anlamı">Başarılı.</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Status">1</td>
-<td data-label="Meaning">Any error. The message goes to stderr as <code>kovan: MESSAGE</code>. An unknown verb is named, with the nearest one if there is one. A wrong argument shape prints the usage of that verb. Neither prints the whole help.</td>
+<td style="text-align:right" data-label="Kod">1</td>
+<td data-label="Anlamı">Herhangi bir hata. İleti standart hataya <code>kovan: MESSAGE</code> olarak yazılır. Bilinmeyen komut adıyla söylenir; yakın bir komut varsa o da yazılır. Yanlış biçimde verilen değerler, o komutun kullanımını yazdırır. İkisi de yardımın tamamını yazmaz.</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Status">124</td>
-<td data-label="Meaning"><code>wait</code> and <code>launch --wait</code>: the time budget ran out before a requested state was observed.</td>
+<td style="text-align:right" data-label="Kod">124</td>
+<td data-label="Anlamı"><code>wait</code> ve <code>launch --wait</code>: istenen durum görülmeden süre doldu.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Some commands print a complete report <em>and then</em> exit 1 to signal that the report is partial: <code>inbox</code> (incomplete), <code>machines</code> (a machine unavailable) and <code>fleet</code> (an incomplete snapshot). Always read the exit status before trusting the payload.</p>
-<p>Every tmux query has a hard 3-second deadline. A slow server makes the command fail with <code>tmux client timed out</code>.</p>
-<h2 id="command-index">Command index <a class="here" href="#command-index" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bazı komutlar eksiksiz bir rapor yazar <em>ve ardından</em>, raporun bir bölümünün eksik olduğunu bildirmek için 1 ile biter: <code>inbox</code> (eksik), <code>machines</code> (bir bilgisayara ulaşılamadı) ve <code>fleet</code> (eksik bir anlık görüntü). İçeriğe güvenmeden önce her zaman çıkış koduna bakın.</p>
+<p>Her tmux sorgusunun 3 saniyelik kesin bir sınırı vardır. Yavaş bir sunucuda komut <code>tmux client timed out</code> ile biter.</p>
+<h2 id="komut-dizini">Komut dizini <a class="here" href="#komut-dizini" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Verb</th>
-<th>Purpose</th>
-<th>Machine-readable output</th>
+<th>Komut</th>
+<th>Ne için?</th>
+<th>Programların okuyacağı çıktı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Verb"><em>(none)</em></td>
-<td data-label="Purpose">Home outside tmux, sidebar inside tmux</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><em>(yok)</em></td>
+<td data-label="Ne için?">tmux dışında Home, içinde kenar çubuğu</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>home</code></td>
-<td data-label="Purpose">Workspace picker</td>
-<td data-label="Machine-readable output"><code>home --groups FILE --json</code></td>
+<td data-label="Komut"><code>home</code></td>
+<td data-label="Ne için?">Çalışma alanı seçici</td>
+<td data-label="Programların okuyacağı çıktı"><code>home --groups FILE --json</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>desk</code></td>
-<td data-label="Purpose">Monitor without attaching. Use <code>--interactive</code> on personal servers for a live terminal</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>desk</code></td>
+<td data-label="Ne için?">Bağlanmadan izleme. Kişisel sunucuda canlı terminal için <code>--interactive</code></td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>desk --machines</code></td>
-<td data-label="Purpose">Rail across configured machines</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>desk --machines</code></td>
+<td data-label="Ne için?">Ayarlanmış bilgisayarlar için tek liste</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>start</code>, <code>demo</code></td>
-<td data-label="Purpose">Create or resume a managed session</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>start</code>, <code>demo</code></td>
+<td data-label="Ne için?">Yönetilen bir oturum oluşturma ya da sürdürme</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>open</code>, <code>next</code></td>
-<td data-label="Purpose">Add a sidebar, focus the next pane needing attention</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>open</code>, <code>next</code></td>
+<td data-label="Ne için?">Kenar çubuğu ekleme, ilgi bekleyen bir sonraki panele geçme</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>list</code></td>
-<td data-label="Purpose">Panes of one session</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>list</code></td>
+<td data-label="Ne için?">Tek bir oturumun panelleri</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>snapshot</code></td>
-<td data-label="Purpose">Identity, state, reason and read time of every pane of a server</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>snapshot</code></td>
+<td data-label="Ne için?">Bir sunucudaki her panelin kimliği, durumu, nedeni ve okunma zamanı</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>timeline</code></td>
-<td data-label="Purpose">What one agent did since it began, from its own hooks</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>timeline</code></td>
+<td data-label="Ne için?">Bir ajanın başladığından beri yaptıkları, kendi kancalarından</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>question</code></td>
-<td data-label="Purpose">What one agent asks right now, as it stands on its screen</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>question</code></td>
+<td data-label="Ne için?">Bir ajanın şu anda sorduğu, ekranında durduğu gibi</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>preview</code></td>
-<td data-label="Purpose">Read the end of one pane</td>
-<td data-label="Machine-readable output"><code>--json</code> required</td>
+<td data-label="Komut"><code>preview</code></td>
+<td data-label="Ne için?">Bir panelin son satırlarını okuma</td>
+<td data-label="Programların okuyacağı çıktı"><code>--json</code> zorunlu</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>classify</code></td>
-<td data-label="Purpose">Classify a screen read from stdin, or take the question from it</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>classify</code></td>
+<td data-label="Ne için?">Standart girdiden okunan ekranı sınıflandırma ya da içindeki soruyu alma</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>report</code></td>
-<td data-label="Purpose">Publish a 30-second status for the calling pane</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>report</code></td>
+<td data-label="Ne için?">Çağıran panel için 30 saniyelik durum bildirme</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>board</code>, <code>task</code>, <code>lane</code></td>
-<td data-label="Purpose">Local task board and pane metadata</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>board</code>, <code>task</code>, <code>lane</code></td>
+<td data-label="Ne için?">Yerel görev panosu ve panel bilgileri</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>wait</code></td>
-<td data-label="Purpose">Wait for a pane state</td>
-<td data-label="Machine-readable output"><code>--json</code></td>
+<td data-label="Komut"><code>wait</code></td>
+<td data-label="Ne için?">Bir panelin durumunu bekleme</td>
+<td data-label="Programların okuyacağı çıktı"><code>--json</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>inbox</code></td>
-<td data-label="Purpose">Attention items and pending handoffs (<code>--stale</code> for handoffs pending four hours or more)</td>
-<td data-label="Machine-readable output"><code>--json</code></td>
+<td data-label="Komut"><code>inbox</code></td>
+<td data-label="Ne için?">İlgi bekleyenler ve bekleyen devirler (dört saat ve daha eski devirler için <code>--stale</code>)</td>
+<td data-label="Programların okuyacağı çıktı"><code>--json</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>history</code></td>
-<td data-label="Purpose">Local handoff journal</td>
-<td data-label="Machine-readable output"><code>--json</code></td>
+<td data-label="Komut"><code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>history</code></td>
+<td data-label="Ne için?">Yerel devir defteri</td>
+<td data-label="Programların okuyacağı çıktı"><code>--json</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>fleet</code></td>
-<td data-label="Purpose">Combine saved inbox snapshots</td>
-<td data-label="Machine-readable output">text or <code>--html</code></td>
+<td data-label="Komut"><code>fleet</code></td>
+<td data-label="Ne için?">Kaydedilmiş gelen kutularını birleştirme</td>
+<td data-label="Programların okuyacağı çıktı">metin ya da <code>--html</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machines</code>, <code>roster</code></td>
-<td data-label="Purpose">Live inventory of configured machines, optional roster (<code>--local</code> adds unregistered local agent windows)</td>
-<td data-label="Machine-readable output"><code>--json</code></td>
+<td data-label="Komut"><code>machines</code>, <code>roster</code></td>
+<td data-label="Ne için?">Ayarlanmış bilgisayarların canlı listesi, isteğe bağlı kadro (<code>--local</code> kayıtsız yerel ajan pencerelerini ekler)</td>
+<td data-label="Programların okuyacağı çıktı"><code>--json</code></td>
 </tr>
 <tr>
-<td data-label="Verb"><code>transfer</code></td>
-<td data-label="Purpose">Propose a task across machines</td>
-<td data-label="Machine-readable output">always JSON</td>
+<td data-label="Komut"><code>transfer</code></td>
+<td data-label="Ne için?">Bilgisayarlar arasında görev önerme</td>
+<td data-label="Programların okuyacağı çıktı">her zaman JSON</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>flow</code></td>
-<td data-label="Purpose">Personal task queue</td>
-<td data-label="Machine-readable output">JSON (except <code>desk</code>, <code>watch</code>, <code>serve</code>)</td>
+<td data-label="Komut"><code>flow</code></td>
+<td data-label="Ne için?">Kişisel görev kuyruğu</td>
+<td data-label="Programların okuyacağı çıktı">JSON (<code>desk</code>, <code>watch</code>, <code>serve</code> dışında)</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>review</code>, <code>browse</code>, <code>remote</code></td>
-<td data-label="Purpose">Optional git/GitHub, WebKit and SSH helpers</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>review</code>, <code>browse</code>, <code>remote</code></td>
+<td data-label="Ne için?">İsteğe bağlı git/GitHub, WebKit ve SSH yardımcıları</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>--version</code>, <code>-V</code>, <code>--help</code>, <code>-h</code>, <code>help</code></td>
-<td data-label="Purpose">Version and help</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>--version</code>, <code>-V</code>, <code>--help</code>, <code>-h</code>, <code>help</code></td>
+<td data-label="Ne için?">Sürüm ve yardım</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>COMMAND --help</code>, <code>COMMAND -h</code></td>
-<td data-label="Purpose">That command's usage lines from the global help, exit 0. <code>demo</code>, <code>inbox</code>, <code>flow</code>, <code>machines</code>, <code>review</code> and <code>doctor</code> print their own help</td>
-<td data-label="Machine-readable output">—</td>
+<td data-label="Komut"><code>COMMAND --help</code>, <code>COMMAND -h</code></td>
+<td data-label="Ne için?">O komutun genel yardımdaki kullanım satırları, kod 0. <code>demo</code>, <code>inbox</code>, <code>flow</code>, <code>machines</code>, <code>review</code> ve <code>doctor</code> kendi yardımlarını yazar</td>
+<td data-label="Programların okuyacağı çıktı">—</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="sessions-and-navigation">Sessions and navigation <a class="here" href="#sessions-and-navigation" aria-hidden="true" tabindex="-1">#</a></h2>
-<h3 id="kovan-no-verb"><code>kovan</code> (no verb) <a class="here" href="#kovan-no-verb" aria-hidden="true" tabindex="-1">#</a></h3>
+<h2 id="oturumlar-ve-gezinme">Oturumlar ve gezinme <a class="here" href="#oturumlar-ve-gezinme" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="kovan-komutsuz"><code>kovan</code> (komutsuz) <a class="here" href="#kovan-komutsuz" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan
 kovan -L NAME | -S SOCKET
 </code></pre>
 <ul>
-<li>Inside tmux (with <code>$TMUX_PANE</code> set and no <code>-L</code>/<code>-S</code>): same as <code>open</code>.</li>
-<li>Outside tmux, no server option: same as <code>home</code>.</li>
-<li>With <code>-L</code> or <code>-S</code> and no verb: same as <code>start</code> (session <code>main</code>, attached).</li>
+<li>tmux içinde (<code>$TMUX_PANE</code> varsa ve <code>-L</code>/<code>-S</code> yoksa): <code>open</code> ile aynı.</li>
+<li>tmux dışında, sunucu seçeneği yoksa: <code>home</code> ile aynı.</li>
+<li><code>-L</code> ya da <code>-S</code> ile, komut yoksa: <code>start</code> ile aynı (<code>main</code> oturumu, bağlanarak).</li>
 </ul>
-<p>Example: <code>kovan</code></p>
+<p>Örnek: <code>kovan</code></p>
 <h3 id="home"><code>home</code> <a class="here" href="#home" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan home
 kovan [-L NAME | -S SOCKET] home --groups FILE [--json]
 </code></pre>
-<p>An interactive picker of local sessions and panes with previews. Home opens a monitor for shared servers at any width. The <code>kovan</code> and <code>kovan-demo</code> servers open directly for typing unless an activity feed manages their socket.</p>
-<p><code>--groups FILE</code> is a TOML file of at most 256 KiB:</p>
+<p>Yerel oturumlar ve paneller için önizlemeli, etkileşimli seçici. Home, paylaşılan sunucular için her genişlikte izleme görünümü açar. <code>kovan</code> ve <code>kovan-demo</code> sunucuları, soketlerini bir etkinlik dosyası yönetmiyorsa doğrudan yazmaya açılır.</p>
+<p><code>--groups FILE</code>, en çok 256 KiB'lik bir TOML dosyasıdır:</p>
 <pre><code class="language-toml">[[group]]
-name = &quot;Docs&quot;          # distinct, non-empty, no control characters
-session = &quot;studio&quot;     # exact tmux session name
-windows = [&quot;docs&quot;]     # optional; window names in display order
+name = &quot;Belgeler&quot;      # benzersiz, dolu, denetim karakteri içermez
+session = &quot;studio&quot;     # tmux oturumunun tam adı
+windows = [&quot;docs&quot;]     # isteğe bağlı; gösterim sırasıyla pencere adları
 </code></pre>
-<p>Panes not claimed by a group are listed afterwards under their session name.
-<code>--json</code> prints the grouped inventory once and exits: an array of <code>{group, session, panes, unavailable}</code> where each pane uses the <code>list</code> schema. The flag must come last.</p>
-<p>Example: <code>kovan home --groups workspaces.toml --json</code></p>
+<p>Bir grubun almadığı paneller sonda, kendi oturum adlarının altında listelenir.</p>
+<p><code>--json</code>, gruplanmış listeyi bir kez yazıp çıkar: <code>{group, session, panes, unavailable}</code> nesnelerinden oluşan bir dizi; her panel <code>list</code> biçimindedir. Bu seçenek en sonda olmalıdır.</p>
+<p>Örnek: <code>kovan home --groups workspaces.toml --json</code></p>
 <h3 id="desk"><code>desk</code> <a class="here" href="#desk" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] desk [--groups FILE]
 kovan [-L NAME | -S SOCKET] [-t SESSION] desk --interactive [--groups FILE]
 kovan -S SOCKET desk --groups FILE --monitor
 </code></pre>
-<p>Run outside tmux. The default source is the <code>default</code> server. With <code>-t</code>, the chosen session supplies the starting pane for interactive mode.</p>
+<p>tmux dışında çalıştırın. Varsayılan kaynak <code>default</code> sunucusudur. <code>-t</code> verilirse etkileşimli kipte başlangıç paneli o oturumdan gelir.</p>
 <ul>
-<li><strong>Default monitor.</strong> No client attaches to the source. Search with <strong>/</strong> and exit with <strong>q</strong>. <strong>Enter</strong> never sends input.</li>
-<li><strong>Interactive layout.</strong> Allow at least 60 columns. <strong>F9</strong> focuses the rail and <strong>F10</strong> returns to the terminal.</li>
-<li><strong><code>--interactive</code></strong> attaches a normal read-write client, still with <code>ignore-size</code>. It is refused with <code>Managed desks are read-only. Use the authorized input client.</code> when an <a href="#activity-and-the-read-only-desk">activity feed</a> manages the source socket. Use it only on a personal server.</li>
-<li><strong><code>--monitor</code></strong> needs <code>-S</code> and <code>--groups</code>, and always shows only the rail. It never attaches, needs no 60 columns and takes no desk lock.</li>
+<li><strong>Varsayılan izleme.</strong> Kaynağa hiçbir istemci bağlanmaz. <strong>/</strong> ile arayın, <strong>q</strong> ile çıkın. <strong>Enter</strong> hiçbir zaman girdi göndermez.</li>
+<li><strong>Etkileşimli düzen.</strong> En az 60 sütun bırakın. <strong>F9</strong> listeye, <strong>F10</strong> terminale geçer.</li>
+<li><strong><code>--interactive</code></strong>, okuyup yazabilen sıradan bir istemci bağlar; yine <code>ignore-size</code> ile. Kaynak soketi bir <a href="#etkinlik-ve-yalnızca-okunan-masa">etkinlik dosyası</a> yönetiyorsa <code>Managed desks are read-only. Use the authorized input client.</code> ile reddedilir. Yalnızca kişisel bir sunucuda kullanın.</li>
+<li><strong><code>--monitor</code></strong>, <code>-S</code> ve <code>--groups</code> ister ve her zaman yalnızca listeyi gösterir. Hiçbir zaman bağlanmaz, 60 sütun istemez ve masa kilidi almaz.</li>
 </ul>
-<p>One desk per tmux server and user: a lock directory <code>$XDG_RUNTIME_DIR/kovan/desk-PID</code> (or <code>~/.cache/kovan/desk-PID</code>, where PID is the source server's PID) is held while a desk runs. A second desk fails with <code>A KOVAN desk is already open for this server</code>.
-<strong>Window title.</strong> The interactive and operator layouts set the terminal's window title to <code>KOVAN • Desk — GROUP / PANE</code>, naming the pane shown on the right. It follows the rail selection and any other switch of the source client. Group and pane names are reduced to printable text and to 40 characters each. The pane's own title is never passed through. The title the terminal had before is restored when the desk closes, on terminals with a title stack. The rail-only monitor sets no title.</p>
-<p><strong><code>KOVAN_DESK_TITLE</code>.</strong> The part before <code>—</code> is a stable prefix, <code>KOVAN • Desk</code> by default. Set the environment variable <code>KOVAN_DESK_TITLE</code> for the <code>kovan desk</code> process to use another prefix, in both the interactive and the operator layout. The value is reduced to printable text and to 40 characters. An empty value means the default.</p>
-<p>A desk replaces the title its launcher gave the window, for example with <code>gnome-terminal --title</code>. A launcher that finds an open desk by window title, to raise it instead of starting a second one, must therefore pass the text it matches as <code>KOVAN_DESK_TITLE</code>. Otherwise the window is renamed to <code>KOVAN • Desk — …</code>, the match fails and a second launch is attempted. Match the prefix only, since the pane part changes.</p>
-<p>This raises the open desk, or starts one under the same name:</p>
+<p>Bir tmux sunucusu ve kullanıcı için tek masa olur: masa çalışırken <code>$XDG_RUNTIME_DIR/kovan/desk-PID</code> (ya da <code>~/.cache/kovan/desk-PID</code>; PID, kaynak sunucununkidir) kilit klasörü tutulur. İkinci bir masa <code>A KOVAN desk is already open for this server</code> ile biter.</p>
+<p><strong>Pencere başlığı.</strong> Etkileşimli ve yönetici düzenleri, terminalin pencere başlığını sağda görünen panelin adıyla <code>KOVAN • Desk — GROUP / PANE</code> yapar. Başlık, listedeki seçimi ve kaynak istemcideki başka geçişleri izler. Grup ve panel adları yazdırılabilir metne ve 40'ar karaktere indirilir. Panelin kendi başlığı asla aktarılmaz. Masa kapanınca, başlık yığını olan terminallerde önceki başlık geri gelir. Yalnızca listeyi gösteren izleme görünümü başlık koymaz.</p>
+<p><strong><code>KOVAN_DESK_TITLE</code>.</strong> <code>—</code> işaretinden önceki bölüm sabit bir ön ektir, varsayılanı <code>KOVAN • Desk</code>. Etkileşimli ve yönetici düzenlerinde başka bir ön ek için <code>kovan desk</code> sürecinde <code>KOVAN_DESK_TITLE</code> ortam değişkenini ayarlayın. Değer yazdırılabilir metne ve 40 karaktere indirilir. Boş değer varsayılan demektir.</p>
+<p>Masa, başlatıcısının pencereye verdiği başlığı değiştirir; örneğin <code>gnome-terminal --title</code> ile verileni. Açık bir masayı, ikincisini başlatmak yerine öne getirmek için pencere başlığından arayan bir başlatıcı, aradığı metni bu yüzden <code>KOVAN_DESK_TITLE</code> olarak vermelidir. Yoksa pencerenin adı <code>KOVAN • Desk — …</code> olur, eşleşme tutmaz ve ikinci bir başlatma denenir. Panel bölümü değiştiği için yalnızca ön eki eşleştirin.</p>
+<p>Bu komut açık masayı öne getirir ya da aynı adla bir masa başlatır:</p>
 <pre><code class="language-sh">wmctrl -a 'KOVAN • Teams' ||
     gnome-terminal --title='KOVAN • Teams' -- env KOVAN_DESK_TITLE='KOVAN • Teams' \
         kovan -S /absolute/path/to/your/socket desk --operator --groups teams.toml
 </code></pre>
-<p>Errors: <code>Run desk from a regular terminal outside tmux</code>, <code>Widen terminal to 60 columns for desk</code>, <code>No live pane. Start a shell first.</code>, <code>Exit copy mode first</code>, <code>A KOVAN desk is already open for this server</code>, <code>Managed desks are read-only. Use the authorized input client.</code></p>
-<p>Example: <code>kovan -L kovan -t studio desk --groups workspaces.toml</code></p>
+<p>Hatalar: <code>Run desk from a regular terminal outside tmux</code>, <code>Widen terminal to 60 columns for desk</code>, <code>No live pane. Start a shell first.</code>, <code>Exit copy mode first</code>, <code>A KOVAN desk is already open for this server</code>, <code>Managed desks are read-only. Use the authorized input client.</code></p>
+<p>Örnek: <code>kovan -L kovan -t studio desk --groups workspaces.toml</code></p>
 <h3 id="desk---machines"><code>desk --machines</code> <a class="here" href="#desk---machines" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan desk --machines FILE [--mesh]
 </code></pre>
-<p>One rail across the hosts in a <a href="#machines">machines file</a>. Run outside tmux without <code>-L</code>, <code>-S</code> or <code>-t</code> in a terminal at least 60 columns wide. <code>--mesh</code> appends the read-only <a href="#roster">roster</a>. Each <code>[[machine]]</code> entry defaults to monitoring. Set <code>input = true</code> only for a personal endpoint where you intend to type. Managed endpoints always refuse interactive joins.</p>
-<p>Example: <code>kovan desk --machines machines.toml --mesh</code></p>
+<p>Bir <a href="#machines">makineler dosyasındaki</a> bilgisayarların hepsi için tek liste. tmux dışında, <code>-L</code>, <code>-S</code> ya da <code>-t</code> olmadan, en az 60 sütunluk bir terminalde çalıştırın. <code>--mesh</code>, yalnızca okunan <a href="#roster">kadroyu</a> ekler. Her <code>[[machine]]</code> kaydı başlangıçta yalnızca izler. <code>input = true</code> ayarını yalnızca yazmak istediğiniz kişisel bir bilgisayar için yapın. Yönetilen bilgisayarlar etkileşimli bağlanmayı her zaman reddeder.</p>
+<p>Örnek: <code>kovan desk --machines machines.toml --mesh</code></p>
 <h3 id="start"><code>start</code> <a class="here" href="#start" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>For a prepared prompt use <code>kovan launch AGENT DIR TASK</code> outside tmux. Choose <code>shell</code>, <code>codex</code> or <code>claude</code>. Press Enter at the preview to create a new session. With <code>--wait</code> it also says <a href="../kovan/workspace-recovery.html#know-whether-the-agent-has-begun">whether the agent has begun</a>. To save an existing session use <code>kovan -L SERVER -t SESSION save-workspace NAME</code>. Rebuild it using <code>kovan -L SERVER recover-workspace NAME NEW_SESSION</code>. Both workspace commands also accept <code>-S SOCKET</code> instead of <code>-L SERVER</code>. See <a href="../kovan/workspace-recovery.html">launch and recovery limits</a>.</p>
+<p>Hazır bir görevle başlamak için tmux dışında <code>kovan launch AGENT DIR TASK</code> kullanın. <code>shell</code>, <code>codex</code> ya da <code>claude</code> seçin. Yeni oturumu açmak için önizlemede Enter'a basın. <code>--wait</code> ile <a href="../kovan/workspace-recovery.html#ajanın-başlayıp-başlamadığını-bilin">ajanın başlayıp başlamadığını</a> da söyler. Var olan bir oturumu kaydetmek için <code>kovan -L SERVER -t SESSION save-workspace NAME</code>, yeniden kurmak için <code>kovan -L SERVER recover-workspace NAME NEW_SESSION</code> kullanın. İki komut da <code>-L SERVER</code> yerine <code>-S SOCKET</code> kabul eder. Bkz. <a href="../kovan/workspace-recovery.html">başlatma ve kurtarmanın sınırları</a>.</p>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] start [--detach] [NAME]
 </code></pre>
-<p>Creates or resumes session <code>NAME</code> (default <code>main</code>) and opens a sidebar in its first window.</p>
+<p><code>NAME</code> oturumunu (varsayılan <code>main</code>) oluşturur ya da sürdürür ve ilk penceresinde bir kenar çubuğu açar.</p>
 <ul>
-<li>Without a server option the session lives on the dedicated <code>kovan</code> server, started with an empty configuration (<code>-f /dev/null</code>). With <code>-L</code> or <code>-S</code> it uses that server and its normal configuration. - Refused inside tmux unless a server option is given (<code>already inside tmux; use kovan open in this window</code>).</li>
-<li>Without <code>--detach</code> both stdin and stdout must be terminals. KOVAN then attaches to the session.</li>
-<li>When the last server has gone and the layout of <code>NAME</code> was kept, it <a href="../kovan/workspace-recovery.html#after-a-crash">offers to bring it back</a> first.</li>
-<li>While the current window has a sidebar, the session's status bar names the keys that lead into it, <code>Ctrl-b ←  Sidebar</code>. It shows <code>kovan open  Sidebar</code> while the window has none, whether it was closed or its pane was killed. The hint disappears when a sidebar is back. Resuming with <code>kovan start NAME</code> reopens the sidebar in the current window. It renews the line of an older session only when that is still one that KOVAN wrote itself. A <code>status-right-length</code> you changed is kept. The hint is then added only if that length is at least 48 cells. A sidebar pane that is dead but still on screen does not count as a sidebar.</li>
-<li>A name already used by a session that KOVAN did not create fails with <code>name already in use by an unmanaged session</code>. Resuming a managed session whose panes have all exited adds a new shell pane.
-Output with <code>--detach</code>: <code>KOVAN session NAME ready</code>.</li>
+<li>Sunucu seçeneği yoksa oturum, boş ayarla (<code>-f /dev/null</code>) başlayan ayrı <code>kovan</code> sunucusunda yaşar. <code>-L</code> ya da <code>-S</code> ile o sunucuyu ve onun olağan ayarını kullanır.</li>
+<li>Sunucu seçeneği verilmedikçe tmux içinde reddedilir (<code>already inside tmux; use kovan open in this window</code>).</li>
+<li><code>--detach</code> yoksa standart girdi de çıktı da terminal olmalıdır. KOVAN sonra oturuma bağlanır.</li>
+<li>Son sunucu gitmiş ve <code>NAME</code> düzeni saklanmışsa önce onu <a href="../kovan/workspace-recovery.html#bir-çökmeden-sonra">geri getirmeyi önerir</a>.</li>
+<li>O anki pencerede kenar çubuğu varken oturumun durum satırı oraya götüren tuşları yazar: <code>Ctrl-b ←  Sidebar</code>. Pencerede kenar çubuğu yoksa, ister kapatılmış ister paneli sonlandırılmış olsun, <code>kovan open  Sidebar</code> yazar. Kenar çubuğu gelince ipucu kalkar. <code>kovan start NAME</code> ile sürdürmek, o anki pencerede kenar çubuğunu yeniden açar. Eski bir oturumun satırı ancak hâlâ KOVAN'ın yazdığı satırsa yenilenir. Değiştirdiğiniz <code>status-right-length</code> korunur; ipucu yalnızca bu uzunluk en az 48 hücreyse eklenir. Ölmüş ama ekranda duran bir kenar çubuğu paneli, kenar çubuğu sayılmaz.</li>
+<li>KOVAN'ın oluşturmadığı bir oturumun kullandığı ad <code>name already in use by an unmanaged session</code> ile reddedilir. Bütün panelleri kapanmış yönetilen bir oturumu sürdürmek yeni bir kabuk paneli ekler.</li>
 </ul>
-<p>Example: <code>kovan start --detach studio</code></p>
+<p><code>--detach</code> ile çıktı: <code>KOVAN session NAME ready</code>.</p>
+<p>Örnek: <code>kovan start --detach studio</code></p>
 <h3 id="demo"><code>demo</code> <a class="here" href="#demo" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan demo [--detach]
 kovan demo --help
 </code></pre>
-<p>Starts or repairs the offline demo session <code>demo</code> on the <code>kovan-demo</code> server: three example panes (<code>design-system</code>, <code>api-tests</code>, <code>release-notes</code>) with a sidebar in each window. No network access and no agent is started.
-Example: <code>kovan demo --detach</code></p>
+<p><code>kovan-demo</code> sunucusundaki çevrimdışı <code>demo</code> oturumunu başlatır ya da onarır: üç örnek panel (<code>design-system</code>, <code>api-tests</code>, <code>release-notes</code>) ve her pencerede bir kenar çubuğu. Ağ erişimi yoktur, ajan başlatılmaz.</p>
+<p>Örnek: <code>kovan demo --detach</code></p>
 <h3 id="open"><code>open</code> <a class="here" href="#open" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] open
 </code></pre>
-<p>Adds a sidebar to the left of the current (or targeted) window unless one is already there. Outside tmux, either pass <code>-t</code> or use a server holding exactly one session. Otherwise it fails with <code>use -t SESSION or run kovan open inside tmux</code>. Concurrent launches are serialized by a lock under <code>$XDG_RUNTIME_DIR/kovan</code> (or <code>~/.cache/kovan</code>), with a 4-second wait.
-A closed sidebar is not reopened automatically. Closing it with <strong>q</strong> or <strong>Esc</strong> shows <code>Sidebar closed. Run kovan open to bring it back</code> in the tmux message line of an attached client. A sidebar pane killed from outside cannot show that message. Sessions made by <code>kovan start</code> keep a status bar hint instead.</p>
-<p>Example: <code>kovan -L kovan -t studio open</code></p>
+<p>Yoksa, o anki (ya da hedeflenen) pencerenin soluna bir kenar çubuğu ekler. tmux dışında ya <code>-t</code> verin ya da tek oturumu olan bir sunucu kullanın; yoksa <code>use -t SESSION or run kovan open inside tmux</code> ile biter. Aynı andaki başlatmalar <code>$XDG_RUNTIME_DIR/kovan</code> (ya da <code>~/.cache/kovan</code>) altındaki bir kilitle sıraya girer; en çok 4 saniye beklenir.</p>
+<p>Kapatılan kenar çubuğu kendiliğinden açılmaz. <strong>q</strong> ya da <strong>Esc</strong> ile kapatmak, bağlı bir istemcinin tmux ileti satırında <code>Sidebar closed. Run kovan open to bring it back</code> yazar. Dışarıdan sonlandırılan bir kenar çubuğu bu iletiyi gösteremez. <code>kovan start</code> ile yapılan oturumlar onun yerine durum satırındaki ipucunu tutar.</p>
+<p>Örnek: <code>kovan -L kovan -t studio open</code></p>
 <h3 id="next"><code>next</code> <a class="here" href="#next" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] next
 </code></pre>
-<p>Focuses the next pane after the active one that is <code>blocked</code>. If there is none, it focuses the next pane that is <code>done</code>. Otherwise it prints <code>No other pane needs attention.</code> and exits 0. Focusing changes the selected pane and window. It never types into a pane.
-Example: <code>kovan next</code></p>
+<p>Etkin panelden sonra gelen ve <code>blocked</code> durumunda olan ilk panele geçer. Yoksa <code>done</code> durumundaki bir sonraki panele geçer. O da yoksa <code>No other pane needs attention.</code> yazar ve 0 ile biter. Geçmek, seçili paneli ve pencereyi değiştirir; hiçbir panele yazmaz.</p>
+<p>Örnek: <code>kovan next</code></p>
 <h3 id="list"><code>list</code> <a class="here" href="#list" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] list
 </code></pre>
-<p>Prints the non-sidebar panes of one session as one JSON array (there is no <code>--json</code> flag). Each element: <code>id</code>, <code>name</code>, <code>window</code>, <code>agent</code>, <code>kind</code>, <code>state</code>, <code>detail</code>, <code>active</code>, <code>task</code>, <code>lane</code>, plus the activity fields <code>pane_state</code>, <code>codename</code>, <code>job_count</code>, <code>activity_status</code>, <code>activity_observed_at</code>, <code>state_source</code> and <code>state_reason</code>. See <a href="../kovan/json-api.html#list">json-api.md</a> and <a href="#activity-and-the-read-only-desk">Activity and the read-only desk</a>.</p>
+<p>Tek bir oturumun kenar çubuğu dışındaki panellerini tek bir JSON dizisi olarak yazar (<code>--json</code> seçeneği yoktur). Her öğede <code>id</code>, <code>name</code>, <code>window</code>, <code>agent</code>, <code>kind</code>, <code>state</code>, <code>detail</code>, <code>active</code>, <code>task</code>, <code>lane</code> ve etkinlik alanları <code>pane_state</code>, <code>codename</code>, <code>job_count</code>, <code>activity_status</code>, <code>activity_observed_at</code>, <code>state_source</code>, <code>state_reason</code> bulunur. Bkz. <a href="../kovan/json-api.html#list">json-api.md</a> ve <a href="#etkinlik-ve-yalnızca-okunan-masa">etkinlik ve yalnızca okunan masa</a>.</p>
 <pre><code class="language-sh">$ kovan -L kovan -t studio list
 [{&quot;pane_state&quot;:&quot;unknown&quot;,&quot;codename&quot;:null,&quot;job_count&quot;:null,&quot;activity_status&quot;:&quot;disabled&quot;,&quot;activity_observed_at&quot;:null,&quot;state_source&quot;:&quot;pane&quot;,&quot;state_reason&quot;:&quot;terminal process&quot;,&quot;id&quot;:&quot;%0&quot;,&quot;name&quot;:&quot;bash %0&quot;,&quot;window&quot;:&quot;0 work&quot;,&quot;agent&quot;:null,&quot;kind&quot;:&quot;terminal&quot;,&quot;state&quot;:&quot;unknown&quot;,&quot;detail&quot;:&quot;terminal process&quot;,&quot;active&quot;:true,&quot;task&quot;:&quot;&quot;,&quot;lane&quot;:&quot;&quot;}]
 </code></pre>
 <h3 id="snapshot"><code>snapshot</code> <a class="here" href="#snapshot" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] snapshot [--names] [--clients] [--views] [--operator]
 </code></pre>
-<p>When available, the optional <code>host</code> field helps distinguish machines across connections and server restarts. Operator snapshots include the same hint, even for a grant limited to one session. A missing field means the host is unknown for this reading. It does not indicate a change of machine. Clones can share the KOVAN-specific hint and a remote endpoint can lie. Continue checking SSH host keys.</p>
-<p>Prints one versioned JSON object for the whole server, for a client that draws agent states beside live terminals. Each pane carries its full identity (server, session, window, pane, and the process of the agent), its state with the reason, the time of the read and the age of the evidence, all from one pass. It changes nothing. <code>--names</code> adds the session, window and pane labels, which can hold any text; a task title, report text, command or screen line is never in it. The output is always JSON, <code>--json</code> is accepted. It does not take <code>-t SESSION</code>. A failure exits 1 without JSON. <a href="../kovan/json-api.html#snapshot">Fields</a>
-Use <code>--clients</code> to look up the current pane of an attached terminal by its local tmux client PID. If the client has no matching row, withhold the state until the next successful match. This option does not enable names or authorize input.</p>
-<p>Use <code>--operator</code> where an <a href="../../en/kovan/machines.html#an-operator-desk-across-two-hosts">operator grant</a> limits what a person may see. Only the panes and clients of the granted sessions are in the document, as in <code>operator-inventory</code>. Without a readable private grant for this very socket the command exits 1 and prints nothing.</p>
+<p>Varsa isteğe bağlı <code>host</code> alanı, bağlantılar ve sunucu yeniden başlatmaları arasında bilgisayarları ayırmaya yardım eder. Yönetici görüntüleri de, izin tek oturumla sınırlı olsa bile aynı ipucunu içerir. Alan yoksa bu okuma için bilgisayar bilinmiyordur; bilgisayarın değiştiği anlamına gelmez. Kopyalanmış bilgisayarlar KOVAN'a özgü ipucunu paylaşabilir ve uzak bir uç yalan söyleyebilir. SSH anahtarlarını denetlemeyi sürdürün.</p>
+<p>Canlı terminallerin yanında ajan durumlarını çizen bir istemci için, sunucunun tamamını anlatan sürümlü tek bir JSON nesnesi yazar. Her panel tam kimliğini (sunucu, oturum, pencere, panel ve ajanın süreci), nedeniyle birlikte durumunu, okunma zamanını ve kanıtın yaşını taşır; hepsi tek geçişten gelir. Hiçbir şeyi değiştirmez. <code>--names</code>, içinde her metin bulunabilen oturum, pencere ve panel etiketlerini ekler; görev başlığı, bildirim metni, komut ya da ekran satırı hiçbir zaman yer almaz. Çıktı her zaman JSON'dur, <code>--json</code> de kabul edilir. <code>-t SESSION</code> almaz. Başarısızlıkta JSON yazmadan 1 ile biter. <a href="../kovan/json-api.html#snapshot">Alanlar</a></p>
+<p>Bağlı bir terminalin o anki panelini, yerel tmux istemcisinin PID'siyle bulmak için <code>--clients</code> kullanın. İstemciye uyan satır yoksa bir sonraki eşleşmeye kadar durum göstermeyin. Bu seçenek adları açmaz ve girdiye izin vermez.</p>
+<p>Bir insanın görebileceklerini sınırlayan bir <a href="../../en/kovan/machines.html#an-operator-desk-across-two-hosts">yönetici izni</a> varsa <code>--operator</code> kullanın. Belgede, <code>operator-inventory</code> çıktısındaki gibi yalnızca izin verilen oturumların panelleri ve istemcileri bulunur. Tam bu soket için okunabilir özel bir izin yoksa komut 1 ile biter ve hiçbir şey yazmaz.</p>
 <h3 id="timeline"><code>timeline</code> <a class="here" href="#timeline" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] timeline PIN
 </code></pre>
-<p>Prints what one agent did since it began, as segments with a state, a start and an end. It needs the <a href="../kovan/live-events.html#switch-it-on">hooks</a> of the agent. Without them the whole time is one segment <code>unknown</code>. <code>PIN</code> is <code>SERVER.STARTED.SESSION.WINDOW.PANE.PID</code>, from the <code>pin</code> of <a href="#snapshot"><code>snapshot</code></a>. <a href="../kovan/json-api.html#timeline">Fields</a></p>
+<p>Bir ajanın başladığından beri yaptıklarını; durumu, başlangıcı ve bitişi olan bölümler halinde yazar. Ajanın <a href="../kovan/live-events.html#açın">kancalarını</a> ister. Onlar yoksa bütün süre tek bir <code>unknown</code> bölümüdür. <code>PIN</code>, <a href="#snapshot"><code>snapshot</code></a> çıktısındaki <code>pin</code> alanından gelir: <code>SERVER.STARTED.SESSION.WINDOW.PANE.PID</code>. <a href="../kovan/json-api.html#timeline">Alanlar</a></p>
 <h3 id="question"><code>question</code> <a class="here" href="#question" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] question PIN
 </code></pre>
-<p>Prints the question that Claude Code or Codex shows right now: a permission, a choice or a question at the start, with its command and its choices. It needs no hooks, reads only and has no way to answer. <code>PIN</code> is the same as for <a href="#timeline"><code>timeline</code></a>. Copy mode, a scrolled agent, a screen that could not be read and a pane without a known agent are exit 1 without JSON, because a question can wait there. <a href="../kovan/json-api.html#question">Fields and limits</a></p>
+<p>Claude Code ya da Codex'in şu anda gösterdiği soruyu yazar: bir izin, bir seçim ya da başlangıçtaki bir soru; komutu ve seçenekleriyle birlikte. Kanca istemez, yalnızca okur ve yanıt verme yolu yoktur. <code>PIN</code>, <a href="#timeline"><code>timeline</code></a> için olanın aynısıdır. Kopyalama kipi, kaydırılmış bir ajan, okunamayan bir ekran ve bilinen ajanı olmayan bir panel, JSON yazmadan 1 ile biter; çünkü orada bekleyen bir soru olabilir. <a href="../kovan/json-api.html#question">Alanlar ve sınırlar</a></p>
 <h3 id="preview"><code>preview</code> <a class="here" href="#preview" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] preview %ID --json [--lines N]
 </code></pre>
-<p>Use a pane ID from <a href="#list">list</a>. Read up to 40 logical lines by default, or
-set <code>--lines</code> to an integer from 1 to 500. The preview can include scrollback
-and sensitive terminal output. It leaves focus and copy mode unchanged and
-sends no keys. A missing pane, sidebar or pane outside the selected session
-returns exit 1 without JSON. See <a href="../kovan/json-api.html#preview">the JSON fields</a>.</p>
+<p><a href="#list">list</a> çıktısından bir panel kimliği kullanın. Varsayılan olarak en çok 40 mantıksal satır okunur; <code>--lines</code> ile 1–500 arasında bir sayı verebilirsiniz. Önizleme ekran geçmişini ve hassas terminal çıktısını içerebilir. Odağı ve kopyalama kipini değiştirmez, tuş göndermez. Bulunamayan panel, kenar çubuğu ya da seçilen oturumun dışındaki panel, JSON yazmadan 1 ile biter. Bkz. <a href="../kovan/json-api.html#preview">JSON alanları</a>.</p>
 <h3 id="classify"><code>classify</code> <a class="here" href="#classify" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan classify --agent NAME [--title TITLE]
 kovan classify --agent NAME --question
 </code></pre>
-<p>Reads a visible screen (UTF-8, at most 1 MiB) from stdin and prints <code>{&quot;state&quot;: ..., &quot;detail&quot;: ...}</code> using the bundled detection rules. <code>NAME</code> is an agent name or alias such as <code>claude</code>, <code>codex</code> or <code>gemini</code>. An unknown agent gives <code>unknown</code>/<code>unknown_agent</code>. The option order is fixed.</p>
+<p>Standart girdiden görünen bir ekranı (UTF-8, en çok 1 MiB) okur ve yerleşik algılama kurallarıyla <code>{&quot;state&quot;: ..., &quot;detail&quot;: ...}</code> yazar. <code>NAME</code>; <code>claude</code>, <code>codex</code> ya da <code>gemini</code> gibi bir ajan adı veya kısa adıdır. Bilinmeyen ajan <code>unknown</code>/<code>unknown_agent</code> verir. Seçeneklerin sırası sabittir.</p>
 <pre><code class="language-sh">$ printf 'Allow command?\n' | kovan classify --agent codex
 {&quot;detail&quot;:&quot;live_strong_blocker&quot;,&quot;state&quot;:&quot;blocked&quot;}
 </code></pre>
-<p>With <code>--question</code> it prints the <a href="../kovan/json-api.html#question">question</a> on that screen, or <code>null</code>. An unknown agent, and a screen that shows an older part of the conversation, are exit 1. For Claude Code the screen can hold the attributes of <code>tmux capture-pane -e</code>.</p>
+<p><code>--question</code> ile o ekrandaki <a href="../kovan/json-api.html#question">soruyu</a> ya da <code>null</code> yazar. Bilinmeyen ajan ve konuşmanın eski bir bölümünü gösteren ekran 1 ile biter. Claude Code için ekran, <code>tmux capture-pane -e</code> çıktısındaki biçim bilgilerini içerebilir.</p>
 <h3 id="report"><code>report</code> <a class="here" href="#report" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan report AGENT STATE
 kovan report clear
 </code></pre>
-<p>Run inside the pane being reported, without <code>-L</code>/<code>-S</code> (otherwise: <code>run this command in the relevant tmux pane</code>). <code>AGENT</code> must be a recognized agent name. <code>STATE</code> is <code>working</code>, <code>blocked</code>, <code>idle</code> or <code>done</code>. The report is stored on the pane as <code>@kovan-report</code> = <code>UNIX_MS/AGENT/STATE</code> and is honoured for 30 seconds. <code>clear</code> removes it.
-Example: <code>kovan report codex blocked</code></p>
+<p>Bildirilen panelin içinde, <code>-L</code>/<code>-S</code> olmadan çalıştırın (yoksa: <code>run this command in the relevant tmux pane</code>). <code>AGENT</code> tanınan bir ajan adı olmalıdır. <code>STATE</code>; <code>working</code>, <code>blocked</code>, <code>idle</code> ya da <code>done</code>. Bildirim panelde <code>@kovan-report</code> = <code>UNIX_MS/AGENT/STATE</code> olarak saklanır ve 30 saniye geçerlidir. <code>clear</code> onu kaldırır.</p>
+<p>Örnek: <code>kovan report codex blocked</code></p>
 <h3 id="hook"><code>hook</code> <a class="here" href="#hook" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan hook claude|codex
 kovan hook --print claude|codex
 </code></pre>
-<p>The first form is called by a hook of the agent, inside its pane. It reads one hook document (JSON, at most 4 MiB) from stdin and updates one record on the pane, <code>@kovan-hook</code>. The record holds numbers and fixed words: no prompt, answer, tool name, path or provider ID. An agent waits for its hooks, so the command prints nothing, ends after 200 ms at the latest and exits 0 for each document, also for one it does not know. It records nothing when the agent process of the pane is not one of its own ancestors. Linux only for now.
-<code>--print</code> shows the settings a person would add. It writes nothing. <code>snapshot</code> joins the record with the screen. <a href="../kovan/live-events.html">Live events</a> has the rules, the mapping and what was measured.</p>
-<h2 id="task-board">Task board <a class="here" href="#task-board" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>İlk biçimi, ajanın kancası kendi panelinin içinden çağırır. Standart girdiden tek bir kanca belgesi (JSON, en çok 4 MiB) okur ve paneldeki tek bir kaydı, <code>@kovan-hook</code>, günceller. Kayıtta sayılar ve sabit sözcükler vardır: istek, yanıt, araç adı, yol ya da programa ait kimlik yoktur. Ajan kancalarını beklediği için komut hiçbir şey yazmaz, en geç 200 ms sonra biter ve tanımadığı belgeler için de 0 döner. Panelin ajan süreci kendi üst süreçlerinden biri değilse hiçbir şey kaydetmez.</p>
+<p><code>--print</code>, bir insanın ekleyeceği ayarı gösterir; hiçbir dosyaya yazmaz. <code>snapshot</code> bu kaydı ekranla birleştirir. Kurallar, eşleme ve ölçülenler <a href="../kovan/live-events.html">canlı olaylar</a> sayfasındadır.</p>
+<h2 id="görev-panosu">Görev panosu <a class="here" href="#görev-panosu" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="board"><code>board</code> <a class="here" href="#board" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] board [--print]
 </code></pre>
-<p>Interactive board with lanes todo, doing, review and done. Keys: arrows or <strong>h</strong>/<strong>j</strong>/<strong>k</strong>/<strong>l</strong> to select, <strong>Enter</strong> to focus the pane, <strong>1</strong>–<strong>4</strong> to pin a lane, <strong>0</strong> to return to automatic, <strong>r</strong> to refresh, <strong>q</strong> or <strong>Esc</strong> to quit. <code>--print</code>, or a non-terminal stdin or stdout, prints a plain-text summary instead. Automatic lanes: working → doing, blocked or down → review, done → done, everything else → todo.
-Example: <code>kovan board --print</code></p>
+<p>Yapılacak, yapılıyor, inceleme ve bitti sütunlu etkileşimli pano. Tuşlar: seçmek için oklar ya da <strong>h</strong>/<strong>j</strong>/<strong>k</strong>/<strong>l</strong>, panele geçmek için <strong>Enter</strong>, sütun sabitlemek için <strong>1</strong>–<strong>4</strong>, kendiliğinden yerleşime dönmek için <strong>0</strong>, yenilemek için <strong>r</strong>, çıkmak için <strong>q</strong> ya da <strong>Esc</strong>. <code>--print</code> ya da terminal olmayan bir girdi/çıktı, onun yerine düz metin özet yazar. Kendiliğinden yerleşim: çalışan → yapılıyor, sizi bekleyen ya da kapalı → inceleme, biten → bitti, kalan her şey → yapılacak.</p>
+<p>Örnek: <code>kovan board --print</code></p>
 <h3 id="task"><code>task</code> <a class="here" href="#task" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] task %ID TITLE
 kovan [-L NAME | -S SOCKET] [-t SESSION] task --clear %ID
 </code></pre>
-<p>Sets or removes the pane option <code>@kovan-task</code> on a live pane of the session. <code>TITLE</code>: 1–120 characters, no control characters. Surrounding whitespace is trimmed.
-Example: <code>kovan task %3 &quot;Check the install guide&quot;</code></p>
+<p>Oturumdaki canlı bir panelde <code>@kovan-task</code> seçeneğini yazar ya da kaldırır. <code>TITLE</code>: 1–120 karakter, denetim karakteri yok. Baştaki ve sondaki boşluklar atılır.</p>
+<p>Örnek: <code>kovan task %3 &quot;Kurulum rehberini denetle&quot;</code></p>
 <h3 id="lane"><code>lane</code> <a class="here" href="#lane" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] lane %ID todo|doing|review|done|auto
 </code></pre>
-<p>Pins the board lane (<code>@kovan-lane</code>). <code>auto</code> removes the pin.
-Example: <code>kovan lane %3 review</code></p>
-<h2 id="waiting-and-attention">Waiting and attention <a class="here" href="#waiting-and-attention" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Panodaki sütunu (<code>@kovan-lane</code>) sabitler. <code>auto</code> sabitlemeyi kaldırır.</p>
+<p>Örnek: <code>kovan lane %3 review</code></p>
+<h2 id="bekleme-ve-ilgi">Bekleme ve ilgi <a class="here" href="#bekleme-ve-ilgi" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="wait"><code>wait</code> <a class="here" href="#wait" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] wait %ID --until STATE[,STATE...] [--timeout-ms N] [--json]
 </code></pre>
-<p>Polls one pane every 100 ms until its state is one of the listed states. The flags after <code>%ID</code> may come in any order, but each only once.</p>
+<p>Bir panele, durumu verilenlerden biri olana kadar her 100 ms'de bir bakar. <code>%ID</code> sonrasındaki seçenekler her sırada, ama her biri yalnızca bir kez yazılabilir.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Option</th>
-<th>Meaning</th>
+<th>Seçenek</th>
+<th>Anlamı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Option"><code>--until</code></td>
-<td data-label="Meaning">Required. Distinct comma-separated states from <code>idle</code>, <code>working</code>, <code>background</code>, <code>waiting</code>, <code>blocked</code>, <code>done</code>, <code>down</code>, <code>unknown</code>.</td>
+<td data-label="Seçenek"><code>--until</code></td>
+<td data-label="Anlamı">Zorunlu. Virgülle ayrılmış farklı durumlar: <code>idle</code>, <code>working</code>, <code>background</code>, <code>waiting</code>, <code>blocked</code>, <code>done</code>, <code>down</code>, <code>unknown</code>.</td>
 </tr>
 <tr>
-<td data-label="Option"><code>--timeout-ms N</code></td>
-<td data-label="Meaning">Budget in milliseconds, digits only, default 30000. <code>0</code> times out immediately.</td>
+<td data-label="Seçenek"><code>--timeout-ms N</code></td>
+<td data-label="Anlamı">Milisaniye olarak süre, yalnızca rakam, varsayılan 30000. <code>0</code> hemen süre dolmuş sayılır.</td>
 </tr>
 <tr>
-<td data-label="Option"><code>--json</code></td>
-<td data-label="Meaning">Print a JSON object instead of text.</td>
+<td data-label="Seçenek"><code>--json</code></td>
+<td data-label="Anlamı">Metin yerine JSON nesnesi yazar.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Home and the text output of <code>inbox</code> and <code>wait</code> display <code>NEEDS YOU</code> for <code>blocked</code> and <code>STANDBY</code> for <code>idle</code> (Turkish: <code>SİZİ BEKLİYOR</code> and <code>BEKLEMEDE</code>). A <code>blocked</code> pane reads <code>APPROVAL</code> (<code>ONAY BEKLİYOR</code>) only when the rule that found the question knows it as a permission. Today these are two rules for Claude Code. This includes the last observation in a timeout. Use the original state names for searches, <code>--until</code> and JSON. For automation use <code>--json</code>. Exit codes are unchanged.</p>
-<p>The wait is pinned to the pane's server (PID, start time, session creation time), session, window, pane PID and, on Linux, the process start time. If the pane is replaced, respawned or moved, the wait fails with exit 1. A pane that exits while being watched counts as <code>down</code>. A match is confirmed by a second read before it is reported: the pane must keep the same identity, command, mode, title, window name, session name and output generation, and classify to the same state again. Changes shorter than a poll can be missed.</p>
-<p>The state is the combined state described in <a href="#activity-and-the-read-only-desk">Activity and the read-only desk</a>, so an active background job can make an idle-looking pane <code>working</code>, and an idle pane whose activity evidence is missing or stale reads <code>unknown</code>. An explicit <code>--until unknown</code> can match a live pane whose state cannot be confirmed. A failed capture (<code>snapshot unavailable</code>) never matches, not even <code>--until unknown</code>: the wait keeps polling and, at the deadline, reports that detail. Never treat an <code>unknown</code> match as permission to dispatch work.
-Scope: with <code>-t</code>, that session. Inside tmux without options, the calling pane's session. Otherwise, every session on the server.</p>
+<p>Home ile <code>inbox</code> ve <code>wait</code> komutlarının metin çıktısı <code>blocked</code> için <code>SİZİ BEKLİYOR</code>, <code>idle</code> için <code>BEKLEMEDE</code> yazar. <code>blocked</code> bir panel, ancak soruyu bulan kural onun bir izin olduğunu biliyorsa <code>ONAY BEKLİYOR</code> görünür; bugün bunlar Claude Code için iki kuraldır. Süre dolduğundaki son gözlem de böyledir. Aramalarda, <code>--until</code> seçeneğinde ve JSON'da özgün durum adlarını kullanın. Betiklerde <code>--json</code> kullanın. Çıkış kodları değişmez.</p>
+<p>Bekleme; panelin sunucusuna (PID, başlama zamanı, oturumun oluşturulma zamanı), oturuma, pencereye, panelin PID'sine ve Linux'ta sürecin başlama zamanına bağlıdır. Panel değiştirilir, yeniden başlatılır ya da taşınırsa bekleme 1 ile biter. İzlenirken kapanan panel <code>down</code> sayılır. Eşleşme, bildirilmeden önce ikinci bir okumayla doğrulanır: panel aynı kimliği, komutu, kipi, başlığı, pencere adını, oturum adını ve çıktı sırasını korumalı ve yeniden aynı duruma girmelidir. Bir bakıştan kısa süren değişiklikler kaçabilir.</p>
+<p>Durum, <a href="#etkinlik-ve-yalnızca-okunan-masa">etkinlik ve yalnızca okunan masa</a> bölümündeki birleşik durumdur: arka planda süren bir iş, boşta görünen bir paneli <code>working</code> yapabilir; etkinlik kanıtı eksik ya da eski olan boş bir panel <code>unknown</code> görünür. Açıkça yazılan <code>--until unknown</code>, durumu doğrulanamayan canlı bir panelle eşleşebilir. Okunamayan ekran (<code>snapshot unavailable</code>) hiçbir zaman eşleşmez, <code>--until unknown</code> ile bile: bekleme sürer ve süre dolunca bu ayrıntıyı bildirir. <code>unknown</code> eşleşmesini asla iş verme izni saymayın.</p>
+<p>Kapsam: <code>-t</code> ile o oturum. tmux içinde seçenek yoksa çağıran panelin oturumu. Öteki durumda sunucudaki bütün oturumlar.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th style="text-align:right">Exit</th>
-<th>Output</th>
+<th style="text-align:right">Kod</th>
+<th>Çıktı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:right" data-label="Exit">0</td>
-<td data-label="Output">Text <code>%ID STATE</code> on stdout, or the JSON object.</td>
+<td style="text-align:right" data-label="Kod">0</td>
+<td data-label="Çıktı">Standart çıktıda <code>%ID STATE</code> metni ya da JSON nesnesi.</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Exit">124</td>
-<td data-label="Output">Text <code>%ID timed out (last observation: STATE)</code> on stderr, with <code>, DETAIL</code> when the pane reported one, or the JSON object on stdout.</td>
+<td style="text-align:right" data-label="Kod">124</td>
+<td data-label="Çıktı">Standart hatada <code>%ID timed out (last observation: STATE)</code> metni, panel bildirdiyse <code>, DETAIL</code> ile; ya da standart çıktıda JSON nesnesi.</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Exit">1</td>
-<td data-label="Output">Bad arguments, missing pane, sidebar pane, replaced target. No JSON.</td>
+<td style="text-align:right" data-label="Kod">1</td>
+<td data-label="Çıktı">Hatalı değerler, olmayan panel, kenar çubuğu paneli, değiştirilmiş hedef. JSON yazılmaz.</td>
 </tr>
 </tbody>
 </table></div>
@@ -437,15 +427,15 @@ $ echo $?
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] inbox [--all] [--stale] [--json]
 kovan inbox --help
 </code></pre>
-<p><code>kovan inbox --help</code> prints:</p>
+<p><code>kovan inbox --help</code> şunu yazar:</p>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] inbox [--json] [--all]
 Show blocked panes, exited panes, pending handoffs and completed work.
 Use --all for every session on this socket, or -t SESSION for one session.
 Reading this report leaves focus, tasks and handoff acknowledgements unchanged.
 </code></pre>
-<p>The inbox lists blocked panes first, followed by down panes, handoffs, then completed work, failed turns and unsent input. Within each group it orders items by session and ID. It never includes the draft text, private notes or classification details. <code>--all</code> covers every session on the server and cannot be combined with <code>-t</code>. Each flag may appear once, in any order.
-Every handoff carries its age (<code>age_ms</code>, from creation to capture) and <code>needs_review</code>. A <code>pending</code> handoff needs review after four hours. An <code>assigning</code>, <code>expired</code> or <code>orphaned</code> handoff needs review immediately. <code>--stale</code> keeps only handoffs that need review and drops pane items while preserving the working, idle and unknown counts. It never cancels, accepts or deletes a request. Export without <code>--stale</code> for Fleet.
-Exit 0 when complete. When a session, a pane snapshot or the journal could not be read, the report is still printed with <code>complete: false</code> (text: <code>INCOMPLETE</code> and <code>!</code> lines), then the command exits 1.</p>
+<p>Gelen kutusu önce sizi bekleyen panelleri, sonra kapananları, devirleri, ardından biten işleri, başarısız turları ve gönderilmemiş yazıyı listeler. Her grup içinde oturuma ve kimliğe göre sıralar. Taslağın metnini, özel notları ya da sınıflandırma ayrıntılarını hiçbir zaman içermez. <code>--all</code> sunucudaki bütün oturumları kapsar ve <code>-t</code> ile birlikte kullanılamaz. Her seçenek, sırası önemli olmadan bir kez yazılabilir.</p>
+<p>Her devir yaşını (<code>age_ms</code>, oluşturulmadan okunmaya kadar) ve <code>needs_review</code> bilgisini taşır. <code>pending</code> bir devir dört saat sonra, <code>assigning</code>, <code>expired</code> ya da <code>orphaned</code> bir devir hemen bakılmalıdır. <code>--stale</code> yalnızca bakılması gereken devirleri bırakır ve panel satırlarını çıkarır; çalışan, boşta ve belirsiz sayılarını korur. Hiçbir isteği geri çevirmez, kabul etmez ya da silmez. Fleet için dışa aktarırken <code>--stale</code> kullanmayın.</p>
+<p>Eksiksizse 0 ile biter. Bir oturum, bir panelin görüntüsü ya da defter okunamadıysa rapor yine <code>complete: false</code> ile yazılır (metinde <code>INCOMPLETE</code> ve <code>!</code> satırları), sonra komut 1 ile biter.</p>
 <pre><code class="language-sh">$ kovan -L kovan -t studio inbox
 KOVAN  INBOX   ·   studio   ·   1 item
 PENDING   studio  h1797375551939000001  %0 → %2  ·  verify  ·  0h 0m  ·  Write the CLI reference
@@ -454,110 +444,104 @@ PENDING   studio  h1797375551939000001  %0 → %2  ·  verify  ·  0h 0m  ·  Wr
 <h3 id="fleet"><code>fleet</code> <a class="here" href="#fleet" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan fleet HOST=FILE [HOST=FILE...] [--html]
 </code></pre>
-<p>Combines 1–64 saved <code>inbox --json</code> files offline. <code>HOST</code> follows the session-name rule and must be unique. <code>FILE</code> must be a regular file (not a link) of at most 4 MiB. <code>--html</code> (last) prints a self-contained page with a restrictive Content-Security-Policy. Age is computed from the snapshot's <code>captured_ms</code> and the local clock. Exit 1 when any snapshot has <code>complete: false</code>, after printing.</p>
+<p>Kaydedilmiş 1–64 <code>inbox --json</code> dosyasını çevrimdışı birleştirir. <code>HOST</code> oturum adı kuralına uyar ve benzersiz olmalıdır. <code>FILE</code>, en çok 4 MiB'lik sıradan bir dosya olmalıdır (bağlantı olamaz). Sona yazılan <code>--html</code>, kısıtlayıcı Content-Security-Policy içeren tek başına bir sayfa üretir. Yaş, görüntünün <code>captured_ms</code> alanından ve yerel saatten hesaplanır. Herhangi bir görüntüde <code>complete: false</code> varsa yazdıktan sonra 1 ile biter.</p>
 <pre><code class="language-sh">kovan -L kovan inbox --all --json &gt; studio.json
 kovan fleet studio=studio.json
 </code></pre>
-<p>Each host shows the snapshot scope (<code>all</code> or <code>session</code>). Pending handoffs
-show <code>age_ms</code> and <code>needs_review</code> as recorded at capture time. Missing metadata
-in older snapshots appears as <code>unknown</code>.</p>
-<h2 id="handoff-journal">Handoff journal <a class="here" href="#handoff-journal" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>These commands record task metadata in a private local journal. They never type into a pane. Accepting writes only the <code>@kovan-task</code> pane option. <code>--json</code>, when used, must be the <strong>last</strong> argument. Mutations print the one changed record. <code>history</code> prints an array. The text form prints <code>ID STATE STAGE SESSION FROM → TO TASK</code>, then the note on an indented second line. The state machine is described in <a href="../kovan/architecture.html#handoff-states">architecture.md</a>.</p>
+<p>Her bilgisayar, görüntüsünün kapsamını (<code>all</code> ya da <code>session</code>) gösterir. Bekleyen devirler <code>age_ms</code> ve <code>needs_review</code> bilgisini, alındığı andaki haliyle gösterir. Eski görüntülerde bulunmayan bilgi <code>unknown</code> görünür.</p>
+<h2 id="devir-defteri">Devir defteri <a class="here" href="#devir-defteri" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bu komutlar görev bilgisini özel, yerel bir deftere yazar. Hiçbir zaman bir panele yazmazlar. Kabul yalnızca panelin <code>@kovan-task</code> seçeneğini yazar. <code>--json</code> kullanılırsa <strong>son</strong> değer olmalıdır. Değişiklik yapan komutlar değişen tek kaydı, <code>history</code> bir dizi yazar. Metin biçimi <code>ID STATE STAGE SESSION FROM → TO TASK</code>, ardından girintili ikinci satırda nottur. Durumların geçişi <a href="../kovan/architecture.html#handoff-states">architecture.md (İngilizce)</a> sayfasındadır.</p>
 <h3 id="handoff"><code>handoff</code> <a class="here" href="#handoff" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] handoff %FROM %TO --note TEXT [--stage STAGE] [--json]
 </code></pre>
-<p>Creates a <code>pending</code> record that proposes the source pane's current task title for the destination pane.</p>
+<p>Gönderen panelin o anki görev başlığını alıcı panele öneren <code>pending</code> bir kayıt oluşturur.</p>
 <ul>
-<li><code>%FROM</code> and <code>%TO</code>: distinct live panes of the session, not in copy mode.</li>
-<li>The source must have a task title (1–120 printable characters, not ending in <code>;</code>). The destination must have no task and no other open handoff.</li>
-<li><code>--note</code>: 1–1000 printable characters (no control or bidirectional-override characters).</li>
-<li><code>--stage</code>: <code>discover</code>, <code>build</code> (default), <code>verify</code> or <code>decide</code>.</li>
+<li><code>%FROM</code> ve <code>%TO</code>: oturumdaki iki farklı canlı panel, kopyalama kipinde olmayan.</li>
+<li>Gönderenin bir görev başlığı olmalıdır (1–120 yazdırılabilir karakter, <code>;</code> ile bitmeyen). Alıcının görevi ve açık başka bir devri olmamalıdır.</li>
+<li><code>--note</code>: 1–1000 yazdırılabilir karakter (denetim ya da yazı yönünü değiştiren karakter olmaz).</li>
+<li><code>--stage</code>: <code>discover</code>, <code>build</code> (varsayılan), <code>verify</code> ya da <code>decide</code>.</li>
 </ul>
-<p>Example: <code>kovan -t studio handoff %0 %2 --note &quot;Check flags&quot; --stage verify --json</code></p>
+<p>Örnek: <code>kovan -t studio handoff %0 %2 --note &quot;Seçenekleri denetle&quot; --stage verify --json</code></p>
 <h3 id="accept"><code>accept</code> <a class="here" href="#accept" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] accept ID [--json]
 </code></pre>
-<p>Writes the recorded title to the destination pane and closes the record as <code>accepted</code>, or <code>restored</code> for a record created by <code>restore</code>. Refused when the record is closed, when the destination pane, window, server or process changed, or when the pane already has a different title. The intent (<code>assigning</code>) is saved before the pane is written, so an interrupted accept can be repeated safely.
-Example: <code>kovan -t studio accept h1797375551939000001</code></p>
+<p>Kayıtlı başlığı alıcı panele yazar ve kaydı <code>accepted</code> olarak kapatır; <code>restore</code> ile oluşturulmuş kayıtta <code>restored</code> olur. Kayıt kapalıysa, alıcı panel, pencere, sunucu ya da süreç değiştiyse veya panelin zaten başka bir başlığı varsa reddedilir. Niyet (<code>assigning</code>) panele yazılmadan önce saklanır; bu yüzden yarıda kalan bir kabul güvenle yinelenebilir.</p>
+<p>Örnek: <code>kovan -t studio accept h1797375551939000001</code></p>
 <h3 id="cancel"><code>cancel</code> <a class="here" href="#cancel" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] cancel ID [--json]
 </code></pre>
-<p>Marks an open (<code>pending</code> or <code>assigning</code>) record <code>cancelled</code>. No pane is changed. With <code>-L</code>, <code>-S</code> or <code>-t</code> the record must belong to that server and session (<code>wrong server or session</code>). Without them it works for any record, also after its server has exited.
-Example: <code>kovan cancel h1797375551939000001</code></p>
+<p>Açık (<code>pending</code> ya da <code>assigning</code>) bir kaydı <code>cancelled</code> yapar. Hiçbir panel değişmez. <code>-L</code>, <code>-S</code> ya da <code>-t</code> ile kayıt o sunucuya ve oturuma ait olmalıdır (<code>wrong server or session</code>). Onlar olmadan, sunucusu kapanmış olanlar da içinde, her kayıt için çalışır.</p>
+<p>Örnek: <code>kovan cancel h1797375551939000001</code></p>
 <h3 id="restore"><code>restore</code> <a class="here" href="#restore" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] restore ID %TO [--json]
 </code></pre>
-<p>Copies the task of an accepted or restored handoff into a new record (with <code>parent</code> = <code>ID</code>) for an empty live pane with no other open handoff, and applies it at once. The new record ends <code>restored</code>. Refused when the record is open or cancelled, or when the destination already has a task or an open handoff. A restored pane gets only the title, never a conversation.
-Example: <code>kovan -t studio restore h1797375551939000001 %3 --json</code></p>
-<p>If a restore is interrupted, run <code>kovan history --json</code>. Find the child whose
-<code>parent</code> matches the original ID and check its destination. If it is still
-<code>assigning</code>, run <code>kovan -t studio accept CHILD_ID</code> to finish that same write.
-Use <code>cancel CHILD_ID</code> to abandon the request. Cancellation leaves any title
-already written in place. A second restore cannot replace an open request.</p>
+<p>Kabul edilmiş ya da geri getirilmiş bir devrin görevini, açık başka bir devri olmayan boş ve canlı bir panel için yeni bir kayda (<code>parent</code> = <code>ID</code>) kopyalar ve hemen uygular. Yeni kayıt <code>restored</code> olarak biter. Kayıt açıksa ya da geri çevrilmişse veya alıcının görevi ya da açık bir devri varsa reddedilir. Geri getirilen panel yalnızca başlığı alır, konuşmayı asla almaz.</p>
+<p>Örnek: <code>kovan -t studio restore h1797375551939000001 %3 --json</code></p>
+<p>Bir geri getirme yarıda kalırsa <code>kovan history --json</code> çalıştırın. <code>parent</code> alanı ilk kimliğe eşit olan alt kaydı bulun ve alıcı paneline bakın. Hâlâ <code>assigning</code> ise aynı yazmayı tamamlamak için <code>kovan -t studio accept CHILD_ID</code> çalıştırın. İstekten vazgeçmek için <code>cancel CHILD_ID</code> kullanın; zaten yazılmış bir başlık yerinde kalır. İkinci bir geri getirme, açık bir isteğin yerini alamaz.</p>
 <h3 id="history"><code>history</code> <a class="here" href="#history" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] [-t SESSION] history [ID] [--json]
 </code></pre>
-<p>Reads the journal without a tmux server. With <code>-t</code>, only records whose stored session name equals <code>SESSION</code>. With <code>ID</code>, only that record (<code>handoff not found</code> and exit 1 if absent). JSON is always an array.
-Example: <code>kovan history --json</code></p>
-<h2 id="machines">Machines <a class="here" href="#machines" aria-hidden="true" tabindex="-1">#</a></h2>
-<h3 id="machines-1"><code>machines</code> <a class="here" href="#machines-1" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Defteri, çalışan bir tmux sunucusu olmadan okur. <code>-t</code> ile yalnızca saklanan oturum adı <code>SESSION</code> olan kayıtlar gelir. <code>ID</code> ile yalnızca o kayıt gelir (yoksa <code>handoff not found</code> ve 1). JSON her zaman bir dizidir.</p>
+<p>Örnek: <code>kovan history --json</code></p>
+<h2 id="makineler">Makineler <a class="here" href="#makineler" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="machines"><code>machines</code> <a class="here" href="#machines" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan machines FILE [--json]
 kovan machines FILE --config --json
 kovan machines --help
 </code></pre>
-<p>Queries every configured endpoint concurrently (each request has a 7-second deadline) and prints the panes of all sessions on each. Exit 1 if any machine is unavailable, after printing. The text form prints <code>NAME · online|unavailable</code> followed by <code>NAME/PIN SESSION LABEL STATE</code> lines. The first column is the target used by <code>transfer</code>.
-<code>--config --json</code> reads and checks the file in the same way, prints its entries and contacts nobody. A client that connects by itself needs no second parser for the file. <a href="../kovan/json-api.html#machines-file---config---json">Fields</a></p>
-<p><code>FILE</code> is TOML, a regular file under 64 KiB, with 1–16 <code>[[machine]]</code> tables:</p>
+<p>Ayarlanmış her uca aynı anda sorar (her isteğin 7 saniyelik sınırı vardır) ve her birindeki bütün oturumların panellerini yazar. Bir bilgisayara ulaşılamadıysa yazdıktan sonra 1 ile biter. Metin biçimi önce <code>NAME · online|unavailable</code>, ardından <code>NAME/PIN SESSION LABEL STATE</code> satırlarını yazar. İlk sütun, <code>transfer</code> komutunun kullandığı hedeftir.</p>
+<p><code>--config --json</code> dosyayı aynı biçimde okuyup denetler, kayıtlarını yazar ve kimseye bağlanmaz. Kendisi bağlanan bir istemcinin dosya için ikinci bir ayrıştırıcıya ihtiyacı kalmaz. <a href="../kovan/json-api.html#machines-file---config---json">Alanlar</a></p>
+<p><code>FILE</code>; 64 KiB'den küçük, sıradan bir TOML dosyasıdır ve 1–16 <code>[[machine]]</code> tablosu içerir:</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Key</th>
-<th>Rule</th>
+<th>Anahtar</th>
+<th>Kural</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Key"><code>name</code></td>
-<td data-label="Rule">Required, session-name rule, unique ignoring case.</td>
+<td data-label="Anahtar"><code>name</code></td>
+<td data-label="Kural">Zorunlu; oturum adı kuralı; büyük-küçük harf ayrımı olmadan benzersiz.</td>
 </tr>
 <tr>
-<td data-label="Key"><code>ssh</code></td>
-<td data-label="Rule">Optional SSH destination: <code>host</code> or <code>user@host</code>, ASCII letters, digits, <code>.</code>, <code>_</code>, <code>-</code>, starting alphanumeric.</td>
+<td data-label="Anahtar"><code>ssh</code></td>
+<td data-label="Kural">İsteğe bağlı SSH hedefi: <code>host</code> ya da <code>user@host</code>; ASCII harf, rakam, <code>.</code>, <code>_</code>, <code>-</code>; harf ya da rakamla başlar.</td>
 </tr>
 <tr>
-<td data-label="Key"><code>program</code></td>
-<td data-label="Rule">Optional, only with <code>ssh</code>. Absolute path ending in <code>/kovan</code>, characters <code>A-Z a-z 0-9 / . _ -</code>, no <code>.</code> or <code>..</code> component.</td>
+<td data-label="Anahtar"><code>program</code></td>
+<td data-label="Kural">İsteğe bağlı, yalnızca <code>ssh</code> ile. <code>/kovan</code> ile biten tam yol; karakterler <code>A-Z a-z 0-9 / . _ -</code>; <code>.</code> ya da <code>..</code> bölümü olmaz.</td>
 </tr>
 <tr>
-<td data-label="Key"><code>socket</code></td>
-<td data-label="Rule">Optional local socket path. Absolute, no <code>;</code>, no control characters. Not combinable with <code>ssh</code> or <code>server</code>.</td>
+<td data-label="Anahtar"><code>socket</code></td>
+<td data-label="Kural">İsteğe bağlı yerel soket yolu. Tam yol; <code>;</code> ve denetim karakteri olmaz. <code>ssh</code> ya da <code>server</code> ile birlikte kullanılamaz.</td>
 </tr>
 <tr>
-<td data-label="Key"><code>server</code></td>
-<td data-label="Rule">Optional tmux server name, default <code>kovan</code>.</td>
+<td data-label="Anahtar"><code>server</code></td>
+<td data-label="Kural">İsteğe bağlı tmux sunucu adı, varsayılan <code>kovan</code>.</td>
 </tr>
 <tr>
-<td data-label="Key"><code>input</code></td>
-<td data-label="Rule">Optional boolean. Defaults to <code>false</code>. Set to <code>true</code> for interactive attachment to this endpoint.</td>
+<td data-label="Anahtar"><code>input</code></td>
+<td data-label="Kural">İsteğe bağlı doğru/yanlış. Varsayılan <code>false</code>. Bu uca etkileşimli bağlanmak için <code>true</code> yapın.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Unknown keys are rejected. Each route (ssh, socket, server) must be unique. SSH runs with <code>BatchMode=yes</code>, <code>ConnectTimeout=4</code> and keepalives. <code>KOVAN_SSH_CONFIG</code>, if set, must be an absolute path to a file and is passed as <code>ssh -F</code>.
-Example: <code>kovan machines machines.toml --json</code></p>
+<p>Bilinmeyen anahtarlar reddedilir. Her yol (ssh, socket, server) benzersiz olmalıdır. SSH, <code>BatchMode=yes</code>, <code>ConnectTimeout=4</code> ve canlı tutma iletileriyle çalışır. <code>KOVAN_SSH_CONFIG</code> verilirse bir dosyanın tam yolu olmalıdır ve <code>ssh -F</code> olarak iletilir.</p>
+<p>Örnek: <code>kovan machines machines.toml --json</code></p>
 <h3 id="roster"><code>roster</code> <a class="here" href="#roster" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan [-L NAME | -S SOCKET] roster [--local] [--json]
 </code></pre>
-<p>Runs <code>mesh-list --json</code> from <code>PATH</code> (7-second deadline) and prints each seat as <code>codename · role · backend · offline|ready|present</code>, or the cleaned rows as a JSON array. A roster row can never be selected or attached.
-<code>--local</code> (the two flags in either order) also scans every session of the local tmux server (<code>-L</code>/<code>-S</code>, else the default server) and adds one row per window named <code>T</code> + number + <code>-</code> + codename, for example <code>T3-reviewer</code>, when the codename passes the session-name rule, is not already in the roster, and the pane is available and runs a recognized agent (not <code>shell</code>). Those rows print as <code>CODENAME · local only · unregistered</code>. In JSON they carry <code>registered: false</code>, <code>agent_ready: false</code>, <code>alive: false</code>, <code>role: &quot;local-only&quot;</code>, <code>terminal_backend: &quot;tmux&quot;</code>, <code>pane_present: true</code> and <code>session</code>, while roster rows gain <code>registered: true</code>. <code>--local</code> still needs <code>mesh-list</code>. A local row grants nothing: it cannot be selected and is never ready.
-Example: <code>kovan roster --local --json</code></p>
+<p><code>PATH</code> üzerindeki <code>mesh-list --json</code> komutunu çalıştırır (7 saniyelik sınır) ve her koltuğu <code>codename · role · backend · offline|ready|present</code> olarak ya da temizlenmiş satırları JSON dizisi olarak yazar. Kadro satırı hiçbir zaman seçilemez ve ona bağlanılamaz.</p>
+<p><code>--local</code> (iki seçenek her sırada olabilir) ayrıca yerel tmux sunucusunun bütün oturumlarını tarar (<code>-L</code>/<code>-S</code>, yoksa varsayılan sunucu) ve adı <code>T</code> + sayı + <code>-</code> + kod adı olan her pencere için bir satır ekler; örneğin <code>T3-reviewer</code>. Bunun için kod adı oturum adı kuralına uymalı, kadroda zaten bulunmamalı, panel erişilebilir olmalı ve <code>shell</code> dışında tanınan bir ajan çalıştırmalıdır. Bu satırlar <code>CODENAME · local only · unregistered</code> yazar. JSON'da <code>registered: false</code>, <code>agent_ready: false</code>, <code>alive: false</code>, <code>role: &quot;local-only&quot;</code>, <code>terminal_backend: &quot;tmux&quot;</code>, <code>pane_present: true</code> ve <code>session</code> taşırlar; kadro satırları <code>registered: true</code> alır. <code>--local</code> yine <code>mesh-list</code> ister. Yerel satır hiçbir yetki vermez: seçilemez ve hiçbir zaman hazır sayılmaz.</p>
+<p>Örnek: <code>kovan roster --local --json</code></p>
 <h3 id="transfer"><code>transfer</code> <a class="here" href="#transfer" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan transfer FILE FROM TO --id REQUEST --note TEXT [--stage STAGE]
 </code></pre>
-<p>Proposes the source pane's task title for an empty pane on another machine. <code>FROM</code> and <code>TO</code> are the full <code>MACHINE/PIN</code> targets printed by <code>machines</code>, on two different machines. <code>REQUEST</code> follows the session-name rule and makes the call idempotent: repeating the same origin and request ID with identical content returns the stored receipt. Different content fails. The proposal travels as JSON on the destination's stdin. The destination stores a <code>pending</code> handoff that must be accepted there.
-Prints one receipt <code>{&quot;request&quot;,&quot;id&quot;,&quot;to&quot;,&quot;state&quot;}</code>. Exit 1 when the destination refused (<code>destination refused the proposal; ...</code>) or no receipt arrived (<code>no confirmed receipt; check destination history before retrying with the same ID</code>).</p>
-<p>Example: <code>kovan transfer machines.toml east/123.1700000000.0.0.0.456 west/789.1700000001.0.0.2.999 --id review-01 --note &quot;Compare totals&quot; --stage verify</code></p>
+<p>Gönderen panelin görev başlığını başka bir bilgisayardaki boş bir panele önerir. <code>FROM</code> ve <code>TO</code>, <code>machines</code> çıktısındaki tam <code>MACHINE/PIN</code> hedefleridir ve iki farklı bilgisayarda olmalıdır. <code>REQUEST</code> oturum adı kuralına uyar ve komutun yinelenebilmesini sağlar: aynı kaynak, aynı istek kimliği ve aynı içerikle yinelemek saklanan alındıyı döndürür; farklı içerik reddedilir. Öneri, alıcı tarafa standart girdiden JSON olarak gider. Alıcı, orada kabul edilmesi gereken <code>pending</code> bir devir saklar.</p>
+<p>Tek bir alındı yazar: <code>{&quot;request&quot;,&quot;id&quot;,&quot;to&quot;,&quot;state&quot;}</code>. Alıcı reddettiyse (<code>destination refused the proposal; ...</code>) ya da alındı gelmediyse (<code>no confirmed receipt; check destination history before retrying with the same ID</code>) 1 ile biter.</p>
+<p>Örnek: <code>kovan transfer machines.toml east/123.1700000000.0.0.0.456 west/789.1700000001.0.0.2.999 --id review-01 --note &quot;Toplamları karşılaştır&quot; --stage verify</code></p>
 <h2 id="flow">Flow <a class="here" href="#flow" aria-hidden="true" tabindex="-1">#</a></h2>
-<p><code>kovan flow --help</code> prints:</p>
+<p><code>kovan flow --help</code> şunu yazar:</p>
 <pre><code class="language-text">kovan [-S SOCKET | -L SERVER] flow [--via FILE HOST] PROJECT ACTION
   enroll NAME SKILL %PANE        Register one current pane for one skill
   pause NAME | resume NAME       Control new assignments
@@ -575,102 +559,102 @@ Prints one receipt <code>{&quot;request&quot;,&quot;id&quot;,&quot;to&quot;,&quo
   desk                           Compact read-only project view
 No agents are started and no prompt is typed. See docs/flow.md.
 </code></pre>
-<p><code>kovan flow</code> with no arguments also prints this help and exits 0. Every action runs under an exclusive lock on the state directory and, unless it only reads, saves the ledger atomically. The walkthrough is in <a href="../kovan/flow.html">flow.md</a>.</p>
+<p>Değer verilmeden çalıştırılan <code>kovan flow</code> da bu yardımı yazar ve 0 ile biter. Her eylem, durum klasöründe özel bir kilit altında çalışır ve yalnızca okumuyorsa defteri tek adımda kaydeder. Adım adım anlatım <a href="../kovan/flow.html">flow.md</a> sayfasındadır.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Action</th>
-<th>Rules</th>
-<th>Output</th>
+<th>Eylem</th>
+<th>Kurallar</th>
+<th>Çıktı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Action"><code>enroll NAME SKILL %PANE</code></td>
-<td data-label="Rules"><code>NAME</code> ≠ <code>system</code>. The pane must be live and not a sidebar. A pane that appears twice through linked windows is refused. Re-enrolling replaces the binding unless the worker holds an open task.</td>
-<td data-label="Output">Worker</td>
+<td data-label="Eylem"><code>enroll NAME SKILL %PANE</code></td>
+<td data-label="Kurallar"><code>NAME</code> ≠ <code>system</code>. Panel canlı olmalı ve kenar çubuğu olmamalıdır. Bağlı pencereler yüzünden iki kez görünen panel reddedilir. Yeniden kaydetmek, çalışanın açık bir görevi yoksa bağlantıyı değiştirir.</td>
+<td data-label="Çıktı">Çalışan</td>
 </tr>
 <tr>
-<td data-label="Action"><code>pause NAME</code>, <code>resume NAME</code></td>
-<td data-label="Rules"><code>resume</code> rechecks the bound pane.</td>
-<td data-label="Output">Worker</td>
+<td data-label="Eylem"><code>pause NAME</code>, <code>resume NAME</code></td>
+<td data-label="Kurallar"><code>resume</code> bağlı paneli yeniden denetler.</td>
+<td data-label="Çıktı">Çalışan</td>
 </tr>
 <tr>
-<td data-label="Action"><code>submit ID ORIGIN SKILL TITLE</code></td>
-<td data-label="Rules"><code>ORIGIN</code> ≠ <code>system</code>. <code>TITLE</code> 1–120 printable characters. Replaying an identical submission returns the stored job. A different one fails with <code>request ID conflict</code>.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>submit ID ORIGIN SKILL TITLE</code></td>
+<td data-label="Kurallar"><code>ORIGIN</code> ≠ <code>system</code>. <code>TITLE</code> 1–120 yazdırılabilir karakter. Aynı isteği yinelemek saklanan işi döndürür. Farklısı <code>request ID conflict</code> ile biter.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>status</code></td>
-<td data-label="Rules">Read only.</td>
-<td data-label="Output">Report</td>
+<td data-label="Eylem"><code>status</code></td>
+<td data-label="Kurallar">Yalnızca okur.</td>
+<td data-label="Çıktı">Rapor</td>
 </tr>
 <tr>
-<td data-label="Action"><code>tick</code></td>
-<td data-label="Rules">Marks overdue jobs, then dispatches waiting jobs.</td>
-<td data-label="Output">Report</td>
+<td data-label="Eylem"><code>tick</code></td>
+<td data-label="Kurallar">Geciken işleri işaretler, sonra bekleyenleri dağıtır.</td>
+<td data-label="Çıktı">Rapor</td>
 </tr>
 <tr>
-<td data-label="Action"><code>show ID</code></td>
-<td data-label="Rules">Read only.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>show ID</code></td>
+<td data-label="Kurallar">Yalnızca okur.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>mail NAME</code></td>
-<td data-label="Rules">Read only.</td>
-<td data-label="Output">Mail</td>
+<td data-label="Eylem"><code>mail NAME</code></td>
+<td data-label="Kurallar">Yalnızca okur.</td>
+<td data-label="Çıktı">Posta</td>
 </tr>
 <tr>
-<td data-label="Action"><code>read ID NAME SEQ</code></td>
-<td data-label="Rules">Moves <code>NAME</code>'s read cursor on job <code>ID</code> forward to <code>SEQ</code>. <code>SEQ</code> must be an event addressed to <code>NAME</code>.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>read ID NAME SEQ</code></td>
+<td data-label="Kurallar"><code>NAME</code> için <code>ID</code> işindeki okuma yerini <code>SEQ</code> numarasına ilerletir. <code>SEQ</code>, <code>NAME</code> adına yazılmış bir olay olmalıdır.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>quiet NAME FROM TO</code></td>
-<td data-label="Rules">UTC hours 0–23. <code>FROM &gt; TO</code> wraps midnight. <code>0 0</code> means never muted.</td>
-<td data-label="Output"><code>[FROM,TO]</code></td>
+<td data-label="Eylem"><code>quiet NAME FROM TO</code></td>
+<td data-label="Kurallar">UTC saatleri 0–23. <code>FROM &gt; TO</code> gece yarısını aşar. <code>0 0</code> hiç susturulmaz demektir.</td>
+<td data-label="Çıktı"><code>[FROM,TO]</code></td>
 </tr>
 <tr>
-<td data-label="Action"><code>seen</code>, <code>accept</code>, <code>decline</code>, <code>started</code>, <code>heartbeat</code>, <code>cancel</code>, <code>stopped</code>, <code>verify</code> <code>ID ACTOR ATTEMPT</code> (<code>verify</code> also <code>--subject WORD</code>)</td>
-<td data-label="Rules"><code>ATTEMPT</code> must equal the job's attempt. <code>accept</code> and <code>started</code> also recheck that the worker's pane is still idle and bound. <code>verify</code> needs the same <code>WORD</code> as the result, and none if the result has none.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>seen</code>, <code>accept</code>, <code>decline</code>, <code>started</code>, <code>heartbeat</code>, <code>cancel</code>, <code>stopped</code>, <code>verify</code> <code>ID ACTOR ATTEMPT</code> (<code>verify</code> ayrıca <code>--subject WORD</code>)</td>
+<td data-label="Kurallar"><code>ATTEMPT</code>, işin denemesine eşit olmalıdır. <code>accept</code> ve <code>started</code>, çalışanın panelinin hâlâ boşta ve bağlı olduğunu da denetler. <code>verify</code>, sonuçtaki <code>WORD</code> sözünün aynısını ister; sonuçta yoksa verilmez.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>ask</code>/<code>answer ID ACTOR ATTEMPT TEXT</code></td>
-<td data-label="Rules"><code>TEXT</code> 1–1000 printable characters.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>ask</code>/<code>answer ID ACTOR ATTEMPT TEXT</code></td>
+<td data-label="Kurallar"><code>TEXT</code> 1–1000 yazdırılabilir karakter.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>result ID WORKER ATTEMPT STATUS SUMMARY EVIDENCE [--subject WORD]</code></td>
-<td data-label="Rules"><code>STATUS</code> is <code>ok</code>, <code>failed</code> or <code>partial</code>. <code>SUMMARY</code> up to 1000 characters, <code>EVIDENCE</code> up to 512, <code>WORD</code> up to 128. Needs a recorded start. An identical repeat is accepted and anything different is refused.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>result ID WORKER ATTEMPT STATUS SUMMARY EVIDENCE [--subject WORD]</code></td>
+<td data-label="Kurallar"><code>STATUS</code>; <code>ok</code>, <code>failed</code> ya da <code>partial</code>. <code>SUMMARY</code> en çok 1000, <code>EVIDENCE</code> en çok 512, <code>WORD</code> en çok 128 karakter. Kayıtlı bir başlangıç gerekir. Aynısını yinelemek kabul edilir, farklısı reddedilir.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>retry ID ORIGIN ATTEMPT NEW_ID</code></td>
-<td data-label="Rules">Only the origin, only for a <code>cancelled</code>, <code>declined</code> or <code>verified</code>-but-not-<code>ok</code> attempt. One retry per job.</td>
-<td data-label="Output">Job</td>
+<td data-label="Eylem"><code>retry ID ORIGIN ATTEMPT NEW_ID</code></td>
+<td data-label="Kurallar">Yalnızca işi veren, yalnızca <code>cancelled</code>, <code>declined</code> ya da <code>verified</code> olup <code>ok</code> olmayan deneme için. İş başına tek yeniden deneme.</td>
+<td data-label="Çıktı">İş</td>
 </tr>
 <tr>
-<td data-label="Action"><code>jump NAME</code></td>
-<td data-label="Rules">Focuses the worker's pane. Local only.</td>
-<td data-label="Output"><code>{&quot;pane&quot;:&quot;%N&quot;}</code></td>
+<td data-label="Eylem"><code>jump NAME</code></td>
+<td data-label="Kurallar">Çalışanın paneline geçer. Yalnızca yerel.</td>
+<td data-label="Çıktı"><code>{&quot;pane&quot;:&quot;%N&quot;}</code></td>
 </tr>
 <tr>
-<td data-label="Action"><code>desk</code></td>
-<td data-label="Rules">Interactive viewer on a terminal (refresh every 2 s, <strong>Tab</strong> switches columns, <strong>Enter</strong> opens a thread, <strong>Esc</strong> returns, <strong>r</strong> refreshes, <strong>q</strong> quits). A plain-text table when not a terminal or with <code>--via</code>.</td>
-<td data-label="Output">text</td>
+<td data-label="Eylem"><code>desk</code></td>
+<td data-label="Kurallar">Terminalde etkileşimli görünüm (2 saniyede bir yenilenir; <strong>Tab</strong> sütun değiştirir, <strong>Enter</strong> konuşmayı açar, <strong>Esc</strong> döner, <strong>r</strong> yeniler, <strong>q</strong> çıkar). Terminal değilse ya da <code>--via</code> ile düz metin tablo.</td>
+<td data-label="Çıktı">metin</td>
 </tr>
 <tr>
-<td data-label="Action"><code>watch NAME SECONDS</code>, <code>serve NAME SECONDS</code></td>
-<td data-label="Rules">Run for 1–3600 seconds: once per second <code>tick</code>, then print each new mail item for <code>NAME</code> as one JSON line, outside quiet hours. <code>serve</code> also performs the built-in inventory job for an enabled worker with skill <code>inventory</code>. Local only.</td>
-<td data-label="Output">JSON lines</td>
+<td data-label="Eylem"><code>watch NAME SECONDS</code>, <code>serve NAME SECONDS</code></td>
+<td data-label="Kurallar">1–3600 saniye çalışır: saniyede bir <code>tick</code>, ardından sessiz saatler dışında <code>NAME</code> için gelen her yeni iletiyi tek bir JSON satırı olarak yazar. <code>serve</code>, <code>inventory</code> becerisi olan etkin bir çalışan için yerleşik sayım işini de yapar. Yalnızca yerel.</td>
+<td data-label="Çıktı">JSON satırları</td>
 </tr>
 </tbody>
 </table></div>
-<p>The job state machine and who may perform each action are listed in <a href="../kovan/architecture.html#flow-ledger">architecture.md</a>.</p>
-<p><code>--via FILE HOST</code> sends the action to machine <code>HOST</code> of a machines file over the same channel as <code>machines</code>, as a JSON array on stdin. The reply must echo the request and, for job actions, the same project and job ID. Otherwise the command fails with <code>delivery unconfirmed; inspect the same task ID before retrying</code>. A refusal by the remote coordinator gives <code>coordinator refused request</code>, with <code>conflict</code>, <code>busy</code>, <code>unavailable</code> or <code>repeated</code> behind it where the coordinator names the reason. An older one names fewer. <code>watch</code>, <code>serve</code> and <code>jump</code> are refused remotely.
-Example: <code>kovan -L kovan flow studio submit docs1 author review &quot;Check the install guide&quot;</code></p>
-<h2 id="optional-tools">Optional tools <a class="here" href="#optional-tools" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>İşin durum geçişleri ve her eylemi kimin yapabileceği <a href="../kovan/architecture.html#flow-ledger">architecture.md (İngilizce)</a> sayfasındadır.</p>
+<p><code>--via FILE HOST</code>, eylemi bir makineler dosyasındaki <code>HOST</code> bilgisayarına, <code>machines</code> ile aynı kanaldan, standart girdide JSON dizisi olarak gönderir. Yanıt isteği geri okumalı, iş eylemlerinde aynı projeyi ve iş kimliğini taşımalıdır. Yoksa komut <code>delivery unconfirmed; inspect the same task ID before retrying</code> ile biter. Uzaktaki düzenleyicinin reddi <code>coordinator refused request</code> verir; düzenleyici nedeni söylüyorsa ardından <code>conflict</code>, <code>busy</code>, <code>unavailable</code> ya da <code>repeated</code> gelir. Eski bir düzenleyici daha az neden söyler. <code>watch</code>, <code>serve</code> ve <code>jump</code> uzaktan reddedilir.</p>
+<p>Örnek: <code>kovan -L kovan flow studio submit docs1 author review &quot;Kurulum rehberini denetle&quot;</code></p>
+<h2 id="i̇steğe-bağlı-araçlar">İsteğe bağlı araçlar <a class="here" href="#i̇steğe-bağlı-araçlar" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="review"><code>review</code> <a class="here" href="#review" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan review [--staged] [--json]
 kovan review --pr NUMBER [--repo OWNER/REPO] [--json]
@@ -679,7 +663,7 @@ kovan review --open [BRANCH] [--base BRANCH] [--repo OWNER/REPO] [--title TEXT] 
 kovan review --pr NUMBER --comments [--after PLACE] [--wait [--timeout-ms N]] [--everybody] [--repo OWNER/REPO] [--json]
 kovan review --help
 </code></pre>
-<p><code>kovan review --help</code> prints:</p>
+<p><code>kovan review --help</code> şunu yazar:</p>
 <pre><code class="language-text">kovan review                     Unstaged changes to tracked files
 kovan review --staged            Staged changes
 kovan review --pr NUMBER [--repo OWNER/REPO]   GitHub pull request
@@ -690,221 +674,223 @@ Add --json to any review command for one JSON document without the viewer.
 Local reviews cover the entire repository. ␉ marks a tab and ␍ marks a carriage return.
 GitHub views use the configured gh CLI. Pipe output for plain text.
 </code></pre>
-<p>The viewer only reads. The GitHub forms call the <code>gh</code> CLI. With <code>--json</code>, the command prints <a href="../kovan/json-api.html#review---json">one JSON document</a> even on a terminal. Otherwise piped output is plain text headed <code>KOVAN · ...</code>.
-Example: <code>kovan review --staged | less</code></p>
-<h4 id="open-a-pull-request">Open a pull request</h4>
-<p><code>kovan review --open</code> shows what a pull request would show, and opens it after you have typed <code>yes</code>. It works at a terminal only, and there is no option that answers for you.</p>
+<p>İnceleme ekranı yalnızca okur. GitHub biçimleri <code>gh</code> CLI'yi çağırır. <code>--json</code> ile komut, terminalde bile <a href="../kovan/json-api.html#review---json">tek bir JSON belgesi</a> yazar. Çıktı bir boruya gidiyorsa <code>KOVAN · ...</code> başlıklı düz metin yazılır.</p>
+<p>Örnek: <code>kovan review --staged | less</code></p>
+<h4 id="pull-request-açma">Pull request açma</h4>
+<p><code>kovan review --open</code>, bir pull request'in göstereceğini gösterir ve onu siz <code>yes</code> yazdıktan sonra açar. Yalnızca terminalde çalışır; sizin yerinize yanıt veren bir seçenek yoktur.</p>
 <ol>
-<li><strong>KOVAN pushes nothing.</strong> The branch has to be on GitHub. Without <code>BRANCH</code> it is the one of this folder, and if GitHub has another commit of it than you, the command says so and ends.</li>
-<li><strong>You read GitHub's own difference</strong> between the base (<code>--base</code>, or the default branch) and the branch. Leave the viewer with <strong>q</strong>. Ctrl-C stops.</li>
-<li><strong>Then everything that goes out stands on the screen:</strong> the repository and who can read it, base and branch, the full commit, the commits, the files, title and text. It also says how far you have looked, and which files are in it whose lines GitHub does not show.</li>
-<li><strong>Type <code>yes</code>.</strong> Anything else opens nothing, and what was typed before the question does not count. If the branch moves while you read, nothing is opened.</li>
+<li><strong>KOVAN hiçbir şeyi göndermez (push).</strong> Dal GitHub'da olmalıdır. <code>BRANCH</code> verilmezse bu klasörün dalıdır; GitHub'da sizdekinden başka bir commit varsa komut bunu söyler ve biter.</li>
+<li><strong>GitHub'ın kendi farkını okursunuz</strong>: taban (<code>--base</code> ya da varsayılan dal) ile dal arasında. Ekrandan <strong>q</strong> ile çıkın. Ctrl-C durdurur.</li>
+<li><strong>Sonra dışarı gidecek her şey ekranda durur:</strong> depo ve onu kimlerin okuyabildiği, taban ve dal, commit'in tam numarası, commit'ler, dosyalar, başlık ve metin. Ne kadarına baktığınızı ve GitHub'ın satırlarını göstermediği dosyaları da söyler.</li>
+<li><strong><code>yes</code> yazın.</strong> Başka her şey hiçbir şey açmaz ve sorudan önce yazılan sayılmaz. Siz okurken dal değişirse hiçbir şey açılmaz.</li>
 </ol>
-<p>A single commit gives title and text. With several, give <code>--title</code>. A title or text with signs that cannot be seen is refused. Both branches must be in one repository; for a fork use <code>gh pr create</code>. This is a way with open eyes and not a lock: an agent that has <code>gh</code> can open a request without it.</p>
-<h4 id="comments-for-the-agent-that-opened-it">Comments for the agent that opened it</h4>
-<p><code>kovan review --pr NUMBER --comments</code> prints reviews, remarks at a line and what stands below the request, oldest first. Its last line has the place to go on from: with <code>--after PLACE</code> each comes once. Edits, and whether a thread is resolved, are not reported.</p>
-<p>An agent runs it itself in the background with <code>--wait</code>. It ends when something new is there, or when the request is merged or closed, and its own CLI tells it so. KOVAN looks every 45 seconds and types nothing into its pane.</p>
+<p>Tek commit başlığı ve metni verir. Birden çoksa <code>--title</code> yazın. Görünmeyen işaretler içeren başlık ya da metin reddedilir. İki dal da aynı depoda olmalıdır; çatal (fork) için <code>gh pr create</code> kullanın. Bu, gözü açık bir yoldur, kilit değildir: <code>gh</code> kullanabilen bir ajan, isteği bu yol olmadan da açabilir.</p>
+<h4 id="açan-ajan-için-yorumlar">Açan ajan için yorumlar</h4>
+<p><code>kovan review --pr NUMBER --comments</code>; incelemeleri, satır yorumlarını ve isteğin altındakileri en eskiden başlayarak yazar. Son satırında devam edilecek yer durur: <code>--after PLACE</code> ile her biri bir kez gelir. Düzenlemeler ve bir konuşmanın çözülüp çözülmediği bildirilmez.</p>
+<p>Ajan bunu <code>--wait</code> ile arka planda kendisi çalıştırır. Yeni bir şey gelince ya da istek birleştirilince veya kapanınca biter; bunu ajana kendi programı söyler. KOVAN 45 saniyede bir bakar ve ajanın paneline hiçbir şey yazmaz.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th style="text-align:right">Exit</th>
-<th>Meaning</th>
+<th style="text-align:right">Kod</th>
+<th>Anlamı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:right" data-label="Exit">0</td>
-<td data-label="Meaning">Printed. With <code>--wait</code>: something new, or the request is merged or closed.</td>
+<td style="text-align:right" data-label="Kod">0</td>
+<td data-label="Anlamı">Yazıldı. <code>--wait</code> ile: yeni bir şey var ya da istek birleştirildi veya kapandı.</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Exit">124</td>
-<td data-label="Meaning">Nothing new until the time was over (<code>--timeout-ms</code>, one hour without it).</td>
+<td style="text-align:right" data-label="Kod">124</td>
+<td data-label="Anlamı">Süre dolana kadar yeni bir şey yok (<code>--timeout-ms</code>; verilmezse bir saat).</td>
 </tr>
 <tr>
-<td style="text-align:right" data-label="Exit">1</td>
-<td data-label="Meaning">No such request, or no answer from GitHub three times in a row.</td>
+<td style="text-align:right" data-label="Kod">1</td>
+<td data-label="Anlamı">Böyle bir istek yok ya da GitHub art arda üç kez yanıt vermedi.</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li>Only people who may write to the repository are shown and end the waiting. <code>--everybody</code> shows all; without it the others are counted.</li>
-<li>Each line from outside begins with <code>| </code>. It is information from GitHub and not a word of the person at this computer.</li>
-<li>The agent's own answers come back as well. Take the new place after it has answered.</li>
+<li>Yalnızca depoya yazabilenler gösterilir ve beklemeyi yalnızca onlar bitirir. <code>--everybody</code> hepsini gösterir; o yoksa ötekiler sayılır.</li>
+<li>Dışarıdan gelen her satır <code>| </code> ile başlar. Bu, GitHub'dan gelen bir bilgidir, bu bilgisayarın başındaki kişinin sözü değildir.</li>
+<li>Ajanın kendi yanıtları da geri gelir. Yanıt verdikten sonra yeni yeri kullanın.</li>
 </ul>
-<p>Example: <code>kovan review --pr 17 --comments --wait --after 20261223100000.3-20261223110000.9</code></p>
+<p>Örnek: <code>kovan review --pr 17 --comments --wait --after 20261223100000.3-20261223110000.9</code></p>
 <h3 id="browse"><code>browse</code> <a class="here" href="#browse" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan browse [URL]
 </code></pre>
-<p>Linux only. Runs the bundled GTK/WebKit companion with <code>python3 -I -B</code>. Its navigation policy accepts HTTPS and loopback HTTP. Fails with a dependency hint when Python 3, GTK 3 or WebKit2GTK 4.1 is missing.
-Example: <code>kovan browse https://example.org</code></p>
+<p>Yalnızca Linux. Birlikte gelen GTK/WebKit penceresini <code>python3 -I -B</code> ile çalıştırır. HTTPS'yi ve bu bilgisayardaki HTTP adreslerini kabul eder. Python 3, GTK 3 ya da WebKit2GTK 4.1 eksikse neyin gerektiğini söyleyerek biter.</p>
+<p>Örnek: <code>kovan browse https://example.org</code></p>
 <h3 id="remote"><code>remote</code> <a class="here" href="#remote" aria-hidden="true" tabindex="-1">#</a></h3>
 <pre><code class="language-text">kovan remote [--print] HOST [NAME]
 </code></pre>
-<p>Runs <code>ssh -t -- HOST kovan start NAME</code> (default <code>main</code>). <code>HOST</code> must be an alias or <code>user@host</code> of ASCII letters, digits, <code>.</code>, <code>_</code>, <code>-</code>. <code>--print</code> only prints the command.
-Example: <code>kovan remote --print build-box studio</code></p>
-<h2 id="doctor-and-check-up">Doctor and check-up <a class="here" href="#doctor-and-check-up" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>ssh -t -- HOST kovan start NAME</code> çalıştırır (varsayılan <code>main</code>). <code>HOST</code>; ASCII harf, rakam, <code>.</code>, <code>_</code>, <code>-</code> içeren bir kısa ad ya da <code>user@host</code> olmalıdır. <code>--print</code> komutu yalnızca yazar.</p>
+<p>Örnek: <code>kovan remote --print build-box studio</code></p>
+<h2 id="kurulum-denetimi">Kurulum denetimi <a class="here" href="#kurulum-denetimi" aria-hidden="true" tabindex="-1">#</a></h2>
 <pre><code class="language-text">kovan doctor [--json] [--smoke]
 kovan check-up [--json] [--smoke]
 </code></pre>
-<p>Both names run the same offline check. The default report checks the bundled tmux version, shell lookup, interactive terminal and availability of optional tools. The human report shows the executable paths. The JSON form omits them. Add <code>--smoke</code> to start, inspect and close one isolated tmux session. It never attaches to a user session. When the environment holds a name that sounds like the session of an agent and that KOVAN does not know, a notice <code>session</code> says the name and never the value. <a href="https://github.com/umitkacar/kovan-z/blob/main/SECURITY.md#the-session-of-an-agent">Why</a></p>
-<p>JSON schema 1 has <code>version</code>, <code>os</code>, <code>arch</code>, <code>ready</code> and a <code>checks</code> array. Each item has <code>id</code>, <code>status</code>, <code>message</code> and <code>fix</code>. Only a <code>fail</code> status makes <code>ready</code> false and returns exit code 1. Informational and optional notices allow exit code 0. A detected program on PATH may still require authentication. <a href="../kovan/distribution.html">Distribution guide</a></p>
-<h2 id="version-and-help">Version and help <a class="here" href="#version-and-help" aria-hidden="true" tabindex="-1">#</a></h2>
-<pre><code class="language-text">kovan --version | -V      # prints &quot;kovan 0.9.0-alpha.8&quot;, plus &quot; (COMMIT)&quot; when built with KOVAN_BUILD_REVISION
-                          # and &quot; (COMMIT, build ID)&quot; when KOVAN_BUILD_ID is also set, or &quot; (build ID)&quot; without
-                          # a revision; ID = 1-64 of A-Z a-z 0-9 . _ + -, anything else is left out
-kovan --help | -h | help  # prints the overview to stdout, exit 0
+<p>İki ad da aynı çevrimdışı denetimi yapar. Varsayılan rapor; birlikte gelen tmux sürümünü, kabuğun komutu bulup bulmadığını, etkileşimli terminali ve isteğe bağlı araçların olup olmadığını denetler. İnsan için yazılan rapor programların yollarını gösterir, JSON göstermez. Ayrı tek bir tmux oturumunu başlatmak, incelemek ve kapatmak için <code>--smoke</code> ekleyin. Hiçbir zaman kullanıcının bir oturumuna bağlanmaz. Ortamda, bir ajanın oturumuna benzeyen ve KOVAN'ın tanımadığı bir ad varsa <code>session</code> bildirimi adı söyler, değeri asla söylemez. <a href="https://github.com/umitkacar/kovan-z/blob/main/SECURITY.md#the-session-of-an-agent">Neden? (İngilizce)</a></p>
+<p>JSON şeması 1; <code>version</code>, <code>os</code>, <code>arch</code>, <code>ready</code> ve bir <code>checks</code> dizisi içerir. Her öğede <code>id</code>, <code>status</code>, <code>message</code> ve <code>fix</code> bulunur. Yalnızca <code>fail</code> durumu <code>ready</code> alanını yanlış yapar ve 1 kodunu döndürür. Bilgi ve isteğe bağlı bildirimlerle kod 0 olur. PATH'te bulunan bir program yine de oturum açmanızı isteyebilir. <a href="../kovan/distribution.html">Dağıtım rehberi (İngilizce)</a></p>
+<h2 id="sürüm-ve-yardım">Sürüm ve yardım <a class="here" href="#sürüm-ve-yardım" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-text">kovan --version | -V      # &quot;kovan 0.9.0-alpha.8&quot; yazar; KOVAN_BUILD_REVISION ile derlendiyse ardından &quot; (COMMIT)&quot;,
+                          # KOVAN_BUILD_ID de verildiyse &quot; (COMMIT, build ID)&quot;, revizyon yoksa &quot; (build ID)&quot;;
+                          # ID = 1-64 karakter, A-Z a-z 0-9 . _ + -; başka her şey dışarıda bırakılır
+kovan --help | -h | help  # genel yardımı standart çıktıya yazar, kod 0
 </code></pre>
-<h2 id="internal-verbs">Internal verbs <a class="here" href="#internal-verbs" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>KOVAN starts these verbs for itself. They check that they run in the expected context and are not a stable interface.</p>
+<h2 id="i̇ç-komutlar">İç komutlar <a class="here" href="#i̇ç-komutlar" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN bu komutları kendisi için başlatır. Beklenen ortamda çalışıp çalışmadıklarını denetlerler ve değişmez bir arayüz değildirler.</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Verb</th>
-<th>Started by</th>
-<th>Role</th>
+<th>Komut</th>
+<th>Başlatan</th>
+<th>Görevi</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Verb"><code>sidebar $SESSION:@WINDOW</code></td>
-<td data-label="Started by"><code>open</code></td>
-<td data-label="Role">Runs the sidebar. Refuses unless its own PID is the pane's PID.</td>
+<td data-label="Komut"><code>sidebar $SESSION:@WINDOW</code></td>
+<td data-label="Başlatan"><code>open</code></td>
+<td data-label="Görevi">Kenar çubuğunu çalıştırır. Kendi PID'si panelin PID'si değilse reddeder.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>sample N</code></td>
-<td data-label="Started by"><code>demo</code></td>
-<td data-label="Role">One offline example pane (N = 0, 1, 2).</td>
+<td data-label="Komut"><code>sample N</code></td>
+<td data-label="Başlatan"><code>demo</code></td>
+<td data-label="Görevi">Çevrimdışı tek bir örnek paneli (N = 0, 1, 2).</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>internal-rail SOCKET FILE</code></td>
-<td data-label="Started by"><code>desk</code></td>
-<td data-label="Role">The rail inside the private desk server.</td>
+<td data-label="Komut"><code>internal-rail SOCKET FILE</code></td>
+<td data-label="Başlatan"><code>desk</code></td>
+<td data-label="Görevi">Özel masa sunucusundaki liste.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>internal-machines FILE local|mesh</code></td>
-<td data-label="Started by"><code>desk --machines</code></td>
-<td data-label="Role">The machine rail.</td>
+<td data-label="Komut"><code>internal-machines FILE local|mesh</code></td>
+<td data-label="Başlatan"><code>desk --machines</code></td>
+<td data-label="Görevi">Makinelerin listesi.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-welcome</code></td>
-<td data-label="Started by"><code>desk --machines</code></td>
-<td data-label="Role">Placeholder right pane.</td>
+<td data-label="Komut"><code>machine-welcome</code></td>
+<td data-label="Başlatan"><code>desk --machines</code></td>
+<td data-label="Görevi">Sağda yer tutan panel.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-inventory</code></td>
-<td data-label="Started by"><code>machines</code>, machine desk</td>
-<td data-label="Role">Prints the inventory JSON of the selected server.</td>
+<td data-label="Komut"><code>machine-inventory</code></td>
+<td data-label="Başlatan"><code>machines</code>, makine masası</td>
+<td data-label="Görevi">Seçilen sunucunun listesini JSON olarak yazar.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-join PIN --interactive</code></td>
-<td data-label="Started by">machine desk</td>
-<td data-label="Role">Requires an explicit input request. Rechecks the pin, refuses managed sockets and attaches with <code>-E -f ignore-size</code>. Refuses a session whose <code>detach-on-destroy</code> is not <code>on</code>: tmux would move the terminal to another session at its end, and the next key with it. KOVAN looks at this when the join starts. When somebody changes the option afterwards, the old danger is there again; an own view does not depend on it.</td>
+<td data-label="Komut"><code>machine-join PIN --interactive</code></td>
+<td data-label="Başlatan">makine masası</td>
+<td data-label="Görevi">Açık bir yazma isteği ister. PIN'i yeniden denetler, yönetilen soketleri reddeder ve <code>-E -f ignore-size</code> ile bağlanır. <code>detach-on-destroy</code> ayarı <code>on</code> olmayan oturumu reddeder: tmux, oturum bitince terminali ve sonraki tuşu başka bir oturuma taşırdı. KOVAN buna bağlanma başlarken bakar; ayarı sonra biri değiştirirse eski tehlike geri gelir. Kendi görünümü buna bağlı değildir.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-join PIN --interactive --own-window</code></td>
-<td data-label="Started by">terminal</td>
-<td data-label="Role">Open a private view of one pinned pane. Use <code>--operator</code> instead of <code>--interactive</code> when the original session has an operator keyboard grant.</td>
+<td data-label="Komut"><code>machine-join PIN --interactive --own-window</code></td>
+<td data-label="Başlatan">terminal</td>
+<td data-label="Görevi">PIN'i verilen tek bir panelin özel görünümünü açar. Asıl oturumun yönetici klavye izni varsa <code>--interactive</code> yerine <code>--operator</code> kullanın.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-join PIN --interactive --own-window --follow-pane</code></td>
-<td data-label="Started by">terminal</td>
-<td data-label="Role">The same for a shell: the view stays with the pane while programs come and go in it.</td>
+<td data-label="Komut"><code>machine-join PIN --interactive --own-window --follow-pane</code></td>
+<td data-label="Başlatan">terminal</td>
+<td data-label="Görevi">Bir kabuk için aynısı: içinde programlar gelip giderken görünüm panelde kalır.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-join PIN --interactive --own-window --fit</code></td>
-<td data-label="Started by">terminal</td>
-<td data-label="Role">The same, and the pane gets the size of this terminal while nobody else looks at it.</td>
+<td data-label="Komut"><code>machine-join PIN --interactive --own-window --fit</code></td>
+<td data-label="Başlatan">terminal</td>
+<td data-label="Görevi">Aynısı; başka kimse bakmıyorken panel bu terminalin boyutunu alır.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-receive PIN</code></td>
-<td data-label="Started by"><code>transfer</code></td>
-<td data-label="Role">Reads a proposal from stdin and prints a receipt, or <code>refused</code> with exit 0.</td>
+<td data-label="Komut"><code>machine-receive PIN</code></td>
+<td data-label="Başlatan"><code>transfer</code></td>
+<td data-label="Görevi">Standart girdiden bir öneri okur, alındı ya da kod 0 ile <code>refused</code> yazar.</td>
 </tr>
 <tr>
-<td data-label="Verb"><code>machine-flow</code></td>
-<td data-label="Started by"><code>flow --via</code></td>
-<td data-label="Role">Reads a JSON argument array from stdin and prints the flow reply.</td>
+<td data-label="Komut"><code>machine-flow</code></td>
+<td data-label="Başlatan"><code>flow --via</code></td>
+<td data-label="Görevi">Standart girdiden JSON dizisi okur ve Flow'un yanıtını yazar.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="independent-keyboard-view">Independent keyboard view <a class="here" href="#independent-keyboard-view" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>Use <code>kovan -S SOCKET machine-join PIN --interactive --own-window</code> with the six numeric pin fields from the inventory. Press Ctrl-] to leave. In the middle of a paste this sends its end marker first. Without <code>--own-window</code>, the normal shared attachment is unchanged.</p>
-<p>The independent view shows the pane with its colours, attributes, line drawing and cursor, also its shape, clipped to the terminal width. In a smaller terminal it shows the end of the pane, and always the cursor: a narrow one moves to the side with it. Links, titles and clipboard requests in the captured text do not pass. The view looks at the source again a few milliseconds after a key and more seldom while nothing changes: at least every 0.4 seconds. While only the program writes it shows at most twelve pictures in a second. A key or a new size of your terminal wakes it at once. It forwards keyboard bytes directly to the pinned pane. Your terminal is asked for the same cursor key and mouse modes as the program asked for. The mouse modes stay off while rows above or columns at the left are cut off. It creates no source session or attached client, changes no selection or size, and offers no tmux prefix commands. Another client can change windows without redirecting this keyboard.</p>
-<p>Shift+Page Up looks back in the pane's history, for this view alone. Page Up, Page Down, the arrows, Home and End move there, and the last row says how many lines you are back. Any other key only returns to the present and is not sent, because it could answer something that you do not see: Enter confirms what is marked in a menu that may have come up since, one letter can be the whole answer, and Escape stops an agent. Press it again at the present. Ctrl-C and a paste are sent. When the program clears its history or takes the other screen while you look back, the view shows what is there now and keeps its last row: the next key still only returns. The lines keep their place while the pane writes on; lines that wrap can move it when the pane gets another width. While a program in the pane uses the other screen, as an editor does, there is no history, and all keys are its own. Many terminals keep Shift+Page Up for themselves; GNOME Terminal passes it on to this view.</p>
-<p>On the other screen, which this view uses, many terminals make arrow keys of the mouse wheel, and an agent would take them for a choice. The view switches that off (mode <code>?1007</code>), so the wheel does nothing there. A window around the view can give it the wheel as reports of the mouse, <code>ESC [ &lt; 64 ; column ; row M</code> for one step up and 65 for down, while the program has not asked for the mouse. KOVAN Desktop does. Each report moves by three lines. While a program has the other screen it does nothing, and it is never typed.</p>
-<p>The view follows the pane's bracketed paste mode. When both the application and your terminal support it, pasted lines arrive inside one pair of paste markers. Otherwise each newline can act as Enter. When a program changes its paste mode between two looks, as a prompt does at each line and <code>vi</code> at each colon, what somebody types is sent under the new mode. A paste is never sent under another mode than the one it was made in: that stops the view. To know the mode, the view puts a status question (<code>ESC [5n</code>) behind each such change and takes what your terminal sends before its answer as made under the old mode. Until then an Escape key waits, because a cut paste marker begins with the same byte. A terminal that has not answered after two seconds counts as one that never does. Text without markers counts as a paste when more text stands behind a line end in it, when more than 32 letters come in one read, or when a line end comes at once behind a part of such a paste. So a single short line that is copied with its end looks like typing. It is refused only when the program has begun to want markers.</p>
-<p>The view binds to the same process identity as <code>snapshot</code> (PID and start time). It stops when that identity changes or becomes unavailable, including when a foreground job hands the terminal back to its shell. It works on Linux and macOS. Where <code>snapshot</code> cannot identify a process, <code>--own-window</code> refuses input.</p>
-<p>With <code>--follow-pane</code> the view is bound to the pane and its first process alone, as a terminal is. Use it for a shell: programs come and go in the pane, and the view ends with the shell. <strong>Do not use it for an agent.</strong> When the agent ends, what you type for it reaches the shell behind it, and the shell runs it. <code>snapshot --views</code> lists such a view with the pane that it shows, and says nothing about the program that gets its keys: a window compares the <code>process</code> of the pane between two readings. While a program has the other screen, as <code>less</code> and <code>vim</code> do, the terminal makes arrow keys of the wheel, and the program scrolls.</p>
-<p>With <code>--sight</code> the terminal around the view says whether somebody sees it: <code>ESC [ 2 t</code> when nobody does any more, for example because another tab is in front, and <code>ESC [ 1 t</code> when somebody does again. These are the words of terminals for a window that is closed to an icon, and for an open one. They never reach the pane when each of them comes in one write, and in a paste they are text. While nobody sees it the view looks once in five seconds, and at once when it is seen again. Send <code>ESC [ 1 t</code> before you show the terminal and before a key: a key that comes without it wakes the view, too, but when something has changed meanwhile it only shows that and does nothing else, because it could answer something that was not on the screen. Use this flag only in a program that sends the words; a terminal that you start by hand does not.</p>
-<p>With <code>--sight --present</code> the view also says when the picture of now is there: <code>ESC ] 5682 ; present ESC \</code>, once for each <code>ESC [ 1 t</code> and in their order, also when nothing has changed. A program that shows a view on another computer can hold the keys until this answer has come: over a slow line somebody could otherwise press Enter for a question that is still on the screen and no longer in the pane. Other bytes are no proof, because a new size draws the old picture anew. No program in the pane can write this answer: of what it writes only letters and colours pass the view.</p>
-<p>A program that waits for this answer needs a limit of time. A word that falls into an open paste is text, and one that the line cuts is keys, so both stay without an answer. After some seconds without one, close the view and open a new one.</p>
-<p>A view changes no size: a pane that is smaller than your terminal leaves the rest of it empty, and of a larger one you see a part. With <code>--fit</code> the pane gets the size of your terminal, once for each size that it has, and again when you type after another view has changed it. This happens only while nobody else looks: no tmux client is attached to a session with this window, the window holds this pane alone or beside KOVAN's own sidebar, which keeps its width, and nobody has given it a size of its own (<code>window-size</code> on the window, as <code>resize-window</code> sets it), before or after the start of the view. A terminal of less than 40 columns or 10 rows changes nothing. The view leaves no option behind: the next client that attaches decides on the size, as always. When you leave, the pane keeps its last size.</p>
-<p>Use Ctrl-] to leave or send TERM to stop the view. On exit, including TERM, HUP, INT and QUIT, the view discards unread input and restores the terminal. It asks the terminal where its cursor is, and discards everything up to the answer, up to the end of an open paste, and until nothing has come for a moment. This takes as long as the terminal sends, and a line on the screen says so. A terminal that never answers is done when nothing has come for 2 seconds.</p>
-<p>A pause is no proof that a paste has ended, and a paste without markers has no end that the view could see. So the view leaves by itself only when it can prove that nothing is on its way:</p>
+<h3 id="bağımsız-klavye-görünümü">Bağımsız klavye görünümü <a class="here" href="#bağımsız-klavye-görünümü" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Listedeki altı sayılık PIN ile <code>kovan -S SOCKET machine-join PIN --interactive --own-window</code> kullanın. Çıkmak için Ctrl-] tuşlarına basın; bir yapıştırmanın ortasındaysa önce onun bitiş işareti gönderilir. <code>--own-window</code> olmadan, paylaşılan olağan bağlanma değişmez.</p>
+<p>Bağımsız görünüm paneli renkleri, biçimleri, çizgileri ve şekliyle birlikte imleciyle, terminalin genişliğine kesilmiş olarak gösterir. Daha küçük bir terminalde panelin sonunu ve her zaman imleci gösterir; dar terminal imleçle birlikte yana kayar. Okunan metindeki bağlantılar, başlıklar ve pano istekleri geçmez. Görünüm, bir tuştan birkaç milisaniye sonra kaynağa yeniden bakar; hiçbir şey değişmiyorken daha seyrek, ama en az 0,4 saniyede bir. Yalnızca program yazarken saniyede en çok on iki görüntü gösterir. Bir tuş ya da terminalin yeni boyutu onu hemen uyandırır. Klavye baytlarını doğrudan bağlı panele iletir. Terminalinizden, programın istediği imleç tuşu ve fare kipleri istenir; üstte satır ya da solda sütun kesilmişse fare kipleri kapalı kalır. Kaynakta oturum ya da bağlı istemci oluşturmaz, seçimi ya da boyutu değiştirmez ve tmux ön ek komutu sunmaz. Başka bir istemci, bu klavyenin yönünü değiştirmeden pencere değiştirebilir.</p>
+<p>Shift+Page Up, yalnızca bu görünüm için panelin geçmişine bakar. Page Up, Page Down, oklar, Home ve End orada gezinir; son satır kaç satır geride olduğunuzu söyler. Başka her tuş yalnızca şimdiye döner ve gönderilmez, çünkü görmediğiniz bir şeyi yanıtlayabilirdi: Enter, bu arada açılmış bir menüde işaretli olanı onaylar; tek harf yanıtın tamamı olabilir; Escape bir ajanı durdurur. Şimdiye dönünce tuşa yeniden basın. Ctrl-C ve yapıştırma gönderilir. Siz geriye bakarken program geçmişini temizler ya da öteki ekrana geçerse görünüm o anda orada olanı gösterir ve son satırını korur: sonraki tuş yine yalnızca döner. Panel yazmayı sürdürürken satırlar yerinde kalır; panelin genişliği değişirse sarılan satırlar yerini oynatabilir. Paneldeki bir program, bir düzenleyici gibi, öteki ekranı kullanırken geçmiş yoktur ve bütün tuşlar onundur. Pek çok terminal Shift+Page Up tuşunu kendine ayırır; GNOME Terminal onu bu görünüme iletir.</p>
+<p>Bu görünümün kullandığı öteki ekranda pek çok terminal fare tekerleğini ok tuşuna çevirir; ajan da bunu bir seçim sanabilir. Görünüm bunu kapatır (<code>?1007</code> kipi); tekerlek orada bir şey yapmaz. Görünümü saran bir pencere, program fareyi istememişken tekerleği fare bildirimi olarak verebilir: bir adım yukarı için <code>ESC [ &lt; 64 ; column ; row M</code>, aşağı için 65. KOVAN Desktop böyle yapar. Her bildirim üç satır kaydırır. Bir program öteki ekrandayken bir şey yapmaz ve hiçbir zaman yazılmaz.</p>
+<p>Görünüm, panelin parantezli yapıştırma kipini izler. Hem uygulama hem terminaliniz destekliyorsa yapıştırılan satırlar tek bir yapıştırma işareti çiftinin içinde gelir. Yoksa her satır sonu Enter gibi davranabilir. Bir program iki bakış arasında yapıştırma kipini değiştirirse, bir komut satırının her satırda ve <code>vi</code>'nin her iki noktada yaptığı gibi, yazılanlar yeni kiple gönderilir. Bir yapıştırma ise hiçbir zaman yapıldığı kipten başka bir kiple gönderilmez; bu, görünümü durdurur. Kipi bilmek için görünüm her böyle değişikliğin ardından bir durum sorusu (<code>ESC [5n</code>) koyar ve terminalinizin yanıttan önce gönderdiğini eski kipte yapılmış sayar. O zamana kadar Escape tuşu bekler, çünkü kesilmiş bir yapıştırma işareti aynı baytla başlar. İki saniye içinde yanıt vermeyen terminal, hiç vermeyecek sayılır. İşaretsiz metin; içindeki bir satır sonunun ardından başka metin geliyorsa, tek okumada 32'den çok harf geldiyse ya da böyle bir yapıştırmanın bir bölümünden hemen sonra satır sonu geldiyse yapıştırma sayılır. Bu yüzden sonuyla birlikte kopyalanmış tek bir kısa satır, elle yazılmış gibi görünür; yalnızca program işaret istemeye başlamışsa reddedilir.</p>
+<p>Görünüm, <code>snapshot</code> ile aynı süreç kimliğine (PID ve başlama zamanı) bağlanır. Bu kimlik değişince ya da okunamaz olunca durur; öndeki bir iş terminali kabuğuna geri verince de. Linux'ta ve macOS'ta çalışır. <code>snapshot</code> bir süreci tanıyamıyorsa <code>--own-window</code> girdiyi reddeder.</p>
+<p><code>--follow-pane</code> ile görünüm, bir terminal gibi yalnızca panele ve onun ilk sürecine bağlanır. Bunu bir kabuk için kullanın: panelde programlar gelip gider, görünüm kabukla birlikte biter. <strong>Bir ajan için kullanmayın.</strong> Ajan bitince ona yazdığınız, arkasındaki kabuğa ulaşır ve kabuk onu çalıştırır. <code>snapshot --views</code> böyle bir görünümü, gösterdiği panelle birlikte listeler ve tuşlarını alan program hakkında bir şey söylemez: pencere, iki okuma arasında panelin <code>process</code> alanını karşılaştırır. <code>less</code> ve <code>vim</code> gibi öteki ekranı kullanan bir program varken terminal tekerleği ok tuşuna çevirir ve program kayar.</p>
+<p><code>--sight</code> ile görünümü saran terminal, onu birinin görüp görmediğini söyler: artık kimse görmüyorsa, örneğin öne başka bir sekme geldiyse <code>ESC [ 2 t</code>, yeniden görülüyorsa <code>ESC [ 1 t</code>. Bunlar terminallerin, simge durumuna küçültülen ve açılan pencere için kullandığı sözlerdir. Her biri tek yazmada gelirse panele ulaşmaz; yapıştırmanın içinde ise metindir. Kimse görmezken görünüm beş saniyede bir bakar, yeniden görülünce hemen. Terminali göstermeden önce ve bir tuştan önce <code>ESC [ 1 t</code> gönderin: onsuz gelen bir tuş da görünümü uyandırır, ama bu arada bir şey değiştiyse yalnızca onu gösterir ve başka bir şey yapmaz, çünkü ekranda olmayan bir şeyi yanıtlayabilirdi. Bu seçeneği yalnızca bu sözleri gönderen bir programda kullanın; elle başlattığınız terminal göndermez.</p>
+<p><code>--sight --present</code> ile görünüm, şimdinin görüntüsü geldiğinde bunu da söyler: her <code>ESC [ 1 t</code> için bir kez ve sırasıyla, hiçbir şey değişmemiş olsa bile <code>ESC ] 5682 ; present ESC \</code>. Başka bir bilgisayardaki görünümü gösteren bir program, bu yanıt gelene kadar tuşları tutabilir: yavaş bir hatta biri, ekranda hâlâ duran ama panelde artık olmayan bir soru için Enter'a basabilirdi. Başka baytlar kanıt değildir, çünkü yeni bir boyut eski görüntüyü yeniden çizer. Paneldeki hiçbir program bu yanıtı yazamaz: yazdıklarından yalnızca harfler ve renkler görünümden geçer.</p>
+<p>Bu yanıtı bekleyen bir programın süre sınırı olmalıdır. Açık bir yapıştırmanın içine düşen söz metin, hattın kestiği söz ise tuş sayılır; ikisi de yanıtsız kalır. Birkaç saniye yanıt gelmezse görünümü kapatıp yenisini açın.</p>
+<p>Görünüm hiçbir boyutu değiştirmez: terminalinizden küçük bir panel kalanını boş bırakır, büyüğünün bir bölümünü görürsünüz. <code>--fit</code> ile panel, terminalinizin her boyutu için bir kez ve başka bir görünüm değiştirdikten sonra siz yazınca yeniden, terminalinizin boyutunu alır. Bu yalnızca başka kimse bakmıyorken olur: bu pencerenin bulunduğu bir oturuma bağlı tmux istemcisi yoktur, pencerede bu panel tek başına ya da genişliğini koruyan KOVAN kenar çubuğuyla durur ve görünüm başlamadan önce ya da sonra kimse pencereye kendi boyutunu vermemiştir (<code>resize-window</code> ile olduğu gibi pencerede <code>window-size</code>). 40 sütundan ya da 10 satırdan küçük terminal hiçbir şeyi değiştirmez. Görünüm arkasında bir ayar bırakmaz: bağlanan bir sonraki istemci boyuta her zamanki gibi karar verir. Çıktığınızda panel son boyutunu korur.</p>
+<p>Çıkmak için Ctrl-] kullanın ya da görünümü durdurmak için TERM gönderin. TERM, HUP, INT ve QUIT de içinde, çıkarken görünüm okunmamış girdiyi atar ve terminali eski haline getirir. Terminale imlecinin yerini sorar ve yanıta kadar, açık bir yapıştırmanın sonuna kadar ve bir an hiçbir şey gelmeyene kadar her şeyi atar. Bu, terminal gönderdiği sürece devam eder; ekrandaki bir satır bunu söyler. Hiç yanıt vermeyen terminalde, 2 saniye bir şey gelmeyince biter.</p>
+<p>Bir duraklama, yapıştırmanın bittiğini kanıtlamaz; işaretsiz bir yapıştırmanın da görünümün görebileceği bir sonu yoktur. Bu yüzden görünüm, ancak yolda bir şey olmadığını kanıtlayabiliyorsa kendiliğinden çıkar:</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>What came last</th>
-<th>On the way out</th>
+<th>En son ne geldi?</th>
+<th>Çıkarken</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="What came last">Nothing, or only keys with a name, control keys and the mouse</td>
-<td data-label="On the way out">leaves</td>
+<td data-label="En son ne geldi?">Hiçbir şey ya da yalnızca adı olan tuşlar, denetim tuşları ve fare</td>
+<td data-label="Çıkarken">çıkar</td>
 </tr>
 <tr>
-<td data-label="What came last">Text, all of it while the program wants paste markers and your terminal has said that it makes them</td>
-<td data-label="On the way out">leaves</td>
+<td data-label="En son ne geldi?">Metin; hepsi program yapıştırma işareti isterken geldi ve terminaliniz bunları koyduğunu söyledi</td>
+<td data-label="Çıkarken">çıkar</td>
 </tr>
 <tr>
-<td data-label="What came last">A paste between its markers, and nothing behind its end</td>
-<td data-label="On the way out">leaves</td>
+<td data-label="En son ne geldi?">İşaretlerinin arasında bir yapıştırma ve sonunun ardında hiçbir şey</td>
+<td data-label="Çıkarken">çıkar</td>
 </tr>
 <tr>
-<td data-label="What came last">Any text without that proof, however little, also when the view ends by itself or by TERM</td>
-<td data-label="On the way out">asks</td>
+<td data-label="En son ne geldi?">Bu kanıt olmadan, ne kadar az olursa olsun herhangi bir metin; görünüm kendiliğinden ya da TERM ile bitse de</td>
+<td data-label="Çıkarken">sorar</td>
 </tr>
 <tr>
-<td data-label="What came last">The terminal does not answer any more</td>
-<td data-label="On the way out">asks after 2 seconds</td>
+<td data-label="En son ne geldi?">Terminal artık yanıt vermiyor</td>
+<td data-label="Çıkarken">2 saniye sonra sorar</td>
 </tr>
 <tr>
-<td data-label="What came last">A paste whose end marker has not come</td>
-<td data-label="On the way out">waits for the marker</td>
+<td data-label="En son ne geldi?">Bitiş işareti gelmemiş bir yapıştırma</td>
+<td data-label="Çıkarken">işareti bekler</td>
 </tr>
 <tr>
-<td data-label="What came last">Anything, in a view with <code>--last</code>, or one that a program has opened for itself, as KOVAN Desktop does</td>
-<td data-label="On the way out">leaves at once: the terminal ends with it</td>
+<td data-label="En son ne geldi?"><code>--last</code> ile açılmış ya da KOVAN Desktop gibi bir programın kendisi için açtığı görünümde ne gelirse gelsin</td>
+<td data-label="Çıkarken">hemen çıkar: terminal onunla birlikte biter</td>
 </tr>
 </tbody>
 </table></div>
-<p>With <code>--last</code> whoever starts the view says that nothing reads the terminal after it. Only the starter can know that: the whole way to the keyboard has to end with the view. Do not use it by hand over SSH or for the first program of a multiplexer's pane, where a shell or a neighbour goes on reading. Without <code>--last</code> the last row holds for a view that was opened with <code>--view</code> and is the first program of its terminal, while none of <code>SSH_CONNECTION</code>, <code>SSH_TTY</code>, <code>TMUX</code>, <code>STY</code> and <code>ZELLIJ</code> says that its keys come from another terminal.</p>
-<p>At the start the view asks your terminal for paste markers and whether it makes them now (<code>ESC [?2004$p</code>). A terminal that says no, or does not know this question, gives no proof, and there the view asks after any text. GNOME Terminal, tmux 3.8 and KOVAN Desktop answer it. No question can see past a program between the view and your terminal: a multiplexer that knows the markers answers for itself, also when the terminal around it makes none.</p>
-<p>It asks in the last row: <code>Type 4821 to leave</code>. The digits are new each time. They count after half a second in which nothing else has come, and any other key clears them. Without them the view leaves when nothing at all has come for 30 seconds. On macOS the view may ask once more often than on Linux, because a terminal there hands over less at a time and the view cannot always tell that a paste has ended. What comes after that reaches the program behind the view, and a shell runs it line by line. A script that sends TERM behind text has to close the terminal, wait, or use KILL. Paste a large text into the program's own window, not into this view.</p>
-<p>SIGKILL cannot run cleanup. The view reads ahead in 256-byte chunks (up to 16 KiB queued in the process), but a forced kill can still leave the terminal in raw mode and unread text in the caller's input queue. Bytes arriving after exit also go to the caller.</p>
-<p>The window must have exactly one live pane with input enabled; KOVAN's own sidebar beside it does not count. Set <code>synchronize-panes</code> to <code>off</code> on both the window and the pane. A pane override cannot opt a synchronized window back in. Splitting the window or enabling synchronization ends the view and discards pending input. Entering copy mode, replacing the pinned process or closing the pane also ends the view. A managed server still refuses interactive access. Operator access uses the original socket and session name. Rejoin explicitly with a fresh pin after a change.</p>
-<h2 id="pane-options">Pane options <a class="here" href="#pane-options" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>KOVAN stores its per-pane state as tmux user options. Wrappers may set <code>@kovan-agent</code> (agent name used for detection) and <code>@kovan-name</code> (display label). The others are written by KOVAN: <code>@kovan-sidebar</code>, <code>@kovan-session</code>, <code>@kovan-ending</code>, <code>@kovan-sample</code>, <code>@kovan-report</code>, <code>@kovan-task</code>, <code>@kovan-lane</code>, <code>@kovan-unsaved</code> (why the layout is not saved).</p>
-<h2 id="activity-and-the-read-only-desk">Activity and the read-only desk <a class="here" href="#activity-and-the-read-only-desk" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>The standard desk holds a single-instance lock per source server. Both <code>desk</code> and <code>desk --monitor</code> list panes without attaching. The activity feed can prevent an interactive attachment. Each <code>[[machine]]</code> entry defaults to monitoring. Set <code>input = true</code> only for a personal endpoint where you intend to type. Managed endpoints always refuse interactive joins.</p>
-<h3 id="the-activity-feed">The activity feed <a class="here" href="#the-activity-feed" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>To report a background workload, publish one private JSON object at an absolute path supplied in <code>KOVAN_ACTIVITY_FILE</code>. An installed build can instead read <code>lib/kovan/activity.toml</code> under its installation prefix (the directory above the one holding the <code>kovan</code> executable), with two string fields, <code>socket</code> and <code>file</code>, both absolute paths. Its policy applies only to the matching socket. <code>KOVAN_ACTIVITY_FILE</code> takes precedence and applies to every socket. An <code>activity.toml</code> that is not a regular file, exceeds 8 KiB or does not parse still turns the feed on, with no data, so it fails closed.
-The JSON file must be a regular file (not a link) of at most 64 KiB with exactly three members. A fresh observation uses a Unix timestamp in seconds (<code>observed_at</code>), the exact socket path of the tmux server (<code>socket</code>), and a list of unique session/window pairs (<code>seats</code>) with nonnegative job counts up to 40. Session and window names are printable, up to 256 characters, and match the tmux session name and window name exactly. For example, the following snapshot is intentionally expired.</p>
+<p><code>--last</code> ile görünümü başlatan, ondan sonra terminali kimsenin okumayacağını söyler. Bunu yalnızca başlatan bilebilir: klavyeye giden yolun tamamı görünümle birlikte bitmelidir. Onu elle SSH üzerinden ya da bir çoğullayıcı panelinin ilk programı için kullanmayın; orada bir kabuk ya da komşu okumayı sürdürür. <code>--last</code> olmadan son satır, <code>--view</code> ile açılmış ve terminalinin ilk programı olan bir görünüm için geçerlidir; <code>SSH_CONNECTION</code>, <code>SSH_TTY</code>, <code>TMUX</code>, <code>STY</code> ve <code>ZELLIJ</code> değişkenlerinin hiçbiri, tuşların başka bir terminalden geldiğini söylemiyorsa.</p>
+<p>Görünüm başlarken terminalinizden yapıştırma işareti ister ve bunları şu anda koyup koymadığını sorar (<code>ESC [?2004$p</code>). Hayır diyen ya da bu soruyu bilmeyen terminal kanıt vermez; orada görünüm her metinden sonra sorar. GNOME Terminal, tmux 3.8 ve KOVAN Desktop yanıtlar. Hiçbir soru, görünümle terminaliniz arasındaki bir programın ötesini göremez: işaretleri bilen bir çoğullayıcı, çevresindeki terminal hiç koymasa da kendi adına yanıt verir.</p>
+<p>Son satırda sorar: <code>Type 4821 to leave</code>. Rakamlar her seferinde yenidir. Yarım saniye başka bir şey gelmedikten sonra sayılırlar, başka bir tuş onları siler. Rakamlar yazılmazsa görünüm, 30 saniye hiçbir şey gelmeyince çıkar. macOS'ta görünüm Linux'takinden daha sık sorabilir, çünkü oradaki terminal bir seferde daha az verir ve görünüm bir yapıştırmanın bittiğini her zaman anlayamaz. Bundan sonra gelen, görünümün arkasındaki programa ulaşır; bir kabuk onu satır satır çalıştırır. Metnin ardından TERM gönderen bir betik terminali kapatmalı, beklemeli ya da KILL kullanmalıdır. Büyük bir metni bu görünüme değil, programın kendi penceresine yapıştırın.</p>
+<p>SIGKILL temizlik yapamaz. Görünüm 256 baytlık parçalarla önceden okur (süreçte en çok 16 KiB sırada bekler), ama zorla sonlandırma terminali ham kipte ve okunmamış metni çağıranın girdi kuyruğunda bırakabilir. Çıkıştan sonra gelen baytlar da çağırana gider.</p>
+<p>Pencerede girdisi açık tam bir canlı panel bulunmalıdır; yanındaki KOVAN kenar çubuğu sayılmaz. Hem pencerede hem panelde <code>synchronize-panes</code> ayarını <code>off</code> yapın. Panele özel bir ayar, eşitlenmiş bir pencereyi geri açamaz. Pencereyi bölmek ya da eşitlemeyi açmak görünümü bitirir ve bekleyen girdiyi atar. Kopyalama kipine girmek, bağlı sürecin değişmesi ya da panelin kapanması da görünümü bitirir. Yönetilen sunucu etkileşimli erişimi yine reddeder. Yönetici erişimi, asıl soketi ve oturum adını kullanır. Bir değişiklikten sonra yeni bir PIN ile açıkça yeniden bağlanın.</p>
+<h2 id="panel-seçenekleri">Panel seçenekleri <a class="here" href="#panel-seçenekleri" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN panel başına durumunu tmux kullanıcı seçenekleri olarak saklar. Ajanı başlatan betikler <code>@kovan-agent</code> (algılamada kullanılan ajan adı) ve <code>@kovan-name</code> (gösterilen etiket) yazabilir. Ötekileri KOVAN yazar: <code>@kovan-sidebar</code>, <code>@kovan-session</code>, <code>@kovan-ending</code>, <code>@kovan-sample</code>, <code>@kovan-report</code>, <code>@kovan-task</code>, <code>@kovan-lane</code>, <code>@kovan-unsaved</code> (düzenin neden kaydedilmediği).</p>
+<h2 id="etkinlik-ve-yalnızca-okunan-masa">Etkinlik ve yalnızca okunan masa <a class="here" href="#etkinlik-ve-yalnızca-okunan-masa" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Olağan masa, kaynak sunucu başına tek kopya kilidi tutar. <code>desk</code> de <code>desk --monitor</code> da panelleri bağlanmadan listeler. Etkinlik dosyası, etkileşimli bağlanmayı önleyebilir. Her <code>[[machine]]</code> kaydı başlangıçta yalnızca izler. <code>input = true</code> ayarını yalnızca yazmak istediğiniz kişisel bir bilgisayar için yapın. Yönetilen bilgisayarlar etkileşimli bağlanmayı her zaman reddeder.</p>
+<h3 id="etkinlik-dosyası">Etkinlik dosyası <a class="here" href="#etkinlik-dosyası" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Arka plandaki bir işi bildirmek için <code>KOVAN_ACTIVITY_FILE</code> ile verilen tam yolda tek bir özel JSON nesnesi yayımlayın. Kurulu bir KOVAN onun yerine kurulum ön ekindeki (<code>kovan</code> programını tutan klasörün üstü) <code>lib/kovan/activity.toml</code> dosyasını okuyabilir; içinde ikisi de tam yol olan <code>socket</code> ve <code>file</code> metin alanları bulunur ve kuralı yalnızca eşleşen soket için geçerlidir. <code>KOVAN_ACTIVITY_FILE</code> önce gelir ve bütün soketler için geçerlidir. Sıradan bir dosya olmayan, 8 KiB'yi aşan ya da okunamayan bir <code>activity.toml</code> yine de etkinlik denetimini, veri olmadan, açar; yani güvenli tarafta kalır.</p>
+<p>JSON dosyası en çok 64 KiB'lik sıradan bir dosya olmalı (bağlantı olamaz) ve tam üç üye içermelidir: saniye olarak Unix zamanı (<code>observed_at</code>), tmux sunucusunun tam soket yolu (<code>socket</code>) ve iş sayıları 0–40 arasında olan benzersiz oturum/pencere çiftlerinin listesi (<code>seats</code>). Oturum ve pencere adları yazdırılabilir, en çok 256 karakterdir ve tmux'taki adlarla birebir eşleşir. Aşağıdaki örneğin süresi bilerek geçmiştir.</p>
 <pre><code class="language-json">{&quot;observed_at&quot;:1,&quot;socket&quot;:&quot;/example/server.sock&quot;,&quot;seats&quot;:[{&quot;session&quot;:&quot;studio&quot;,&quot;window&quot;:&quot;review&quot;,&quot;jobs&quot;:1}]}
 </code></pre>
-<p>An observation counts only if its socket matches the pane's server and it is at most 30 seconds old and not from the future. Unknown members, a duplicate pair or a count above 40 make the whole file invalid.</p>
-<h3 id="combined-state">Combined state <a class="here" href="#combined-state" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Bir gözlem, ancak soketi panelin sunucusuyla eşleşiyorsa, en çok 30 saniyelikse ve gelecekten değilse sayılır. Bilinmeyen üye, yinelenen çift ya da 40'ın üzerinde bir sayı dosyanın tamamını geçersiz yapar.</p>
+<h3 id="birleşik-durum">Birleşik durum <a class="here" href="#birleşik-durum" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
-<li><code>state</code> combines evidence for <code>list</code>, <code>board</code>, <code>inbox</code>, <code>wait</code>, Home, the sidebar and the desk rail. Any active background work (<code>jobs</code> above 0) overrides an otherwise idle, unknown, working or done pane and makes it <code>working</code>. Blocked and down retain priority. While the feed is on, an <code>idle</code> pane without a fresh count for its window reads <code>unknown</code>. A count of 0 leaves <code>idle</code> unchanged. - <code>pane_state</code> preserves the terminal reading. Check <code>state_source</code> (<code>pane</code>, <code>report</code>, <code>background</code> or <code>activity</code>), <code>state_reason</code> (the detection rule, or <code>active_background_jobs</code>, <code>unmapped_worker</code>, <code>activity_unavailable</code>, <code>idle_title_without_empty_composer</code>), <code>activity_observed_at</code>, <code>job_count</code> and <code>activity_status</code> (<code>disabled</code>, <code>fresh</code>, <code>unmapped</code>, <code>unavailable</code>) for the reason. A missing count (<code>null</code>) is distinct from zero.</li>
-<li>A missing worker or unavailable feed vetoes an idle assignment: Flow places work only on a pane whose terminal and combined state are both idle and whose feed is either off or fresh with zero jobs. A title without a matching ready prompt is inconclusive (<code>unknown</code>). For Codex, a visible scroll indicator such as <code>↓ Back to bottom</code> or <code>Earlier messages available</code> reads <code>blocked</code> (<code>codex_scrolled</code>) until you return to the bottom. A missing or stale feed cannot authorize work. - <code>roster --local --json</code> additionally reports unregistered local windows named with a T, number, hyphen and codename. They have <code>registered=false</code> and <code>agent_ready=false</code>. The optional <code>codename</code> in <code>list</code> is the same display label, taken from such a window name. It grants no rights.</li>
-<li><code>list</code> and <code>inbox</code> use the current session unless selected explicitly. <code>inbox --all --stale</code> shows pending handoffs at least four hours old. The age in milliseconds and the <code>needs_review</code> flag are advisory. KOVAN never silently deletes or accepts an old request.</li>
+<li><code>state</code>; <code>list</code>, <code>board</code>, <code>inbox</code>, <code>wait</code>, Home, kenar çubuğu ve masa listesi için kanıtları birleştirir. Arka planda süren herhangi bir iş (<code>jobs</code> 0'dan büyük), boşta, belirsiz, çalışan ya da bitmiş bir paneli <code>working</code> yapar. Sizi bekleyen ve kapalı durumları önceliğini korur. Etkinlik denetimi açıkken penceresi için taze sayısı olmayan <code>idle</code> bir panel <code>unknown</code> görünür. 0 sayısı <code>idle</code> durumunu değiştirmez.</li>
+<li><code>pane_state</code> terminalden okunanı korur. Nedeni için <code>state_source</code> (<code>pane</code>, <code>report</code>, <code>background</code> ya da <code>activity</code>), <code>state_reason</code> (algılama kuralı ya da <code>active_background_jobs</code>, <code>unmapped_worker</code>, <code>activity_unavailable</code>, <code>idle_title_without_empty_composer</code>), <code>activity_observed_at</code>, <code>job_count</code> ve <code>activity_status</code> (<code>disabled</code>, <code>fresh</code>, <code>unmapped</code>, <code>unavailable</code>) alanlarına bakın. Bulunmayan sayı (<code>null</code>) sıfırla aynı değildir.</li>
+<li>Listede olmayan bir çalışan ya da ulaşılamayan etkinlik dosyası boşta sayılmayı engeller: Flow, işi yalnızca terminal durumu da birleşik durumu da boşta olan ve etkinlik denetimi kapalı ya da sıfır işle taze olan bir panele verir. Hazır satırı eşleşmeyen bir başlık kesin değildir (<code>unknown</code>). Codex için <code>↓ Back to bottom</code> ya da <code>Earlier messages available</code> gibi görünen bir kaydırma işareti, siz en alta dönene kadar <code>blocked</code> (<code>codex_scrolled</code>) okunur. Eksik ya da eski bir etkinlik dosyası işe izin veremez.</li>
+<li><code>roster --local --json</code> ayrıca adı T, sayı, tire ve kod adından oluşan kayıtsız yerel pencereleri bildirir; bunlarda <code>registered=false</code> ve <code>agent_ready=false</code> olur. <code>list</code> içindeki isteğe bağlı <code>codename</code>, böyle bir pencere adından alınan aynı gösterim etiketidir ve hiçbir yetki vermez.</li>
+<li><code>list</code> ve <code>inbox</code>, açıkça seçilmedikçe o anki oturumu kullanır. <code>inbox --all --stale</code> en az dört saatlik bekleyen devirleri gösterir. Milisaniye olarak yaş ve <code>needs_review</code> işareti yalnızca bilgidir. KOVAN eski bir isteği sessizce silmez ya da kabul etmez.</li>
 </ul>
-<h3 id="in-the-rail">In the rail <a class="here" href="#in-the-rail" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>A row with background work shows a <code>N JOB</code> or <code>N JOBS</code> badge (<code>N◆</code> when the rail is narrow). For a recognized agent, <code>◇</code> before the label marks a window missing from a valid feed (unmapped), <code>?</code> before the label marks an unavailable feed, and <code>?</code> after the label marks an idle title without a confirmed empty composer. The bottom line explains the selected marker.</p>
-</article><div class="steps"><a class="prev" href="../kovan/wiki-check-up.html"><small>Önceki</small>Kontrol ve dil</a><a class="next" href="../kovan/settings.html"><small>Sonraki</small>Settings</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/cli.md">Bu sayfanın metni GitHub'da</a></p></main>
-<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#global-form">Global form</a><a class="h3" href="#exit-status">Exit status</a><a class="h2" href="#command-index">Command index</a><a class="h2" href="#sessions-and-navigation">Sessions and navigation</a><a class="h3" href="#kovan-no-verb">kovan (no verb)</a><a class="h3" href="#home">home</a><a class="h3" href="#desk">desk</a><a class="h3" href="#desk---machines">desk --machines</a><a class="h3" href="#start">start</a><a class="h3" href="#demo">demo</a><a class="h3" href="#open">open</a><a class="h3" href="#next">next</a><a class="h3" href="#list">list</a><a class="h3" href="#snapshot">snapshot</a><a class="h3" href="#timeline">timeline</a><a class="h3" href="#question">question</a><a class="h3" href="#preview">preview</a><a class="h3" href="#classify">classify</a><a class="h3" href="#report">report</a><a class="h3" href="#hook">hook</a><a class="h2" href="#task-board">Task board</a><a class="h3" href="#board">board</a><a class="h3" href="#task">task</a><a class="h3" href="#lane">lane</a><a class="h2" href="#waiting-and-attention">Waiting and attention</a><a class="h3" href="#wait">wait</a><a class="h3" href="#inbox">inbox</a><a class="h3" href="#fleet">fleet</a><a class="h2" href="#handoff-journal">Handoff journal</a><a class="h3" href="#handoff">handoff</a><a class="h3" href="#accept">accept</a><a class="h3" href="#cancel">cancel</a><a class="h3" href="#restore">restore</a><a class="h3" href="#history">history</a><a class="h2" href="#machines">Machines</a><a class="h3" href="#machines-1">machines</a><a class="h3" href="#roster">roster</a><a class="h3" href="#transfer">transfer</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#optional-tools">Optional tools</a><a class="h3" href="#review">review</a><a class="h3" href="#browse">browse</a><a class="h3" href="#remote">remote</a><a class="h2" href="#doctor-and-check-up">Doctor and check-up</a><a class="h2" href="#version-and-help">Version and help</a><a class="h2" href="#internal-verbs">Internal verbs</a><a class="h3" href="#independent-keyboard-view">Independent keyboard view</a><a class="h2" href="#pane-options">Pane options</a><a class="h2" href="#activity-and-the-read-only-desk">Activity and the read-only desk</a><a class="h3" href="#the-activity-feed">The activity feed</a><a class="h3" href="#combined-state">Combined state</a><a class="h3" href="#in-the-rail">In the rail</a></aside>
+<h3 id="listede">Listede <a class="here" href="#listede" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Arka planda işi olan satır <code>N JOB</code> ya da <code>N JOBS</code> etiketi gösterir (liste darsa <code>N◆</code>). Tanınan bir ajanda etiketin önündeki <code>◇</code>, geçerli bir etkinlik dosyasında penceresinin bulunmadığını; öndeki <code>?</code>, etkinlik dosyasına ulaşılamadığını; etiketin ardındaki <code>?</code> ise yazı alanının boş olduğu doğrulanmamış bir boşta başlığını gösterir. En alttaki satır, seçili işareti açıklar.</p>
+</article><div class="steps"><a class="prev" href="../kovan/wiki-check-up.html"><small>Önceki</small>Kontrol ve dil</a><a class="next" href="../kovan/settings.html"><small>Sonraki</small>Ayarlar</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/cli.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#genel-biçim">Genel biçim</a><a class="h3" href="#çıkış-kodları">Çıkış kodları</a><a class="h2" href="#komut-dizini">Komut dizini</a><a class="h2" href="#oturumlar-ve-gezinme">Oturumlar ve gezinme</a><a class="h3" href="#kovan-komutsuz">kovan (komutsuz)</a><a class="h3" href="#home">home</a><a class="h3" href="#desk">desk</a><a class="h3" href="#desk---machines">desk --machines</a><a class="h3" href="#start">start</a><a class="h3" href="#demo">demo</a><a class="h3" href="#open">open</a><a class="h3" href="#next">next</a><a class="h3" href="#list">list</a><a class="h3" href="#snapshot">snapshot</a><a class="h3" href="#timeline">timeline</a><a class="h3" href="#question">question</a><a class="h3" href="#preview">preview</a><a class="h3" href="#classify">classify</a><a class="h3" href="#report">report</a><a class="h3" href="#hook">hook</a><a class="h2" href="#görev-panosu">Görev panosu</a><a class="h3" href="#board">board</a><a class="h3" href="#task">task</a><a class="h3" href="#lane">lane</a><a class="h2" href="#bekleme-ve-ilgi">Bekleme ve ilgi</a><a class="h3" href="#wait">wait</a><a class="h3" href="#inbox">inbox</a><a class="h3" href="#fleet">fleet</a><a class="h2" href="#devir-defteri">Devir defteri</a><a class="h3" href="#handoff">handoff</a><a class="h3" href="#accept">accept</a><a class="h3" href="#cancel">cancel</a><a class="h3" href="#restore">restore</a><a class="h3" href="#history">history</a><a class="h2" href="#makineler">Makineler</a><a class="h3" href="#machines">machines</a><a class="h3" href="#roster">roster</a><a class="h3" href="#transfer">transfer</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#i̇steğe-bağlı-araçlar">İsteğe bağlı araçlar</a><a class="h3" href="#review">review</a><a class="h3" href="#browse">browse</a><a class="h3" href="#remote">remote</a><a class="h2" href="#kurulum-denetimi">Kurulum denetimi</a><a class="h2" href="#sürüm-ve-yardım">Sürüm ve yardım</a><a class="h2" href="#i̇ç-komutlar">İç komutlar</a><a class="h3" href="#bağımsız-klavye-görünümü">Bağımsız klavye görünümü</a><a class="h2" href="#panel-seçenekleri">Panel seçenekleri</a><a class="h2" href="#etkinlik-ve-yalnızca-okunan-masa">Etkinlik ve yalnızca okunan masa</a><a class="h3" href="#etkinlik-dosyası">Etkinlik dosyası</a><a class="h3" href="#birleşik-durum">Birleşik durum</a><a class="h3" href="#listede">Listede</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

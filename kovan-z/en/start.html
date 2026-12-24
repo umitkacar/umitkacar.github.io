@@ -25,11 +25,14 @@
 <details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
 <main id="text"><article><h1 id="start-your-agents-on-your-iphone">Start: your agents on your iPhone</h1>
 <p>About ten minutes, once. After that, opening the app is enough.</p>
+<blockquote>
+<p><strong>For now you need a Mac with Xcode.</strong> Only from there does the app come onto the iPhone today, by cable: <a href="develop.html#put-the-app-on-a-phone">how</a>, and it takes some minutes more. With a Linux computer alone you can set up the computer's side, and the phone waits until the app is in the App Store.</p>
+</blockquote>
 <p><strong>You need</strong></p>
 <ul>
 <li>a Mac or a Linux computer with KOVAN and Claude Code, or another agent running in KOVAN: <a href="kovan/from-zero.html">from zero, line by line</a>;</li>
-<li>Python 3.11 or later on that computer (on a Mac: <code>brew install python</code>);</li>
-<li>an iPhone with iOS 17 or later. The app is not in the App Store yet: <a href="develop.html#put-the-app-on-a-phone">put it on your phone</a> from a Mac with Xcode;</li>
+<li>Python 3.11 or later and Git on that computer (on a Mac: <code>brew install python</code>; on Ubuntu: <code>sudo apt install git</code>);</li>
+<li>an iPhone with iOS 17 or later, with the app on it;</li>
 <li>both on the same Wi-Fi, or both on <a href="https://tailscale.com">Tailscale</a>. Tailscale also works away from home.</li>
 </ul>
 <h2 id="let-your-agent-do-the-computers-part">Let your agent do the computer's part <a class="here" href="#let-your-agent-do-the-computers-part" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -61,17 +64,17 @@ chmod +x ~/.local/bin/kovan-app
 </code></pre>
 <p><code>kovan-app --help</code> must answer. <code>command not found</code>? Then your terminal does not know the folder yet. Once: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>), then a new terminal window.</p>
 <h2 id="2-start-it">2. Start it <a class="here" href="#2-start-it" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>With Tailscale on the computer and on the phone:</p>
-<pre><code class="language-sh">kovan-app serve -L kovan
-</code></pre>
-<p>Without it, at home only:</p>
+<p>At home, in your own network:</p>
 <pre><code class="language-sh">kovan-app serve -L kovan --host lan
 </code></pre>
-<p>It says <code>kovan not found</code>? The KOVAN installer leaves your PATH alone. Tell your shell once where it put <code>kovan</code>, then open a new window: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>). Or name the program: <code>kovan-app serve -L kovan --kovan ~/.local/bin/kovan</code> (the installer printed the path at its end).</p>
-<p>Leave this window open. On a Mac, <code>caffeinate -is</code> in front keeps the computer awake: <code>caffeinate -is kovan-app serve -L kovan</code>. On an Ubuntu desktop switch Automatic Suspend off under Settings, Power. A computer that sleeps cannot answer the phone.</p>
+<p>With Tailscale on the computer and on the phone, also from outside:</p>
+<pre><code class="language-sh">kovan-app serve -L kovan
+</code></pre>
+<p>It says <code>kovan not found</code>? The KOVAN installer leaves your PATH alone. Tell your shell once where it put <code>kovan</code>, then open a new window: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>). Or name the program: add <code>--kovan ~/.local/bin/kovan</code> to your line (the installer printed the path at its end).</p>
+<p>Leave this window open. On a Mac, <code>caffeinate -is</code> in front keeps the computer awake: <code>caffeinate -is kovan-app serve -L kovan --host lan</code>. On an Ubuntu desktop switch Automatic Suspend off under Settings, Power. A computer that sleeps cannot answer the phone.</p>
 <p>On Ubuntu with its firewall switched on, the phone finds nothing until you let it in: <a href="troubleshooting.html#on-the-computer">one line</a>.</p>
 <h2 id="3-show-the-code">3. Show the code <a class="here" href="#3-show-the-code" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>In a second window, and make it large: the code needs 61 columns and about 40 rows, more than a new window has. The window says when it is too small, and the code appears by itself as soon as there is room.</p>
+<p>In a second window, and make it large: the code needs more room than a new window has. When it is too small, the program says how large it has to be, and the code appears by itself.</p>
 <pre><code class="language-sh">kovan-app pair
 </code></pre>
 <h2 id="4-scan-it">4. Scan it <a class="here" href="#4-scan-it" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -174,6 +177,6 @@ chmod 600 ~/.config/kovan-app/machines.toml
 </article><div class="steps"><a class="next" href="pairing.html"><small>Next</small>Pairing</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/start.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#let-your-agent-do-the-computers-part">Let your agent do the computer&#x27;s part</a><a class="h2" href="#1-get-the-small-server">1. Get the small server</a><a class="h2" href="#2-start-it">2. Start it</a><a class="h2" href="#3-show-the-code">3. Show the code</a><a class="h2" href="#4-scan-it">4. Scan it</a><a class="h2" href="#after-a-restart-of-the-computer">After a restart of the computer</a><a class="h2" href="#allow-and-deny-on-the-phone">Allow and Deny on the phone</a><a class="h2" href="#speak-a-message">Speak a message</a><a class="h2" href="#pick-a-command-from-the-list">Pick a command from the list</a><a class="h2" href="#send-a-photo-or-a-file">Send a photo or a file</a><a class="h2" href="#get-a-file-from-your-agent">Get a file from your agent</a><a class="h2" href="#see-what-has-changed">See what has changed</a><a class="h2" href="#which-agents-have-finished">Which agents have finished</a><a class="h2" href="#at-home-and-outside">At home and outside</a><a class="h2" href="#a-second-computer-without-a-code">A second computer without a code</a><a class="h2" href="#take-it-off-again">Take it off again</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

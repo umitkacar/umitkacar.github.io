@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<title>iTerm2 front end · preview (not released) · KOVAN</title>
-<meta name="description" content="iTerm2 front end · preview (not released)">
+<title>iTerm2 ön yüzü · önizleme (yayımlanmış bir sürümü yok) · KOVAN</title>
+<meta name="description" content="iTerm2 ön yüzü · önizleme (yayımlanmış bir sürümü yok)">
 <link rel="alternate" hreflang="en" href="../../en/kovan/iterm2.html">
 <link rel="icon" href="../../look/logo.png">
 <link rel="stylesheet" href="../../look/site.css">
@@ -22,248 +22,233 @@
 <a class="lang" href="../../en/kovan/iterm2.html" lang="en" hreflang="en">English</a>
 </header>
 <div class="all">
-<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html" aria-current=page><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
-<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="../kovan/master-guide.html">Master guide</a> / <a href="../kovan/cli.html">CLI</a> / <a href="../kovan/keyboard.html">Keyboard</a> / <a href="../kovan/desk.html">Desk</a> / <a href="../kovan/machines.html">Machines</a></p>
-<h1 id="iterm2-front-end--preview-not-released">iTerm2 front end · preview (not released)</h1>
-<p>The optional Python front end opens personal workspaces as native tabs and splits
-with tmux control mode. It includes Toolbelt views, badges, inbox notifications
-and session font controls. Use the <a href="../../en/kovan/machines.html#open-the-rail-in-iterm2">terminal desk</a>
-for the persistent two-pane layout. The native preview does not yet match every
-terminal shortcut, Flow action or focus behavior. See <a href="#keys-that-work-differently-here">what works differently</a>.</p>
-<h2 id="rules-the-front-end-keeps">Rules the front end keeps <a class="here" href="#rules-the-front-end-keeps" aria-hidden="true" tabindex="-1">#</a></h2>
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>KOVAN&#x27;ı denemenin üç yolu</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal rehberi</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Bir görevi istekten incelemeye izleyin</span></a><a href="../kovan/workflows.html"><span>İş tarifleri</span></a><a href="../kovan/workspace-recovery.html"><span>Görev başlatma ve çalışma alanını kurtarma</span></a><a href="../kovan/live-events.html"><span>Claude Code ve Codex&#x27;in canlı olayları</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html" aria-current=page><span>iTerm2 ön yüzü</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>Komut başvurusu</span></a><a href="../kovan/settings.html"><span>Ayarlar</span></a><a href="../kovan/json-api.html"><span>Otomasyon için JSON arayüzleri</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.tr.md">KOVAN</a> / <a href="../kovan/keyboard.html">Klavye</a> / <a href="../kovan/desk.html">Masa</a> / <a href="../kovan/machines.html">Makineler</a> / <a href="../kovan/iterm2.html">English</a></p>
+<h1 id="iterm2-ön-yüzü--önizleme-yayımlanmış-bir-sürümü-yok">iTerm2 ön yüzü · önizleme (yayımlanmış bir sürümü yok)</h1>
+<p>İsteğe bağlı Python ön yüzü, kişisel çalışma alanlarını tmux denetim kipiyle iTerm2'nin kendi sekmeleri ve bölmeleri olarak açar. Yan panel (Toolbelt) sayfaları, rozetler, gelen kutusu bildirimleri ve oturum yazı boyutu düğmeleri vardır. Kalıcı iki panelli düzen için <a href="../../en/kovan/machines.html#open-the-rail-in-iterm2">terminal masasını</a> kullanın. Önizleme; terminaldeki her kısayolu, Flow eylemini ya da odak davranışını henüz karşılamaz. Bkz. <a href="#burada-farklı-çalışan-tuşlar">neler farklı çalışır</a>.</p>
+<h2 id="ön-yüzün-uyduğu-kurallar">Ön yüzün uyduğu kurallar <a class="here" href="#ön-yüzün-uyduğu-kurallar" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li>It reads only KOVAN's JSON: <code>list</code>, <code>home --groups FILE --json</code>, <code>inbox --json</code>, <code>wait --json</code>, <code>machines FILE --json</code>, <code>machines FILE --config --json</code>, <code>history --json</code> and the flow reports. See <a href="../kovan/json-api.html">JSON interfaces</a>.</li>
-<li>It never sends keys to a pane on your behalf.</li>
-<li>A <code>tmux -CC</code> attach is a normal, writable client: every native split it opens accepts typing. So the front end uses <code>tmux -CC</code> <strong>only</strong> where KOVAN allows typing: your personal server, as with <code>kovan desk --interactive</code>, and personal machines with <code>input = true</code> (see <a href="../kovan/machines.html">Machines</a>). A socket managed by an activity feed is monitor only, unless its owner grants keyboard access in the operator file; KOVAN never attaches a typing client to it.</li>
-<li>Everything else stays read-only and is <strong>never attached with <code>tmux -CC</code></strong>: a monitor, a shared server, a managed socket, or a machine without <code>input = true</code>. Those are shown only through KOVAN's own monitor (<code>kovan desk</code>) or from JSON. A read-only tmux client is not used for this, because such a client can switch its own read-only flag off and type.</li>
+<li>Yalnızca KOVAN'ın JSON çıktılarını okur: <code>list</code>, <code>home --groups FILE --json</code>, <code>inbox --json</code>, <code>wait --json</code>, <code>machines FILE --json</code>, <code>machines FILE --config --json</code>, <code>history --json</code> ve Flow raporları. Bkz. <a href="../kovan/json-api.html">JSON arayüzleri</a>.</li>
+<li>Sizin adınıza bir panele hiçbir zaman tuş göndermez.</li>
+<li><code>tmux -CC</code> ile bağlanmak, yazabilen sıradan bir istemcidir: açtığı her bölme yazmayı kabul eder. Bu yüzden ön yüz <code>tmux -CC</code> bağlantısını <strong>yalnızca</strong> KOVAN'ın yazmaya izin verdiği yerde kullanır: <code>kovan desk --interactive</code> için olduğu gibi kişisel sunucunuzda ve <code>input = true</code> olan kişisel bilgisayarlarda (bkz. <a href="../kovan/machines.html">Makineler</a>). Bir etkinlik dosyasının yönettiği soket, sahibi yönetici dosyasında klavye izni vermedikçe yalnızca izlenir; KOVAN ona asla yazabilen bir istemci bağlamaz.</li>
+<li>Kalan her şey yalnızca okunur ve <strong>asla <code>tmux -CC</code> ile bağlanmaz</strong>: izleme görünümü, paylaşılan bir sunucu, yönetilen bir soket ya da <code>input = true</code> olmayan bir bilgisayar. Bunlar yalnızca KOVAN'ın kendi izleme görünümünde (<code>kovan desk</code>) ya da JSON'dan gösterilir. Bunun için salt okunur bir tmux istemcisi kullanılmaz, çünkü böyle bir istemci kendi salt okunur işaretini kaldırıp yazabilir.</li>
 </ul>
-<h2 id="live-state">Live state <a class="here" href="#live-state" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>With the AutoLaunch entry installed, iTerm2 starts the state loop with the Toolbelt: every 2 seconds it reads <code>kovan list --json</code> for KOVAN's default server and sets each attached pane's badge (pane name and state) and tab color. Only sessions of a <code>tmux -CC</code> window attached by this KOVAN core to that server are touched; other iTerm2 windows, including other tmux windows, are left alone. Until a KOVAN server exists, it writes one line to the Script Console and waits. The <strong>KOVAN state</strong> status bar component is registered too: add it once in Settings &gt; Profiles &gt; Session &gt; Configure Status Bar to see the state in each session.</p>
-<h2 id="install-with-one-command">Install with one command <a class="here" href="#install-with-one-command" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>On macOS, run the following from a source checkout with the build prerequisites installed.
-This explicitly opts into the Python integration and its iTerm2 AutoLaunch entry.</p>
+<h2 id="canlı-durum">Canlı durum <a class="here" href="#canlı-durum" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>AutoLaunch girişi kuruluysa iTerm2, durum döngüsünü yan panelle birlikte başlatır: 2 saniyede bir KOVAN'ın varsayılan sunucusu için <code>kovan list --json</code> okur ve bağlı her panelin rozetini (panel adı ve durumu) ve sekme rengini ayarlar. Yalnızca bu KOVAN çekirdeğinin o sunucuya bağladığı <code>tmux -CC</code> penceresindeki oturumlara dokunur; başka tmux pencereleri de içinde olmak üzere öteki iTerm2 pencerelerine dokunmaz. KOVAN sunucusu yokken Script Console'a tek satır yazar ve bekler. <strong>KOVAN state</strong> durum çubuğu bileşeni de kaydedilir: durumu her oturumda görmek için onu bir kez Settings &gt; Profiles &gt; Session &gt; Configure Status Bar altında ekleyin.</p>
+<h2 id="tek-komutla-kurun">Tek komutla kurun <a class="here" href="#tek-komutla-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>macOS'ta, derleme gereksinimleri kuruluyken kaynak kopyasında şunu çalıştırın. Bu, Python bütünleşmesini ve iTerm2 AutoLaunch girişini açıkça seçer.</p>
 <pre><code class="language-sh">KOVAN_ITERM2=1 bash Install.command
 &quot;$HOME/.local/share/kovan-iterm2/bin/kovan-iterm2&quot; doctor
 </code></pre>
-<p>A plain <code>bash Install.command</code> installs only the core and terminal client. Choose a fresh
-absolute prefix if a different version is already installed. The preview stores
-the KOVAN path in <code>PREFIX/share/kovan-iterm2/kovan.path</code> for launches from the Dock.
-After a normal iTerm2 restart, check the Script Console and View &gt; Show Toolbelt.
-An existing unrelated AutoLaunch script at the same path is preserved.</p>
+<p>Yalın <code>bash Install.command</code> yalnızca çekirdeği ve terminal istemcisini kurar. Başka bir sürüm zaten kuruluysa yeni bir tam yol seçin. Önizleme, Dock'tan başlatmalar için KOVAN'ın yolunu <code>PREFIX/share/kovan-iterm2/kovan.path</code> içinde saklar. iTerm2'yi olağan biçimde yeniden başlattıktan sonra Script Console'a ve View &gt; Show Toolbelt menüsüne bakın. Aynı yoldaki ilgisiz bir AutoLaunch betiği korunur.</p>
 <ul>
-<li>Native release archives do not carry <code>integrations/</code>; with one, run <code>integrations/iterm2/install.sh --kovan &quot;$HOME/.local/bin/kovan&quot;</code> from a checkout.</li>
-<li>The Python API stays your choice: <code>kovan-iterm2 doctor</code> tells you when it is off; the installer never turns it on.</li>
-<li><code>integrations/iterm2/install.sh --uninstall [--prefix DIR]</code> moves the AutoLaunch entry and the front end's files to the Trash (nothing is deleted; an AutoLaunch file the installer did not write is left alone). The whole prefix moves only if the installer created it; in a shared prefix such as <code>~/.local</code> only <code>venv/</code>, <code>bin/kovan-iterm2</code> and <code>kovan.path</code> move. Restart iTerm2 afterwards.</li>
+<li>Hazır arşivlerde <code>integrations/</code> bulunmaz; öyle kurduysanız bir kaynak kopyasından <code>integrations/iterm2/install.sh --kovan &quot;$HOME/.local/bin/kovan&quot;</code> çalıştırın.</li>
+<li>Python API sizin seçiminizdir: <code>kovan-iterm2 doctor</code> kapalıysa söyler, kurulum onu asla açmaz.</li>
+<li><code>integrations/iterm2/install.sh --uninstall [--prefix DIR]</code>, AutoLaunch girişini ve ön yüzün dosyalarını Çöp Sepeti'ne taşır (hiçbir şey silinmez; kurulumun yazmadığı bir AutoLaunch dosyasına dokunulmaz). Ön ekin tamamı, ancak onu kurulum oluşturduysa taşınır; <code>~/.local</code> gibi paylaşılan bir yerde yalnızca <code>venv/</code>, <code>bin/kovan-iterm2</code> ve <code>kovan.path</code> taşınır. Ardından iTerm2'yi yeniden başlatın.</li>
 </ul>
-<h2 id="requirements">Requirements <a class="here" href="#requirements" aria-hidden="true" tabindex="-1">#</a></h2>
+<h2 id="gerekenler">Gerekenler <a class="here" href="#gerekenler" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li>macOS with iTerm2 and its Python API enabled (Settings &gt; General &gt; Magic &gt; Enable Python API). The Python API lets scripts read and control your terminal: enable it only if you trust the scripts you run, and keep iTerm2's script approval prompts on.</li>
-<li>The <code>iterm2</code> Python package (2.13 or later) and Python 3.11 or later.</li>
-<li>Matching KOVAN installations on both hosts. Check each with <code>kovan doctor</code>.
-The separate <code>kovan-iterm2 doctor</code> checks the Python package, core executable,
-API preference and AutoLaunch file. Run the window test separately.</li>
+<li>macOS ve Python API'si açık iTerm2 (Settings &gt; General &gt; Magic &gt; Enable Python API). Python API, betiklerin terminalinizi okumasına ve yönetmesine izin verir: yalnızca çalıştırdığınız betiklere güveniyorsanız açın ve iTerm2'nin betik onayı sorularını açık tutun.</li>
+<li><code>iterm2</code> Python paketi (2.13 ya da sonrası) ve Python 3.11 ya da sonrası.</li>
+<li>İki bilgisayarda da uyuşan KOVAN kurulumları. Her birini <code>kovan doctor</code> ile denetleyin. Ayrı olan <code>kovan-iterm2 doctor</code>; Python paketini, çekirdek programını, API ayarını ve AutoLaunch dosyasını denetler. Pencere testini ayrıca çalıştırın.</li>
 </ul>
-<h2 id="verify-a-development-checkout">Verify a development checkout <a class="here" href="#verify-a-development-checkout" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>In <code>integrations/iterm2</code>, use <code>python3 -B -m unittest discover -s tests -t .</code>
-with an installed KOVAN on PATH. Check the skip reasons in verbose mode.
-On a Mac with the Python API enabled, <code>python3 -B tests/e2e_iterm2.py</code> opens
-temporary windows on a private server and checks reuse, monitor isolation and cleanup.
-This test does not exercise every Toolbelt view.</p>
-<h2 id="feature-map-and-targets">Feature map and targets <a class="here" href="#feature-map-and-targets" aria-hidden="true" tabindex="-1">#</a></h2>
+<h2 id="geliştirme-kopyasını-doğrulayın">Geliştirme kopyasını doğrulayın <a class="here" href="#geliştirme-kopyasını-doğrulayın" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>integrations/iterm2</code> içinde, PATH'inizde kurulu bir KOVAN varken <code>python3 -B -m unittest discover -s tests -t .</code> kullanın. Atlama nedenlerine ayrıntılı kipte bakın. Python API'si açık bir Mac'te <code>python3 -B tests/e2e_iterm2.py</code>, özel bir sunucuda geçici pencereler açar ve yeniden kullanımı, izlemenin ayrılığını ve temizliği denetler. Bu test, yan panelin her sayfasını denemez.</p>
+<h2 id="özellikler-ve-karşılıkları">Özellikler ve karşılıkları <a class="here" href="#özellikler-ve-karşılıkları" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr>
 <th>KOVAN</th>
-<th>iTerm2 (planned)</th>
+<th>iTerm2 (hedeflenen)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="KOVAN">Sessions, windows, panes</td>
-<td data-label="iTerm2 (planned)">Native tabs and splits through iTerm2's tmux integration (<code>tmux -CC</code>) on the KOVAN core socket, only where typing is allowed (see Rules). The tab title is the tmux window name; a pane's label (<code>@kovan-name</code>) is shown on its split</td>
+<td data-label="KOVAN">Oturumlar, pencereler, paneller</td>
+<td data-label="iTerm2 (hedeflenen)">KOVAN çekirdeğinin soketinde, iTerm2'nin tmux bütünleşmesiyle (<code>tmux -CC</code>) kendi sekmeleri ve bölmeleri; yalnızca yazmaya izin verilen yerde (kurallara bakın). Sekme başlığı tmux pencere adıdır; panelin etiketi (<code>@kovan-name</code>) bölmesinde görünür</td>
 </tr>
 <tr>
-<td data-label="KOVAN">States: working, idle, done, blocked, unknown, shell, down</td>
-<td data-label="iTerm2 (planned)">Session badge, tab color and a status bar component</td>
+<td data-label="KOVAN">Durumlar: çalışıyor, beklemede, bitti, sizi bekliyor, belirsiz, terminal, kapalı</td>
+<td data-label="iTerm2 (hedeflenen)">Oturum rozeti, sekme rengi ve durum çubuğu bileşeni</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Attention: blocked, done, down</td>
-<td data-label="iTerm2 (planned)">A notification in <code>inbox</code> order</td>
+<td data-label="KOVAN">İlgi: sizi bekliyor, bitti, kapalı</td>
+<td data-label="iTerm2 (hedeflenen)"><code>inbox</code> sırasıyla bildirim</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Unread rows</td>
-<td data-label="iTerm2 (planned)">An unread mark on the tab until the pane is focused</td>
+<td data-label="KOVAN">Okunmamış satırlar</td>
+<td data-label="iTerm2 (hedeflenen)">Panele geçilene kadar sekmede okunmadı işareti</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Task (<code>@kovan-task</code>) and lane (<code>@kovan-lane</code>)</td>
-<td data-label="iTerm2 (planned)">Badge second line; lane on the Board view</td>
+<td data-label="KOVAN">Görev (<code>@kovan-task</code>) ve sütun (<code>@kovan-lane</code>)</td>
+<td data-label="iTerm2 (hedeflenen)">Rozetin ikinci satırı; sütun Pano sayfasında</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Home, sidebar, desk rail, task board, flow desk, inbox</td>
-<td data-label="iTerm2 (planned)">Toolbelt web views; their keys work once you have clicked into the view. <code>kovan-iterm2 start</code> opens the terminal sidebar as a split of its own, too: it keeps the saved layout up to date. <code>kovan-iterm2 home</code> and <code>kovan-iterm2 sidebar</code> (no arguments) show the registered Home or Sidebar view of a running Toolbelt of yours, found through its private record (0600, removed on exit, checked against the live process); without a running Toolbelt they say how to start it and exit 2. <code>kovan-iterm2 home ARGS</code> is KOVAN's own <code>home</code>, unchanged. <code>kovan-iterm2 open</code> stays the native-tabs attach and never starts KOVAN's sidebar pane</td>
+<td data-label="KOVAN">Home, kenar çubuğu, masa listesi, görev panosu, Flow masası, gelen kutusu</td>
+<td data-label="iTerm2 (hedeflenen)">Yan panelde web sayfaları; tuşları, sayfaya tıkladıktan sonra çalışır. <code>kovan-iterm2 start</code>, terminal kenar çubuğunu da ayrı bir bölmede açar: kayıtlı düzeni güncel tutan odur. <code>kovan-iterm2 home</code> ve <code>kovan-iterm2 sidebar</code> (değersiz), çalışan yan panelinizin kayıtlı Home ya da Sidebar sayfasını gösterir; onu özel kaydından bulur (0600, çıkışta silinir, canlı süreçle karşılaştırılır). Çalışan yan panel yoksa nasıl başlatılacağını söyler ve 2 ile biter. <code>kovan-iterm2 home ARGS</code>, KOVAN'ın kendi <code>home</code> komutudur. <code>kovan-iterm2 open</code> kendi sekmeleriyle bağlanır ve KOVAN'ın kenar çubuğu panelini asla başlatmaz</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan next</code></td>
-<td data-label="iTerm2 (planned)">Focuses the next blocked, otherwise done, pane. Also offered as a key binding</td>
+<td data-label="iTerm2 (hedeflenen)">Sizi bekleyen bir sonraki panele, yoksa biten panele geçer. Tuş ataması olarak da sunulur</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan browse URL</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 browse URL</code>: macOS opens it in your default browser (<code>/usr/bin/open</code>, never a shell); KOVAN's own browser companion is Linux-only. Same URL rule as KOVAN: HTTPS, or HTTP to a loopback host, without credentials, spaces or control characters; anything else, or no URL, exits 2. Third-party pages never load inside an iTerm2 Toolbelt view</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 browse URL</code>: macOS onu varsayılan tarayıcınızda açar (<code>/usr/bin/open</code>, asla bir kabuk değil); KOVAN'ın kendi tarayıcı penceresi yalnızca Linux'tadır. URL kuralı KOVAN'ınkiyle aynıdır: HTTPS ya da bu bilgisayardaki HTTP; kimlik bilgisi, boşluk ya da denetim karakteri olmadan. Başka her şey ya da URL verilmemesi 2 ile biter. Başkalarının sayfaları iTerm2 yan panelinde asla açılmaz</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan fleet HOST=FILE... --html</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 toolbelt --fleet HOST=FILE</code> (repeat per host): the Toolbelt <strong>KOVAN Fleet</strong> view serves KOVAN's own offline page over the saved <code>inbox --json</code> files, unchanged, only when it carries KOVAN's strict Content-Security-Policy and no script. Without <code>--fleet</code> the view does not exist</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 toolbelt --fleet HOST=FILE</code> (bilgisayar başına yineleyin): yan paneldeki <strong>KOVAN Fleet</strong> sayfası, KOVAN'ın kaydedilmiş <code>inbox --json</code> dosyalarından ürettiği çevrimdışı sayfayı değiştirmeden gösterir; yalnızca KOVAN'ın sıkı Content-Security-Policy kuralını taşıyor ve betik içermiyorsa. <code>--fleet</code> olmadan bu sayfa yoktur</td>
 </tr>
 <tr>
-<td data-label="KOVAN"><code>kovan desk</code> (also <code>-L</code>, <code>-S</code>, <code>-t</code>)</td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 desk</code>: the Toolbelt <strong>KOVAN Desk</strong> view, one read-only rail across the sessions of one server from <code>machines FILE --json</code> (tmux's default server unless <code>-L</code> or <code>-S</code>, as in KOVAN; <code>-t</code> lists that session first). The view has no form and no input path: nothing it receives reaches a pane</td>
+<td data-label="KOVAN"><code>kovan desk</code> (<code>-L</code>, <code>-S</code>, <code>-t</code> ile de)</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 desk</code>: yan paneldeki <strong>KOVAN Desk</strong> sayfası; tek sunucunun oturumları için <code>machines FILE --json</code> çıktısından yalnızca okunan bir liste (<code>-L</code> ya da <code>-S</code> yoksa, KOVAN'da olduğu gibi tmux'un varsayılan sunucusu; <code>-t</code> o oturumu öne alır). Sayfada form ve girdi yolu yoktur: aldığı hiçbir şey bir panele ulaşmaz</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan desk --groups FILE</code>, <code>kovan -S SOCKET desk --groups FILE --monitor</code></td>
-<td data-label="iTerm2 (planned)">The Home view's desk rail, from KOVAN's own <code>home --groups FILE --json</code>; read only. <code>--monitor</code> needs <code>-S</code> and <code>--groups</code>, as in KOVAN</td>
+<td data-label="iTerm2 (hedeflenen)">Home sayfasının masa listesi, KOVAN'ın kendi <code>home --groups FILE --json</code> çıktısından; yalnızca okunur. <code>--monitor</code>, KOVAN'da olduğu gibi <code>-S</code> ve <code>--groups</code> ister</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan desk --machines FILE</code></td>
-<td data-label="iTerm2 (planned)">The Desk view across the file's machines, grouped <code>machine · session</code>: a monitor-only machine is marked <strong>RO</strong> and its rows end with <code>%</code>; an unreachable one stays listed as <strong>OFFLINE</strong></td>
+<td data-label="iTerm2 (hedeflenen)">Dosyadaki bilgisayarların hepsi için <code>machine · session</code> gruplu Desk sayfası: yalnızca izlenen bilgisayar <strong>RO</strong> ile işaretlenir ve satırları <code>%</code> ile biter; ulaşılamayan bilgisayar <strong>OFFLINE</strong> olarak listede kalır</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan desk --interactive</code></td>
-<td data-label="iTerm2 (planned)">A native split you can type in (<code>tmux -CC</code>), on a personal server only; on a socket managed by an activity feed it is refused with KOVAN's own message</td>
+<td data-label="iTerm2 (hedeflenen)">Yazabileceğiniz bir bölme (<code>tmux -CC</code>), yalnızca kişisel sunucuda; etkinlik dosyasının yönettiği bir sokette KOVAN'ın kendi iletisiyle reddedilir</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Terminal zoom (Ctrl+ / Ctrl- / Fit in GNOME Terminal)</td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 zoom larger|smaller|reset|fit</code>: the font is set once for that session and the window frame is kept, so the grid changes and the desk refits its divider as in GNOME Terminal. iTerm2's own Cmd+ / Cmd- keep the grid and resize the window instead. Open the desk in its own window for zoom and Fit: as a tab of a <code>tmux -CC</code> window its grid follows that window, not the font</td>
+<td data-label="KOVAN">Terminal yakınlaştırma (GNOME Terminal'de Ctrl+ / Ctrl- / Fit)</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 zoom larger|smaller|reset|fit</code>: yazı boyutu o oturum için bir kez ayarlanır ve pencere çerçevesi korunur; böylece ızgara değişir ve masa, GNOME Terminal'deki gibi ayırıcısını yeniden yerleştirir. iTerm2'nin kendi Cmd+ / Cmd- tuşları ızgarayı korur, pencereyi büyütür. Yakınlaştırma ve Fit için masayı kendi penceresinde açın: bir <code>tmux -CC</code> penceresinin sekmesi olarak ızgarası yazıya değil o pencereye uyar</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan desk --machines FILE</code></td>
-<td data-label="iTerm2 (planned)">A machine rail. Typing only for personal machines with <code>input = true</code>; managed sockets are monitor only unless their owner grants keyboard access; all others read-only</td>
+<td data-label="iTerm2 (hedeflenen)">Makineler listesi. Yazma yalnızca <code>input = true</code> olan kişisel bilgisayarlarda; yönetilen soketler, sahipleri klavye izni vermedikçe yalnızca izlenir; ötekilerin hepsi yalnızca okunur</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan remote HOST</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 remote [--print] HOST [NAME]</code>: a new window running KOVAN's own <code>ssh -t -- HOST kovan start NAME</code> (default <code>main</code>), with KOVAN's host and name rules; <code>--print</code> only prints it</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 remote [--print] HOST [NAME]</code>: KOVAN'ın kendi <code>ssh -t -- HOST kovan start NAME</code> komutunu (varsayılan <code>main</code>) çalıştıran yeni pencere; bilgisayar ve ad kuralları KOVAN'ınkidir. <code>--print</code> yalnızca yazar</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan machines FILE</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 machines FILE</code> opens one window per machine (see Rules). <code>--json</code> and <code>--list</code> print KOVAN's live inventory instead, checked against its schema and the file; no window opens and a partial result exits 1, as in KOVAN. KOVAN alone reads the file (<code>machines FILE --config --json</code>), so both accept and refuse the same files; a kovan that is too old for this is named. <code>ssh</code> may list aliases in priority order: the first one that answers a payload-free probe carries the window, and only a recognised dial error moves on (as KOVAN does). <code>colony</code> only labels the window</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 machines FILE</code>, bilgisayar başına bir pencere açar (kurallara bakın). <code>--json</code> ve <code>--list</code> onun yerine KOVAN'ın canlı listesini, şemasına ve dosyaya göre denetleyerek yazar; pencere açılmaz ve eksik sonuç KOVAN'daki gibi 1 ile biter. Dosyayı yalnızca KOVAN okur (<code>machines FILE --config --json</code>); ikisi de aynı dosyaları kabul eder ve reddeder. Bunun için fazla eski bir kovan adıyla söylenir. <code>ssh</code>, kısa adları öncelik sırasıyla sayabilir: yük taşımayan yoklamaya ilk yanıt veren pencereyi taşır ve yalnızca tanınan bir bağlantı hatasında sıradakine geçilir (KOVAN gibi). <code>colony</code> yalnızca pencereyi etiketler</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan roster</code>, <code>kovan transfer</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 roster [--local] [--json]</code> and <code>kovan-iterm2 transfer ...</code> run the KOVAN verb unchanged and check its JSON: roster rows stay read only and are never a target; a transfer prints its one receipt for the same request ID, and a refusal prints nothing on stdout</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 roster [--local] [--json]</code> ve <code>kovan-iterm2 transfer ...</code>, KOVAN komutunu değiştirmeden çalıştırır ve JSON'unu denetler: kadro satırları yalnızca okunur ve hiçbir zaman hedef olmaz; aktarma, aynı istek kimliği için tek alındısını yazar, reddedilirse standart çıktıya hiçbir şey yazmaz</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan doctor</code>, <code>kovan check-up</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 doctor</code> checks the front end; <code>kovan-iterm2 check-up [--json] [--smoke]</code> runs KOVAN's own check-up first, then those checks, and is ready only when both are</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 doctor</code> ön yüzü denetler; <code>kovan-iterm2 check-up [--json] [--smoke]</code> önce KOVAN'ın kendi denetimini, sonra bunları çalıştırır ve ancak ikisi de hazırsa hazırdır</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan launch AGENT DIR TASK</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 launch AGENT DIR TASK [--print]</code>: KOVAN's own preview in a new iTerm2 window, outside tmux; you press Enter there (the front end types nothing). Then <code>kovan-iterm2 open -t SESSION</code> shows the new session as native tabs</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 launch AGENT DIR TASK [--print]</code>: KOVAN'ın kendi önizlemesi, tmux dışında yeni bir iTerm2 penceresinde; Enter'a orada siz basarsınız (ön yüz hiçbir şey yazmaz). Sonra <code>kovan-iterm2 open -t SESSION</code> yeni oturumu iTerm2 sekmeleri olarak gösterir</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>save-workspace</code>, <code>recover-workspace</code></td>
-<td data-label="iTerm2 (planned)"><code>kovan-iterm2 -L SERVER -t SESSION save-workspace NAME</code> passes through; <code>kovan-iterm2 -L SERVER recover-workspace NAME SESSION</code> rebuilds with KOVAN, then attaches iTerm2 to exactly that session (<code>--no-attach</code> prints the attach command). Without <code>-L</code> or <code>-S</code> both follow the core's default server, as KOVAN does</td>
+<td data-label="iTerm2 (hedeflenen)"><code>kovan-iterm2 -L SERVER -t SESSION save-workspace NAME</code> olduğu gibi iletilir; <code>kovan-iterm2 -L SERVER recover-workspace NAME SESSION</code> KOVAN ile yeniden kurar, sonra iTerm2'yi tam o oturuma bağlar (<code>--no-attach</code> bağlanma komutunu yazar). <code>-L</code> ya da <code>-S</code> yoksa ikisi de KOVAN gibi çekirdeğin varsayılan sunucusunu izler</td>
 </tr>
 <tr>
 <td data-label="KOVAN"><code>kovan review</code>, <code>kovan browse</code></td>
-<td data-label="iTerm2 (planned)">The review screen in a session, or a Toolbelt web view; <code>browse</code> gains a macOS view</td>
+<td data-label="iTerm2 (hedeflenen)">İnceleme ekranı bir oturumda ya da yan panelde bir web sayfası; <code>browse</code> macOS görünümü kazanır</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Text size keys</td>
-<td data-label="iTerm2 (planned)">iTerm2 font size: Cmd +, Cmd -, Cmd 0</td>
+<td data-label="KOVAN">Yazı boyutu tuşları</td>
+<td data-label="iTerm2 (hedeflenen)">iTerm2 yazı boyutu: Cmd +, Cmd -, Cmd 0</td>
 </tr>
 <tr>
-<td data-label="KOVAN">Other verbs (<code>list</code>, <code>classify</code>, <code>wait</code>, <code>task</code>, <code>lane</code>, <code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>history</code>, <code>flow</code> including <code>--via</code>, <code>--version</code>)</td>
-<td data-label="iTerm2 (planned)">Unchanged CLI; the front end shows their results where noted above</td>
+<td data-label="KOVAN">Öteki komutlar (<code>list</code>, <code>classify</code>, <code>wait</code>, <code>task</code>, <code>lane</code>, <code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>restore</code>, <code>history</code>, <code>--via</code> ile birlikte <code>flow</code>, <code>--version</code>)</td>
+<td data-label="iTerm2 (hedeflenen)">Komut satırı aynıdır; ön yüz sonuçlarını yukarıda belirtilen yerlerde gösterir</td>
 </tr>
 </tbody>
 </table></div>
-<p>Global options <code>-L SERVER</code>, <code>-S SOCKET</code> and <code>-t SESSION</code> pass through unchanged.</p>
-<h2 id="tmux--cc-detach-close-new-tab">tmux -CC: detach, close, new tab <a class="here" href="#tmux--cc-detach-close-new-tab" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Under <code>tmux -CC</code> the tmux prefix key is not active: <code>Ctrl-b</code> reaches the program in the pane. iTerm2's own tmux menu replaces the prefix keys:</p>
+<p>Genel seçenekler <code>-L SERVER</code>, <code>-S SOCKET</code> ve <code>-t SESSION</code> olduğu gibi iletilir.</p>
+<h2 id="tmux--cc-ayrılma-kapatma-yeni-sekme">tmux -CC: ayrılma, kapatma, yeni sekme <a class="here" href="#tmux--cc-ayrılma-kapatma-yeni-sekme" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>tmux -CC</code> altında tmux ön ek tuşu etkin değildir: <code>Ctrl-b</code> paneldeki programa gider. Ön ek tuşlarının yerini iTerm2'nin kendi tmux menüsü alır:</p>
 <ul>
-<li><strong>Detach</strong> (the same as <code>tmux detach-client</code>) leaves every pane and its programs running. Use it to step away.</li>
-<li><strong>Closing a tab or window is not a detach.</strong> iTerm2 asks whether to hide or kill it; <strong>kill ends the tmux window and the programs running in it.</strong> Detach instead if the work must keep running.</li>
-<li><code>Ctrl-b c</code> corresponds to the menu's <strong>New Tab</strong>; <code>Ctrl-b z</code> to maximizing the split.</li>
-<li><code>kovan-iterm2 [-L SERVER | -S SOCKET] [-t SESSION] keys detach|new-tab|zoom</code> does <code>Ctrl-b d</code>, <code>Ctrl-b c</code> and <code>Ctrl-b z</code> through the iTerm2 tmux gateway of exactly that client (fixed tmux commands only; nothing is typed into a pane). Bind it to keys in iTerm2 (Settings &gt; Keys &gt; Key Bindings) if you want the chords back. iTerm2's <strong>View &gt; Maximize Active Pane</strong> sets the same tmux zoom.</li>
+<li><strong>Detach</strong> (<code>tmux detach-client</code> ile aynı) her paneli ve içindeki programları çalışır bırakır. Ara vermek için bunu kullanın.</li>
+<li><strong>Sekmeyi ya da pencereyi kapatmak ayrılmak değildir.</strong> iTerm2 gizlensin mi sonlandırılsın mı diye sorar; <strong>sonlandırmak, tmux penceresini ve içinde çalışan programları bitirir.</strong> İş sürecekse kapatmayın, ayrılın.</li>
+<li><code>Ctrl-b c</code> menüdeki <strong>New Tab</strong>, <code>Ctrl-b z</code> ise bölmeyi büyütme karşılığıdır.</li>
+<li><code>kovan-iterm2 [-L SERVER | -S SOCKET] [-t SESSION] keys detach|new-tab|zoom</code>; <code>Ctrl-b d</code>, <code>Ctrl-b c</code> ve <code>Ctrl-b z</code> işlerini tam o istemcinin iTerm2 tmux geçidinden yapar (yalnızca sabit tmux komutları; panele hiçbir şey yazılmaz). Tuşları geri istiyorsanız iTerm2'de atayın (Settings &gt; Keys &gt; Key Bindings). iTerm2'nin <strong>View &gt; Maximize Active Pane</strong> komutu aynı tmux büyütmesini yapar.</li>
 </ul>
-<p>After a KOVAN server restart the same pane IDs come back for other panes. The front end tells server lifetimes apart by the server's PID and start time (the identity KOVAN's pins use): every tab badged in the old lifetime is marked <strong>Stale: server restarted</strong> and is never used for a pane of the new server. Planned: after an iTerm2 restart, starting <code>kovan-iterm2</code> again attaches and rebuilds the badges from <code>list</code>.</p>
-<p>The Sidebar view says when a layout is not saved, with the session and the reason, as <code>kovan -L SERVER checkpoints</code> gives them. It says nothing when you have switched the saves off yourself.</p>
-<h2 id="keys-that-work-differently-here">Keys that work differently here <a class="here" href="#keys-that-work-differently-here" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>The Toolbelt views are pages without any script, and the only thing they may ask for is to focus a pane. That is on purpose: a page that shows the names and tasks of your agents can start nothing and change nothing. So some keys of the terminal screens have another way here:</p>
+<p>KOVAN sunucusu yeniden başlayınca aynı panel kimlikleri başka panellere verilir. Ön yüz, sunucu ömürlerini PID ve başlama zamanıyla ayırır (KOVAN PIN'lerinin kullandığı kimlik): eski ömürde rozet almış her sekme <strong>Stale: server restarted</strong> ile işaretlenir ve yeni sunucunun bir paneli için asla kullanılmaz. Planlanan: iTerm2 yeniden başladıktan sonra <code>kovan-iterm2</code> komutunu yeniden çalıştırmak bağlanır ve rozetleri <code>list</code> çıktısından yeniden kurar.</p>
+<p>Sidebar sayfası, bir düzen kaydedilmediğinde bunu, <code>kovan -L SERVER checkpoints</code> çıktısındaki oturum ve nedenle söyler. Kaydı siz kapattıysanız bir şey söylemez.</p>
+<h2 id="burada-farklı-çalışan-tuşlar">Burada farklı çalışan tuşlar <a class="here" href="#burada-farklı-çalışan-tuşlar" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Yan panel sayfaları betik içermez ve isteyebilecekleri tek şey bir panele geçmektir. Bu bilerek böyledir: ajanlarınızın adlarını ve görevlerini gösteren bir sayfa hiçbir şey başlatamaz ve değiştiremez. Bu yüzden terminal ekranlarının bazı tuşlarının burada başka bir yolu vardır:</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>In the terminal</th>
-<th>In iTerm2</th>
+<th>Terminalde</th>
+<th>iTerm2'de</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="In the terminal"><strong>Esc</strong> clears a search or a filter, or closes a thread</td>
-<td data-label="In iTerm2">The links <strong>Clear</strong> and <strong>Back</strong> on the page</td>
+<td data-label="Terminalde"><strong>Esc</strong> aramayı ya da süzgeci temizler, konuşmayı kapatır</td>
+<td data-label="iTerm2'de">Sayfadaki <strong>Clear</strong> ve <strong>Back</strong> bağlantıları</td>
 </tr>
 <tr>
-<td data-label="In the terminal">The refresh by itself, every two or three seconds</td>
-<td data-label="In iTerm2">The link <strong>Refresh</strong>, or its access key <strong>r</strong>. A page that reloads by itself would throw away a half typed search</td>
+<td data-label="Terminalde">İki ya da üç saniyede bir kendiliğinden yenilenme</td>
+<td data-label="iTerm2'de"><strong>Refresh</strong> bağlantısı ya da erişim tuşu <strong>r</strong>. Kendiliğinden yenilenen bir sayfa, yarım yazılmış aramayı silerdi</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>?</strong> closes with any key</td>
-<td data-label="In iTerm2">The help opens and closes in its place, by a click or its access key</td>
+<td data-label="Terminalde"><strong>?</strong> herhangi bir tuşla kapanır</td>
+<td data-label="iTerm2'de">Yardım, tıklayınca ya da erişim tuşuyla yerinde açılıp kapanır</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>w</strong>, <strong>d</strong> and <strong>s</strong> on Home: shell, demo, SSH</td>
-<td data-label="In iTerm2"><code>kovan-iterm2 start</code>, <code>kovan-iterm2 demo</code>, <code>kovan-iterm2 remote HOST</code></td>
+<td data-label="Terminalde">Home'da <strong>w</strong>, <strong>d</strong> ve <strong>s</strong>: kabuk, örnek, SSH</td>
+<td data-label="iTerm2'de"><code>kovan-iterm2 start</code>, <code>kovan-iterm2 demo</code>, <code>kovan-iterm2 remote HOST</code></td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>+</strong>, <strong>-</strong> and <strong>=</strong></td>
-<td data-label="In iTerm2">Cmd +, Cmd - and Cmd 0, or <code>kovan-iterm2 zoom</code></td>
+<td data-label="Terminalde"><strong>+</strong>, <strong>-</strong> ve <strong>=</strong></td>
+<td data-label="iTerm2'de">Cmd +, Cmd - ve Cmd 0 ya da <code>kovan-iterm2 zoom</code></td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>1</strong> to <strong>4</strong> and <strong>0</strong> on the task board</td>
-<td data-label="In iTerm2"><code>kovan lane</code> in a terminal. The board shows the new lane after a refresh</td>
+<td data-label="Terminalde">Görev panosunda <strong>1</strong>–<strong>4</strong> ve <strong>0</strong></td>
+<td data-label="iTerm2'de">Bir terminalde <code>kovan lane</code>. Pano yeni sütunu yenilenince gösterir</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>Enter</strong> on a card focuses its pane and closes the board</td>
-<td data-label="In iTerm2">It focuses the pane; the board stays open beside it</td>
+<td data-label="Terminalde">Kartta <strong>Enter</strong> paneline geçer ve panoyu kapatır</td>
+<td data-label="iTerm2'de">Panele geçer; pano yanında açık kalır</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>h</strong> and <strong>l</strong> in the review pan the lines</td>
-<td data-label="In iTerm2">Scroll sideways</td>
+<td data-label="Terminalde">İncelemede <strong>h</strong> ve <strong>l</strong> satırları kaydırır</td>
+<td data-label="iTerm2'de">Yana kaydırın</td>
 </tr>
 <tr>
-<td data-label="In the terminal">A notification of the terminal brings its own window to the front</td>
-<td data-label="In iTerm2">A click on the notification may show the window behind it: the one that attached to tmux. The Inbox page opens the pane that waits</td>
+<td data-label="Terminalde">Terminalin bildirimi kendi penceresini öne getirir</td>
+<td data-label="iTerm2'de">Bildirime tıklamak, arkasındaki pencereyi, yani tmux'a bağlanan pencereyi gösterebilir. Bekleyen paneli Inbox sayfası açar</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>N</strong> on Home and <strong>n</strong> in the desk: a new agent</td>
-<td data-label="In iTerm2"><a href="../kovan/workspace-recovery.html#preview-a-task"><code>kovan launch</code></a> in a terminal, with the same preview before it starts</td>
+<td data-label="Terminalde">Home'da <strong>N</strong>, masada <strong>n</strong>: yeni ajan</td>
+<td data-label="iTerm2'de">Bir terminalde <a href="../kovan/workspace-recovery.html#görevi-önce-görün"><code>kovan launch</code></a>; başlamadan önce aynı önizleme</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>p</strong> on Home: the preview</td>
-<td data-label="In iTerm2">It stays on the terminal Home screen</td>
+<td data-label="Terminalde">Home'da <strong>p</strong>: önizleme</td>
+<td data-label="iTerm2'de">Terminaldeki Home ekranında kalır</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>F9</strong> and <strong>F10</strong> in the desk, and <strong>Ctrl-b ←</strong>: between the rail and the terminal</td>
-<td data-label="In iTerm2">A click on the page or in the pane. The front end binds no key of its own for it</td>
+<td data-label="Terminalde">Masada <strong>F9</strong> ve <strong>F10</strong>, ayrıca <strong>Ctrl-b ←</strong>: liste ile terminal arasında</td>
+<td data-label="iTerm2'de">Sayfaya ya da panele tıklayın. Ön yüz bunun için bir tuş atamaz</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><strong>Enter</strong>, <strong>Tab</strong> and <strong>q</strong> in the demo</td>
-<td data-label="In iTerm2">They work in the demo's own terminal, not in a view</td>
+<td data-label="Terminalde">Örnekte <strong>Enter</strong>, <strong>Tab</strong> ve <strong>q</strong></td>
+<td data-label="iTerm2'de">Örneğin kendi terminalinde çalışırlar, bir sayfada değil</td>
 </tr>
 <tr>
-<td data-label="In the terminal"><code>kovan flow PROJECT desk</code>, <code>jump</code> and <code>watch</code></td>
-<td data-label="In iTerm2">The Flow view shows workers, tasks and one thread. <code>jump</code> and <code>watch</code> stay in a terminal: <code>kovan-iterm2 flow PROJECT ...</code></td>
+<td data-label="Terminalde"><code>kovan flow PROJECT desk</code>, <code>jump</code> ve <code>watch</code></td>
+<td data-label="iTerm2'de">Flow sayfası çalışanları, görevleri ve tek bir konuşmayı gösterir. <code>jump</code> ve <code>watch</code> terminalde kalır: <code>kovan-iterm2 flow PROJECT ...</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="related">Related <a class="here" href="#related" aria-hidden="true" tabindex="-1">#</a></h2>
+<h2 id="i̇lgili-sayfalar">İlgili sayfalar <a class="here" href="#i̇lgili-sayfalar" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li><a href="../kovan/keyboard.html">Keyboard reference</a></li>
-<li><a href="../kovan/desk.html">Desk</a> and <a href="../kovan/machines.html">Machines</a></li>
-<li><a href="../kovan/json-api.html">JSON interfaces</a></li>
+<li><a href="../kovan/keyboard.html">Klavye</a></li>
+<li><a href="../kovan/desk.html">Masa</a> ve <a href="../kovan/machines.html">Makineler</a></li>
+<li><a href="../kovan/json-api.html">JSON arayüzleri</a></li>
 </ul>
-</article><div class="steps"><a class="prev" href="../kovan/troubleshooting.html"><small>Önceki</small>Sorun giderme</a><a class="next" href="../kovan/wiki.html"><small>Sonraki</small>KOVAN haritası</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/iterm2.md">Bu sayfanın metni GitHub'da</a></p></main>
-<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#rules-the-front-end-keeps">Rules the front end keeps</a><a class="h2" href="#live-state">Live state</a><a class="h2" href="#install-with-one-command">Install with one command</a><a class="h2" href="#requirements">Requirements</a><a class="h2" href="#verify-a-development-checkout">Verify a development checkout</a><a class="h2" href="#feature-map-and-targets">Feature map and targets</a><a class="h2" href="#tmux--cc-detach-close-new-tab">tmux -CC: detach, close, new tab</a><a class="h2" href="#keys-that-work-differently-here">Keys that work differently here</a><a class="h2" href="#related">Related</a></aside>
+</article><div class="steps"><a class="prev" href="../kovan/troubleshooting.html"><small>Önceki</small>Sorun giderme</a><a class="next" href="../kovan/wiki.html"><small>Sonraki</small>KOVAN haritası</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/iterm2.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#ön-yüzün-uyduğu-kurallar">Ön yüzün uyduğu kurallar</a><a class="h2" href="#canlı-durum">Canlı durum</a><a class="h2" href="#tek-komutla-kurun">Tek komutla kurun</a><a class="h2" href="#gerekenler">Gerekenler</a><a class="h2" href="#geliştirme-kopyasını-doğrulayın">Geliştirme kopyasını doğrulayın</a><a class="h2" href="#özellikler-ve-karşılıkları">Özellikler ve karşılıkları</a><a class="h2" href="#tmux--cc-ayrılma-kapatma-yeni-sekme">tmux -CC: ayrılma, kapatma, yeni sekme</a><a class="h2" href="#burada-farklı-çalışan-tuşlar">Burada farklı çalışan tuşlar</a><a class="h2" href="#i̇lgili-sayfalar">İlgili sayfalar</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

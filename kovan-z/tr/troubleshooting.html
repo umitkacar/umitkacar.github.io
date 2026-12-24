@@ -146,7 +146,7 @@
 <tr>
 <td data-label="Gördüğünüz"><code>This computer's firewall is on.</code></td>
 <td data-label="Anlamı">Ubuntu'nun güvenlik duvarı, siz izin verene kadar hiçbir telefonu içeri almaz. Telefonda <code>Bilgisayara ulaşılamıyor</code> ya da bilgisayarın yanıt vermediği yazar; bilgisayarın kendisinde <code>curl</code> yine de çalışır. Daha eski bir sunucu bunu söylemez: <code>sudo ufw status</code> ile bakın.</td>
-<td data-label="Yapmanız gereken"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>; <code>192.168.0.0/24</code> yerine kendi ağınızı yazın (<code>ip -4 addr</code> çıktısında <code>inet</code> yanında yazar; <code>127.0.0.1</code> satırı değil), kapı numarası için de sunucunun söylediği sayıyı. Geri almak için: <code>sudo ufw delete</code> ve aynı satırın devamı. Başka bir güvenlik duvarı, örneğin Fedora'daki <code>firewalld</code>, telefonu aynı biçimde durdurur; <code>kovan-app</code> onu görmez.</td>
+<td data-label="Yapmanız gereken"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>; <code>192.168.0.0/24</code> yerine kendi ağınızı yazın (<code>ip -4 addr</code> çıktısında <code>inet</code> yanında yazar; <code>127.0.0.1</code> satırı değil), port için de sunucunun söylediği sayıyı. Geri almak için: <code>sudo ufw delete</code> ve aynı satırın devamı. Başka bir güvenlik duvarı, örneğin Fedora'daki <code>firewalld</code>, telefonu aynı biçimde durdurur; <code>kovan-app</code> onu görmez.</td>
 </tr>
 <tr>
 <td data-label="Gördüğünüz"><code>needs Python 3.11+ built with OpenSSL</code></td>
@@ -154,7 +154,7 @@
 <td data-label="Yapmanız gereken"><code>brew install python</code>, sonra yeni bir terminal penceresi.</td>
 </tr>
 <tr>
-<td data-label="Gördüğünüz">port sözünün ardında <code>cannot be opened</code></td>
+<td data-label="Gördüğünüz"><code>port ... cannot be opened</code></td>
 <td data-label="Anlamı">Bu portu başka bir program kullanıyor ya da kendi klasörüyle başka bir <code>kovan-app serve</code> çalışıyor.</td>
 <td data-label="Yapmanız gereken">Çalışanı kullanın ya da başka bir port verin: <code>--port 8766</code> ekleyin ve yeniden eşleştirin.</td>
 </tr>
@@ -205,7 +205,7 @@
 </tr>
 <tr>
 <td data-label="Gördüğünüz">QR kod sığmıyor</td>
-<td data-label="Anlamı">Pencere küçük: 61 sütun ve yaklaşık 40 satır gerekir.</td>
+<td data-label="Anlamı">Pencere küçük. Program ne kadar büyük olması gerektiğini söyler.</td>
 <td data-label="Yapmanız gereken">Pencereyi büyütün ya da <code>kovan-app pair --png code.png</code> çalıştırıp resmi açın. Sonra resmi silin.</td>
 </tr>
 </tbody>
@@ -235,6 +235,6 @@
 </article><div class="steps"><a class="prev" href="linux.html"><small>Önceki</small>Linux&#x27;ta</a><a class="next" href="privacy.html"><small>Sonraki</small>Gizlilik</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/troubleshooting.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#telefonda">Telefonda</a><a class="h2" href="#bilgisayarda">Bilgisayarda</a><a class="h2" href="#telefonum-kayboldu">Telefonum kayboldu</a><a class="h2" href="#hiçbiri-uymuyor">Hiçbiri uymuyor</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

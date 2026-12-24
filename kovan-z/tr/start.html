@@ -25,11 +25,14 @@
 <details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
 <main id="text"><article><h1 id="başlangıç-ajanlarınız-iphoneunuzda">Başlangıç: ajanlarınız iPhone'unuzda</h1>
 <p>Bir kez, yaklaşık on dakika sürer. Sonrasında uygulamayı açmanız yeterli.</p>
+<blockquote>
+<p><strong>Şimdilik Xcode kurulu bir Mac gerekiyor.</strong> Uygulama bugün iPhone'a yalnızca oradan, kabloyla yüklenebiliyor: <a href="develop.html#put-the-app-on-a-phone">nasıl yapılır</a>; bu da birkaç dakika daha ister. Yalnız Linux bilgisayarınız varsa bilgisayar tarafını kurabilirsiniz; telefon, uygulama App Store'a gelene kadar bekler.</p>
+</blockquote>
 <p><strong>Gerekenler</strong></p>
 <ul>
 <li>KOVAN ve Claude Code kurulu bir Mac ya da Linux bilgisayar, ya da KOVAN içinde çalışan başka bir ajan: <a href="kovan/from-zero.html">sıfırdan, satır satır</a>;</li>
-<li>o bilgisayarda Python 3.11 ya da sonrası (Mac'te: <code>brew install python</code>);</li>
-<li>iOS 17 ya da sonrasını kullanan bir iPhone. Uygulama henüz App Store'da değil: Xcode kurulu bir Mac ile <a href="develop.html#put-the-app-on-a-phone">telefonunuza yükleyin</a>;</li>
+<li>o bilgisayarda Python 3.11 ya da sonrası ve Git (Mac'te: <code>brew install python</code>, Ubuntu'da: <code>sudo apt install git</code>);</li>
+<li>iOS 17 ya da sonrasını kullanan, uygulamanın yüklü olduğu bir iPhone;</li>
 <li>ikisi aynı Wi-Fi ağında ya da ikisinde de <a href="https://tailscale.com">Tailscale</a> açık. Tailscale evden uzakta da çalışır.</li>
 </ul>
 <h2 id="bilgisayardaki-işi-ajanınız-yapsın">Bilgisayardaki işi ajanınız yapsın <a class="here" href="#bilgisayardaki-işi-ajanınız-yapsın" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -62,17 +65,17 @@ chmod +x ~/.local/bin/kovan-app
 </code></pre>
 <p><code>kovan-app --help</code> yanıt vermeli. <code>command not found</code> mu yazıyor? Terminaliniz klasörü henüz tanımıyor. Bir kez: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (Ubuntu'da <code>~/.bashrc</code>), sonra yeni bir terminal penceresi.</p>
 <h2 id="2-başlatın">2. Başlatın <a class="here" href="#2-başlatın" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Bilgisayarda da telefonda da Tailscale varsa:</p>
-<pre><code class="language-sh">kovan-app serve -L kovan
-</code></pre>
-<p>Yoksa, yalnızca evde:</p>
+<p>Evde, kendi ağınızda:</p>
 <pre><code class="language-sh">kovan-app serve -L kovan --host lan
 </code></pre>
-<p><code>kovan not found</code> mı yazıyor? KOVAN'ın kurulumu PATH'inize dokunmaz. <code>kovan</code>'ın yerini kabuğunuza bir kez söyleyin, sonra yeni bir pencere açın: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (Ubuntu'da <code>~/.bashrc</code>). Ya da programı adıyla verin: <code>kovan-app serve -L kovan --kovan ~/.local/bin/kovan</code> (kurulum, yolu en sonda yazdı).</p>
-<p>Bu pencere açık kalsın. Mac'te başa <code>caffeinate -is</code> eklerseniz bilgisayar uyumaz: <code>caffeinate -is kovan-app serve -L kovan</code>. Ubuntu masaüstünde Ayarlar, Güç bölümünden otomatik askıya almayı kapatın. Uyuyan bilgisayar telefona yanıt veremez.</p>
+<p>Bilgisayarda da telefonda da Tailscale varsa, dışarıdan da:</p>
+<pre><code class="language-sh">kovan-app serve -L kovan
+</code></pre>
+<p><code>kovan not found</code> mı yazıyor? KOVAN'ın kurulumu PATH'inize dokunmaz. <code>kovan</code>'ın yerini kabuğunuza bir kez söyleyin, sonra yeni bir pencere açın: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (Ubuntu'da <code>~/.bashrc</code>). Ya da programın yerini verin: satırınıza <code>--kovan ~/.local/bin/kovan</code> ekleyin (kurulum, yolu en sonda yazdı).</p>
+<p>Bu pencere açık kalsın. Mac'te başa <code>caffeinate -is</code> eklerseniz bilgisayar uyumaz: <code>caffeinate -is kovan-app serve -L kovan --host lan</code>. Ubuntu masaüstünde Ayarlar, Güç bölümünden otomatik askıya almayı kapatın. Uyuyan bilgisayar telefona yanıt veremez.</p>
 <p>Ubuntu'nun güvenlik duvarını açtıysanız, izin vermeden telefon bilgisayarı bulamaz: <a href="troubleshooting.html#bilgisayarda">tek satır</a>.</p>
 <h2 id="3-kodu-gösterin">3. Kodu gösterin <a class="here" href="#3-kodu-gösterin" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>İkinci bir pencerede; pencereyi büyütün: kod 61 sütun ve yaklaşık 40 satır ister, yeni açılan pencere daha küçüktür. Pencere küçükse bunu söyler; yer açılınca kod kendiliğinden görünür.</p>
+<p>İkinci bir pencerede; pencereyi büyütün: kod, yeni açılan bir pencereden daha çok yer ister. Pencere küçükse program ne kadar büyük olması gerektiğini söyler; yer açılınca kod kendiliğinden görünür.</p>
 <pre><code class="language-sh">kovan-app pair
 </code></pre>
 <h2 id="4-okutun">4. Okutun <a class="here" href="#4-okutun" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -175,6 +178,6 @@ chmod 600 ~/.config/kovan-app/machines.toml
 </article><div class="steps"><a class="next" href="pairing.html"><small>Sonraki</small>Eşleştirme</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/start.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bilgisayardaki-işi-ajanınız-yapsın">Bilgisayardaki işi ajanınız yapsın</a><a class="h2" href="#1-küçük-sunucuyu-indirin">1. Küçük sunucuyu indirin</a><a class="h2" href="#2-başlatın">2. Başlatın</a><a class="h2" href="#3-kodu-gösterin">3. Kodu gösterin</a><a class="h2" href="#4-okutun">4. Okutun</a><a class="h2" href="#bilgisayar-yeniden-başlayınca">Bilgisayar yeniden başlayınca</a><a class="h2" href="#telefonda-i̇zin-ver-ve-reddet">Telefonda İzin ver ve Reddet</a><a class="h2" href="#mesajı-sesle-yazma">Mesajı sesle yazma</a><a class="h2" href="#listeden-komut-seçme">Listeden komut seçme</a><a class="h2" href="#fotoğraf-ya-da-dosya-gönderme">Fotoğraf ya da dosya gönderme</a><a class="h2" href="#ajanınızdan-dosya-alma">Ajanınızdan dosya alma</a><a class="h2" href="#neyin-değiştiğini-görme">Neyin değiştiğini görme</a><a class="h2" href="#hangi-ajanların-işi-bitti">Hangi ajanların işi bitti?</a><a class="h2" href="#evde-ve-dışarıda">Evde ve dışarıda</a><a class="h2" href="#i̇kinci-bilgisayar-kod-okutmadan">İkinci bilgisayar, kod okutmadan</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.7</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

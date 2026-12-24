@@ -26,7 +26,7 @@ e = html.escape
 
 SAY = {
     "tr": dict(name="Kovan-Z", search="Belgelerde ara", none="Bir şey bulunamadı.", here="Bu sayfada", menu="İçindekiler", other="English", prev="Önceki", next="Sonraki",
-               source="Bu sayfanın metni GitHub'da", missing="Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.", skip="İçeriğe geç", map="Harita",
+               source="Bu sayfanın metni GitHub'da", missing="Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.", english="Bu sayfa KOVAN'ı geliştirenler içindir ve yalnızca İngilizcedir; neredeyse her gün değişir.", skip="İçeriğe geç", map="Harita",
                hero="Ajanlarınız, bir kovan, cebinizde.", begin="On dakikada başlayın", code="GitHub'daki kod", look="Uygulamaya bir bakış", sample="Görüntüler örnek kovandan.", privacy="Gizlilik",
                lead="Bilgisayarınızda çalışan Claude Code, Codex ve öteki ajanlara telefonunuzdan bakın, yazın, izin verin ya da reddedin. Açık kaynak; hesap yok, arada bizim sunucumuz yok.",
                books={"app": ("Telefon uygulaması", "Kovan-Z'yi kurun, eşleştirin, kullanın."), "kovan": ("KOVAN", "Bilgisayardaki taraf: ajanların çalıştığı kovan.")},
@@ -332,7 +332,7 @@ def main() -> None:
             put = lambda file, text: (OUT / language / file).write_text(text, encoding="utf-8")
             for n, page in enumerate(order):
                 title, body, heads, sections, path, own = render(book, page, language, back)
-                note = "" if own else f'<p class="note">{s["missing"]}</p>'
+                note = "" if own else f'<p class="note">{s["english"] if book.pages[page]["group"] == "project" and "english" in s else s["missing"]}</p>'
                 step = "".join(f'<a class="{c}" href="{back}{book.web(order[k])}"><small>{s[c]}</small>{e(book.pages[order[k]]["title"][language])}</a>' for c, k in (("prev", n - 1), ("next", n + 1)) if 0 <= k < len(order))
                 article = f'<article{"" if own else " lang=en"}>{note}{body}</article><div class="steps">{step}</div><p class="small"><a href="{book.repo}/blob/main/{path}">{s["source"]}</a></p>'
                 toc = "".join(f'<a class="{tag}" href="#{a}">{e(w)}</a>' for tag, a, w in heads)
