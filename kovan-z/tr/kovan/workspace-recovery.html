@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Start a task and recover a workspace · KOVAN</title>
+<meta name="description" content="Start a task and recover a workspace">
+<link rel="alternate" hreflang="en" href="../../en/kovan/workspace-recovery.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/workspace-recovery.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html" aria-current=page><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="../kovan/cli.html">CLI reference</a></p>
+<h1 id="start-a-task-and-recover-a-workspace">Start a task and recover a workspace</h1>
+<h2 id="preview-a-task">Preview a task <a class="here" href="#preview-a-task" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Run this from a regular terminal outside tmux. The first example uses a local shell and costs no model tokens.</p>
+<pre><code class="language-sh">kovan launch shell &quot;$PWD&quot; &quot;Review the sidebar&quot;
+</code></pre>
+<p>Check the program, directory and title. Press <strong>Enter</strong> once to launch or type <strong>q</strong> and press <strong>Enter</strong> to cancel. A new session on the personal <code>kovan</code> server opens with a sidebar. The shell example uses the task as a label and never executes the text. Detach with <strong>Ctrl-b d</strong>. To start a real provider, install and authenticate its CLI first, then choose one of the following commands.</p>
+<pre><code class="language-sh">kovan launch codex &quot;$PWD&quot; &quot;Review the failing tests and explain the first failure&quot;
+kovan launch claude &quot;$PWD&quot; &quot;Summarize the changes in this directory&quot;
+</code></pre>
+<p>Claude and Codex receive the task as an initial prompt. They may use credits and can act under their existing permissions. Use a trusted directory and executable. Task text can appear in shell history, process arguments and tmux metadata. Keep secrets out. The limit is 120 printable characters. Leading dashes and trailing semicolons are rejected.</p>
+<p>If a live Claude or Codex pane on the personal server is open in the chosen folder, in a folder inside it or in a folder that contains it, the preview names it with a warning: two agents in one folder can overwrite each other's files. Panes started by <code>kovan launch</code> carry <code>@kovan-agent</code>, so they are recognised whatever process name the agent shows. Enter still launches; q then Enter cancels.</p>
+<p>The creation message confirms a new pane. Check the terminal for login, trust and approval prompts. Creation alone cannot confirm that an agent started work; <code>--wait</code> can. If attachment fails, check Home before retrying. Running the command again creates a separate session.</p>
+<h2 id="know-whether-the-agent-has-begun">Know whether the agent has begun <a class="here" href="#know-whether-the-agent-has-begun" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan launch claude &quot;$PWD&quot; &quot;Summarize the changes in this directory&quot; --wait
+kovan launch claude &quot;$PWD&quot; &quot;Summarize the changes in this directory&quot; --yes --wait --json
+</code></pre>
+<p><code>--wait</code> looks at the new pane, types nothing into it and ends with one of these codes. It gives up after 60 seconds; choose another limit with <code>--timeout-ms N</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Exit</th>
+<th>Outcome</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right" data-label="Exit">0</td>
+<td data-label="Outcome"><code>begun</code></td>
+<td data-label="Meaning">The agent was seen at work, or its own <a href="../kovan/live-events.html">hook</a> recorded that it took the task. For <code>shell</code>: the shell runs</td>
+</tr>
+<tr>
+<td style="text-align:right" data-label="Exit">3</td>
+<td data-label="Outcome"><code>needs_you</code></td>
+<td data-label="Meaning">It asks something first, for example whether to trust the folder. <code>--json</code> has the question as data</td>
+</tr>
+<tr>
+<td style="text-align:right" data-label="Exit">1</td>
+<td data-label="Outcome"><code>ended</code></td>
+<td data-label="Meaning">The program ended. Its last line is shown</td>
+</tr>
+<tr>
+<td style="text-align:right" data-label="Exit">124</td>
+<td data-label="Outcome"><code>not_known</code></td>
+<td data-label="Meaning">None of this was seen in time. The agent may still begin: look at the pane</td>
+</tr>
+<tr>
+<td style="text-align:right" data-label="Exit">4</td>
+<td data-label="Outcome">nothing was started</td>
+<td data-label="Meaning">You said no at the preview, or <code>--yes</code> found another agent in the same folder, inside it or above it</td>
+</tr>
+</tbody>
+</table></div>
+<p>An agent that rests is not called begun, since it rests before it has read the task, too. An agent that is very quick can therefore end as <code>not_known</code> when no hook is set up.</p>
+<p><code>--yes</code> leaves out the question of the preview, for a script. Then nobody reads its warning, so another agent in the folder stops the start; <code>--shared</code> starts all the same. KOVAN never adds an option that lets an agent skip its own questions. With <code>--json</code> standard output holds one object: <code>session</code>, <code>id</code>, <code>agent</code>, <code>task</code>, <code>state</code>, <code>outcome</code>, <code>question</code>, <code>last_line</code> and <code>elapsed_ms</code>. The preview goes to standard error.</p>
+<h2 id="checkpoint-a-workspace">Checkpoint a workspace <a class="here" href="#checkpoint-a-workspace" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>On a personal server, save the current layout <strong>before</strong> losing the session. The following example uses a fresh session name and a unique checkpoint label.</p>
+<pre><code class="language-sh">kovan -L kovan start --detach studio
+kovan -L kovan -t studio save-workspace before-review
+</code></pre>
+<p>KOVAN stores a private JSON file under <code>$XDG_STATE_HOME/kovan</code>, falling back to <code>~/.local/state/kovan</code>. It stores directory paths, window names and indices, pane layout and selection, sidebar presence, task labels and manual lanes. The file is plaintext. A second small file beside it, <code>workspace-v1-NAME.agents</code>, says in which panes Claude Code or Codex ran and whether another one of its kind sat in the same folder. It holds nothing of a command line, a session number or a conversation. A save refuses to overwrite an existing checkpoint. Use a new name after changing the layout. Beside an automatic save it also says on which computer and in which of its runs it was made, as two hashes: a <a href="#after-a-crash">layout is offered</a> only where its server is known to have ended.</p>
+<h2 id="automatic-checkpoint">Automatic checkpoint <a class="here" href="#automatic-checkpoint" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Set <code>KOVAN_CHECKPOINTS=off</code> before opening a sidebar to disable automatic
+saves. For example, run <code>KOVAN_CHECKPOINTS=off kovan -L kovan start --detach studio</code>.
+An already running sidebar keeps its original environment. Close it and use
+<code>KOVAN_CHECKPOINTS=off kovan -L kovan -t studio open</code> to reopen it with saving
+disabled. Opening a new sidebar without the variable enables saving again,
+even if that server started with the switch off. Manual <code>save-workspace</code> and
+recovery still work. The switch controls saving only. It does not change
+retention for the current socket.</p>
+<p>While a session has a sidebar, its first sidebar (the one in the lowest-numbered window that has one) keeps an automatic checkpoint of that session in the same private directory. It checks at most every 30 seconds and replaces the file atomically when the layout, a directory, a task label or a lane changed, so a server crash loses at most the last 30 seconds of changes while checkpoints succeed. A folder that was removed is saved with its path, a line break in a task or label becomes a space, a window name or task that recovery could not take is shortened, and a lane that KOVAN does not know is left out; none of them stops the save of the others. A checkpoint that cannot be taken at all (for example a full disk, more than 64 windows, or a server so busy that its answer is not whole) is tried again 30 seconds later; the last good one stays. The last row of every sidebar of the session then reads <strong>Not saved</strong>: at once while there is no checkpoint yet, otherwise after the second failure in a row. A renamed session moves to a file under its new name; the file under the old name is removed unless another session of the server has taken that name. A checkpoint file that disappears while its session lives is written again at the next check.</p>
+<p>Each tmux server writes under its own name, <code>auto-HASH-START-PID-SESSION</code> (HASH identifies the socket path, START and PID the server), so a new server never overwrites what an earlier one saved. When <code>kovan start</code> creates the first session of a new server on a socket whose earlier servers left checkpoints, it first <a href="#after-a-crash">offers</a> the layout of that very session, and it prints the command for each other one, with its age, once on standard error: at once with <code>--detach</code>, otherwise when the attached client returns, because the attached screen would cover it:</p>
+<pre><code class="language-sh">kovan -S SOCKET recover-workspace auto-1a2b3c4d-1766000000-4242-main recovered
+</code></pre>
+<p>A successful recovery retires the automatic checkpoint it used, unless a folder was missing or a pane closed at once. The same first start of a new server keeps the checkpoints of the three most recent earlier servers per socket and any checkpoint younger than a week; older ones, and partial files older than an hour, are removed. A later <code>kovan start</code> on that server removes nothing. Names starting with <code>auto-</code> are reserved: <code>save-workspace</code> refuses them.</p>
+<p>The same limits as a manual checkpoint apply.</p>
+<p>To see it for a whole server, with the reason:</p>
+<pre><code class="language-sh">kovan -L kovan checkpoints
+</code></pre>
+<pre><code class="language-text">studio: saved, last change written 12 min ago
+review: NOT SAVED: more than 64 windows, last change written 3 h ago
+notes: NOT SAVED: no sidebar is open in it
+</code></pre>
+<p>An age of hours is no fault: the file is only written when something changed. A sidebar of an older KOVAN gives no reason; close it and open it again after an update. A sidebar with <code>KOVAN_CHECKPOINTS=off</code> is named here as switched off; its own last row stays as it is.</p>
+<h2 id="inspect-and-clean-automatic-checkpoints">Inspect and clean automatic checkpoints <a class="here" href="#inspect-and-clean-automatic-checkpoints" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Run cleanup only where the servers run, from the same account, machine and
+PID namespace. If a container or another machine shares this state folder,
+its running server can look like a stopped server here. Do not apply cleanup
+to a shared folder.</p>
+<p>Each command uses the private state directory across <strong>all</strong> local sockets.
+Starting a server never triggers this cross-socket scan. The summary shows
+a file count, total bytes and the oldest file age in seconds. It omits
+paths, session names and contents.</p>
+<pre><code class="language-sh">kovan checkpoints
+kovan checkpoints --clean
+</code></pre>
+<p>The first command counts automatic files, including partial writes and the small files beside the checkpoints. The
+second previews the eligible subset. To remove that subset, explicitly run
+<code>kovan checkpoints --clean --apply</code>. The command checks eligibility again
+on each invocation, so the count can change between preview and removal.
+Unlike startup pruning, explicit cleanup can remove even the last saved
+layout of a socket. The preview counts affected sockets by their stored
+socket hashes. Partial writes do not count as saved layouts. If cleanup
+stops partway through, the error reports how many files it removed.</p>
+<p>Completed checkpoints must be older than seven days and partial files older
+than one hour, measured from the last modification. Both require evidence
+that the recorded server is gone. A PID still in use, even if reassigned, or
+an inconclusive process check keeps the file. A file modified before its
+recorded server start is also kept. Cleanup treats a name in the exact
+<code>auto-HASH-START-PID-SESSION</code> format as automatic, even if someone manually
+chose that name in an older version. See <a href="https://github.com/umitkacar/kovan-z/blob/main/SECURITY.md#checkpoint-privacy">checkpoint privacy</a>.</p>
+<h2 id="after-a-crash">After a crash <a class="here" href="#after-a-crash" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Type what you always type. When the server of the session has gone and its layout was kept, <code>kovan start</code> asks before it opens anything:</p>
+<pre><code class="language-text">The last &quot;main&quot; is not running any more. Its layout was kept: 3 windows, 7 panes, saved 2 min ago.
+Later changes are not in it. Shells only: no program and no agent is started.
+
+  Enter  bring it back
+  n      begin empty
+</code></pre>
+<ul>
+<li><strong>Enter</strong> rebuilds the layout under its own name and opens it. When a folder is gone or an agent sat there, KOVAN shows the lines first and waits for one more Enter, since the session covers the screen. Ctrl-C there leaves the layout standing and does not open it.</li>
+<li><strong>n</strong> opens an empty session as before. The kept layout stays, and its command is printed when you leave.</li>
+<li><strong>Ctrl-C</strong> starts nothing. The next <code>kovan start</code> asks again.</li>
+</ul>
+<p>While the question stands no session is open, so nobody else waits for your answer and Ctrl-C ends nobody's work. If somebody has begun a session of that name meanwhile, you come into theirs and nothing is brought back.</p>
+<p>It cannot tell a crash from an end that you wanted: whoever closes the last shell is asked, too. It asks only for the session that you start, only for the last server of this socket, and only when that server is proven to have ended: its process is gone, or this computer has started again since. In all other cases it asks nothing and names the command as before: when the number of the process is in use, when the layout was kept on another computer that shares your home folder, or when an older KOVAN kept it. Computers that were copied from one image and still have the same machine number look like one computer here: give each its own. In a pipe and with <code>--detach</code> nothing is asked. If a step fails, the name is free, the kept layout is as it was, and what was built until then stands in a session <code>recovered-NUMBER</code>.</p>
+<h2 id="recover-after-losing-a-server">Recover after losing a server <a class="here" href="#recover-after-losing-a-server" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>By hand, or under another name:</p>
+<pre><code class="language-sh">kovan -L kovan recover-workspace before-review recovered
+kovan -L kovan -t recovered list
+kovan -L kovan start recovered
+</code></pre>
+<p>Recovery first creates a detached session. Choose a new session name. Use the same account. A pane whose folder is gone opens in the nearest folder above that is still there; recovery names each of them and keeps the checkpoint. Put the folders back and recover under another name if you need them. A program that runs with other rights, for example a root shell, does not show its folder: KOVAN saves the one in which that pane began. Recovery opens a fresh shell in each pane, your own one, as <code>kovan start</code> does. If your shell's startup files change the folder, that holds here, too. If they end the shell, its pane closes: two seconds later recovery counts the panes, and with one missing it ends with an error and keeps the checkpoint. Reopen <a href="#get-an-agent-back">agents</a> yourself. Running processes, unsaved editor content, model conversations and scrollback cannot be recovered from this file. Attaching a terminal with a different size can resize the layout. If recovery stops part way through, inspect the named session before trying another name.</p>
+<h3 id="get-an-agent-back">Get an agent back <a class="here" href="#get-an-agent-back" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Recovery starts no agent and types nothing. It names the panes where one ran, each with a line for you to type in that pane:</p>
+<pre><code class="language-text">Agents that sat here. None was started. To get one back, type its line in its pane:
+  %3  0:api  /home/you/work/api
+      claude --continue    the last conversation in this folder
+  %6  1:infra  /home/you/work/infra
+      codex resume --last  the last conversation in this folder
+</code></pre>
+<p>Both programs keep their conversations by folder, and both lines take the <strong>last</strong> one of the folder, also one that you had elsewhere after the save. When more than one agent of a kind sat in a folder, in this session or in another one of the server, the line opens the program's own list instead, so that two panes do not go on with the same conversation. A folder that is gone gets no line. An agent goes on with your present settings and permissions, and may use credits.</p>
+<p>The names come from the small file beside the checkpoint. Without it, or when it belongs to another save, recovery works as before and names nobody. An older KOVAN ignores the file and leaves it lying when it removes a checkpoint; <code>kovan checkpoints --clean</code> of this version finds it.</p>
+<p>The checkpoint format targets the bundled tmux 3.8a layout. Use at most 64 windows and 32 work panes per window with one optional leftmost sidebar. The file limit is 4 MiB. The current tests cover tiled panes. Floating panes and linked windows have no fidelity guarantee.</p>
+<p>For an individual handoff, use <code>kovan restore ID %PANE</code> instead. See the <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/workspace.sh">workspace test</a> and <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/launch.sh">launch test</a> for the isolated acceptance scenarios.</p>
+</article><div class="steps"><a class="prev" href="../kovan/workflows.html"><small>Önceki</small>Workflows</a><a class="next" href="../kovan/live-events.html"><small>Sonraki</small>Live events of Claude Code and Codex</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/workspace-recovery.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#preview-a-task">Preview a task</a><a class="h2" href="#know-whether-the-agent-has-begun">Know whether the agent has begun</a><a class="h2" href="#checkpoint-a-workspace">Checkpoint a workspace</a><a class="h2" href="#automatic-checkpoint">Automatic checkpoint</a><a class="h2" href="#inspect-and-clean-automatic-checkpoints">Inspect and clean automatic checkpoints</a><a class="h2" href="#after-a-crash">After a crash</a><a class="h2" href="#recover-after-losing-a-server">Recover after losing a server</a><a class="h3" href="#get-an-agent-back">Get an agent back</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

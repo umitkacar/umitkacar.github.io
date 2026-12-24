@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<title>Keep the server running on a Mac · Kovan-Z</title>
+<title>Sunucuyu Mac&#x27;te açık tutma · Kovan-Z</title>
 <meta name="description" content="Küçük sunucu her gün çalışsın">
 <link rel="alternate" hreflang="en" href="../en/mac.html">
 <link rel="icon" href="../look/logo.png">
@@ -22,94 +22,94 @@
 <a class="lang" href="../en/mac.html" lang="en" hreflang="en">English</a>
 </header>
 <div class="all">
-<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a></nav></details>
-<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><h1 id="keep-the-server-running-on-a-mac">Keep the server running on a Mac</h1>
-<p>First time here? Begin with <a href="start.html">Start</a>. This page has the details for every day.</p>
-<p><code>kovan-app serve</code> must run on the Mac while the phone is used. This page gives the commands. Nothing here installs a login item or a background service: start it yourself, in a terminal window you keep open.</p>
-<h2 id="once">Once <a class="here" href="#once" aria-hidden="true" tabindex="-1">#</a></h2>
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
+<main id="text"><article><h1 id="sunucuyu-macte-açık-tutma">Sunucuyu Mac'te açık tutma</h1>
+<p>İlk kez mi buradasınız? <a href="start.html">Başlangıç</a> sayfasından başlayın. Bu sayfada her günün ayrıntıları var.</p>
+<p>Telefon kullanılırken Mac'te <code>kovan-app serve</code> çalışmalıdır. Bu sayfa komutları verir. Buradaki hiçbir şey açılış öğesi ya da arka plan hizmeti kurmaz: onu, açık tuttuğunuz bir terminal penceresinde siz başlatırsınız.</p>
+<h2 id="bir-kez">Bir kez <a class="here" href="#bir-kez" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li>KOVAN installed and a KOVAN session running, for example <code>kovan start --detach main</code>. Without <code>-L</code> or <code>-S</code>, <code>kovan start</code> puts the session on KOVAN's dedicated server named <code>kovan</code>, so check it there: <code>kovan -L kovan -t main list</code> must print JSON. (A plain <code>kovan list</code> outside tmux asks a different server and can fail.)</li>
-<li>Python 3.11 or newer built with OpenSSL, for example Homebrew's <code>/opt/homebrew/bin/python3</code>. macOS's <code>/usr/bin/python3</code> (3.9, LibreSSL) is refused by the launcher.</li>
-<li>Tailscale on the Mac and on the phone, signed in to the same tailnet. <code>serve</code> listens on the Mac's Tailscale address by default; use <code>--host &lt;LAN address&gt;</code> only on a network you trust.</li>
-<li>If your tailnet has access rules (ACLs or grants), they must let the phone reach the Mac on the <code>serve</code> port (8765 unless you pass <code>--port</code>). Otherwise the phone times out while the Mac sees nothing. Allow the port, or run <code>serve --host &lt;LAN address&gt;</code> with the phone on the same Wi-Fi.</li>
-<li>A clone of this repository, for example in <code>~/kovan-app</code>. There is no installed <code>kovan-app</code> command: every command below runs the launcher from the clone with its full path.</li>
-<li>A LAN address can change: the router may give the Mac a new one (DHCP) after a restart or a Wi-Fi rejoin, and a phone learns the new one only from the Mac itself, over an address that still works. So name the Tailscale address as well (<code>--host lan --host &lt;Tailscale address&gt;</code>): it does not change. With a LAN address alone, give the Mac a DHCP reservation in the router, or pair again after a change.</li>
+<li>KOVAN kurulu olmalı ve bir oturum çalışmalı; örneğin <code>kovan start --detach main</code>. <code>-L</code> ya da <code>-S</code> yoksa <code>kovan start</code>, oturumu KOVAN'ın <code>kovan</code> adlı kendi sunucusunda açar; orada bakın: <code>kovan -L kovan -t main list</code> JSON yazmalı. (tmux dışında yalın <code>kovan list</code> başka bir sunucuya sorar ve hata verebilir.)</li>
+<li>OpenSSL ile derlenmiş Python 3.11 ya da sonrası; örneğin Homebrew'un <code>/opt/homebrew/bin/python3</code> programı. macOS'un <code>/usr/bin/python3</code> programını (3.9, LibreSSL) komut reddeder.</li>
+<li>Mac'te ve telefonda aynı ağa giriş yapmış Tailscale. <code>serve</code>, siz söylemezseniz Mac'in Tailscale adresinde dinler; <code>--host &lt;yerel ağ adresi&gt;</code> seçeneğini yalnızca güvendiğiniz bir ağda kullanın.</li>
+<li>Tailscale ağınızda erişim kuralları (ACL ya da grant) varsa, telefonun Mac'e <code>serve</code> kapısından ulaşmasına izin vermeleri gerekir (<code>--port</code> vermediyseniz 8765). Yoksa telefon zaman aşımına uğrar, Mac ise hiçbir şey görmez. Kapıya izin verin ya da telefon aynı Wi-Fi'dayken <code>serve --host &lt;yerel ağ adresi&gt;</code> kullanın.</li>
+<li>Bu deponun küçük sunucusu ve <code>kovan-app</code> komutu, <a href="start.html#1-küçük-sunucuyu-indirin">Başlangıç</a> sayfasındaki gibi kurulmuş olmalı.</li>
+<li>Yerel ağ adresi değişebilir: yönlendirici, yeniden başlatma ya da Wi-Fi'a yeniden bağlanma sonrası Mac'e yenisini verebilir (DHCP). Telefon yenisini yalnızca Mac'ten, hâlâ çalışan bir adres üzerinden öğrenir. Bu yüzden Tailscale adresini de yazın (<code>--host lan --host &lt;Tailscale adresi&gt;</code>): o değişmez. Yalnızca yerel ağ adresi kullanıyorsanız yönlendiricide Mac'e sabit adres ayırın ya da adres değişince yeniden eşleştirin.</li>
 </ul>
-<h2 id="start">Start <a class="here" href="#start" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Open a terminal window for the server and leave it open:</p>
-<pre><code class="language-sh">caffeinate -is /opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app serve -L kovan
+<h2 id="başlatın">Başlatın <a class="here" href="#başlatın" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sunucu için bir terminal penceresi açın ve açık bırakın:</p>
+<pre><code class="language-sh">caffeinate -is kovan-app serve -L kovan
 </code></pre>
 <ul>
-<li><code>caffeinate -is</code> keeps the Mac from sleeping while the server runs (a sleeping Mac cannot answer the phone). Closing the window or Ctrl-C stops both.</li>
-<li><code>-L kovan</code> is the server <code>kovan start</code> used above. The phone sees exactly the server <code>serve</code> names: use the same <code>-L NAME</code> or <code>-S /absolute/path/to/socket</code> as the <code>kovan</code> commands that list your sessions. Without <code>-L</code> or <code>-S</code>, <code>serve</code> reads tmux's default server, and the phone pairs but shows no sessions.</li>
-<li>Before you pair, check that this server lists the sessions you expect: <code>kovan -L kovan inbox --all --json</code>.</li>
-<li>Add <code>--kovan /absolute/path/to/kovan</code> if <code>kovan</code> is not on <code>PATH</code>.</li>
-<li>To reach the Mac at home and outside, name both addresses: <code>--host lan --host &lt;Tailscale address&gt;</code>. <code>tailscale ip -4</code> shows the second one.</li>
-<li><code>serve</code> looks at its addresses every 3 seconds and never stops because of them. When the router gives the Mac another address, it follows; a phone that can also reach the Tailscale address learns the new one from there. In a strange network it opens nothing by itself, and says so. It refuses to start when the Mac has none of the addresses you named.</li>
-<li>Only one <code>serve</code> runs on a state folder; a second one is refused.</li>
-<li>If the computer's name is too long for the pairing QR (a Turkish letter takes up to six bytes in it), <code>serve</code> shortens it at a letter and says so.</li>
-<li>The first line names the address and the certificate SHA-256. Its hint says <code>kovan-app pair</code>; run it with the full launcher path as below.</li>
-<li>The certificate and the paired phones are kept in <code>$XDG_STATE_HOME/kovan-app/</code> when <code>XDG_STATE_HOME</code> is set, otherwise in <code>~/.local/state/kovan-app/</code> (0700), so a restart keeps every pairing. Every window must see the same folder: if <code>XDG_STATE_HOME</code> differs between them, pass the same <code>--state-dir DIR</code> to every command, before the subcommand (<code>... server/kovan-app --state-dir DIR serve -L kovan</code>).</li>
+<li><code>caffeinate -is</code>, sunucu çalışırken Mac'in uyumasını önler (uyuyan bir Mac telefona yanıt veremez). Pencereyi kapatmak ya da Ctrl-C ikisini de durdurur.</li>
+<li><code>-L kovan</code>, yukarıda <code>kovan start</code> komutunun kullandığı sunucudur. Telefon tam olarak <code>serve</code>'in adını verdiği sunucuyu görür: oturumlarınızı listeleyen <code>kovan</code> komutlarındaki <code>-L AD</code> ya da <code>-S /tam/yol/soket</code> değerinin aynısını kullanın. İkisi de yoksa <code>serve</code> tmux'un varsayılan sunucusunu okur; telefon eşleşir ama oturum göstermez.</li>
+<li>Eşleştirmeden önce bu sunucunun beklediğiniz oturumları listelediğine bakın: <code>kovan -L kovan inbox --all --json</code>.</li>
+<li><code>kovan</code>, <code>PATH</code> içinde değilse <code>--kovan /tam/yol/kovan</code> ekleyin.</li>
+<li>Mac'e hem evden hem dışarıdan ulaşmak için iki adresi de yazın: <code>--host lan --host &lt;Tailscale adresi&gt;</code>. İkincisini <code>tailscale ip -4</code> gösterir.</li>
+<li><code>serve</code> adreslerine 3 saniyede bir bakar ve onlar yüzünden asla durmaz. Yönlendirici Mac'e başka bir adres verirse ona uyar; Tailscale adresine de ulaşabilen bir telefon yenisini oradan öğrenir. Yabancı bir ağda kendiliğinden kapı açmaz ve bunu söyler. Mac'te yazdığınız adreslerin hiçbiri yoksa başlamayı reddeder.</li>
+<li>Bir durum klasöründe yalnızca bir <code>serve</code> çalışır; ikincisi reddedilir.</li>
+<li>Bilgisayarın adı eşleştirme koduna sığmayacak kadar uzunsa (Türkçe bir harf orada altı bayta kadar yer tutar) <code>serve</code> onu bir harfin bittiği yerden kısaltır ve bunu söyler.</li>
+<li>İlk satır adresi ve sertifikanın SHA-256 parmak izini yazar.</li>
+<li>Sertifika ve eşleşen telefonlar, <code>XDG_STATE_HOME</code> ayarlıysa <code>$XDG_STATE_HOME/kovan-app/</code>, değilse <code>~/.local/state/kovan-app/</code> klasöründe (0700) durur; yeniden başlatmak eşleşmeleri bozmaz. Her pencere aynı klasörü görmelidir: <code>XDG_STATE_HOME</code> pencereler arasında farklıysa her komuta, alt komuttan önce, aynı <code>--state-dir KLASÖR</code> seçeneğini verin (<code>kovan-app --state-dir KLASÖR serve -L kovan</code>).</li>
 </ul>
-<h2 id="pair-a-phone">Pair a phone <a class="here" href="#pair-a-phone" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>In a second terminal window:</p>
-<pre><code class="language-sh">/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app pair
+<h2 id="telefonu-eşleştirin">Telefonu eşleştirin <a class="here" href="#telefonu-eşleştirin" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>İkinci bir terminal penceresinde:</p>
+<pre><code class="language-sh">kovan-app pair
 </code></pre>
-<p>The QR needs a window of about 61 columns by 32 rows. If it does not fit, enlarge the window, or write it to an image with <code>pair --png FILE</code> and open that file; keep the file private and remove it after pairing.</p>
-<p><code>pair</code> does not check that the server answers. Keep the Start window open; if the server stopped, start it again first, then run <code>pair</code> for a new QR.</p>
-<p>Scan the QR with Hive-Z. When the phone asks, the window shows the phone's name and 6 digits: answer <code>y</code> only if the phone shows the same digits. The code is valid for 5 minutes and for one phone. Ctrl-C in that window closes the code at once, whether or not the phone has scanned it. The window ends with the ID of the phone this code paired (<code>revoke</code> takes that ID).</p>
-<h2 id="look-after-it">Look after it <a class="here" href="#look-after-it" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>QR kod 61 sütun, yaklaşık 40 satırlık bir pencere ister. Sığmazsa pencereyi büyütün ya da <code>pair --png DOSYA</code> ile resme yazdırıp açın; resmi kimseye vermeyin ve eşleştirmeden sonra silin.</p>
+<p><code>pair</code>, sunucunun yanıt verip vermediğini denetlemez. Başlattığınız pencere açık kalsın; sunucu durduysa önce onu yeniden başlatın, sonra yeni bir kod için <code>pair</code> komutunu yeniden çalıştırın.</p>
+<p>QR kodu Kovan-Z ile okutun. Telefon isteyince pencere telefonun adını ve 6 rakamı gösterir: yalnızca telefonda aynı rakamlar varsa <code>y</code> yazın. Kod 5 dakika ve tek telefon için geçerlidir. O pencerede Ctrl-C, telefon okutmuş olsun olmasın, kodu hemen kapatır. Pencerenin son satırında bu kodla eşleşen telefonun kimliği yazar (<code>revoke</code> bu kimliği ister).</p>
+<h2 id="göz-kulak-olun">Göz kulak olun <a class="here" href="#göz-kulak-olun" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Command</th>
+<th>İş</th>
+<th>Komut</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Task">List paired phones</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app devices</code></td>
+<td data-label="İş">Eşleşen telefonları listeleme</td>
+<td data-label="Komut"><code>kovan-app devices</code></td>
 </tr>
 <tr>
-<td data-label="Task">Unpair a phone (its next request is refused)</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app revoke DEVICE_ID</code></td>
+<td data-label="İş">Bir telefonun eşleştirmesini kaldırma (sonraki isteği reddedilir)</td>
+<td data-label="Komut"><code>kovan-app revoke DEVICE_ID</code></td>
 </tr>
 <tr>
-<td data-label="Task">Allow and Deny on the phone, for Claude Code</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app hook --print claude</code> prints a setting; add it to <code>~/.claude/settings.json</code> yourself, beside what stands there, and start a new session</td>
+<td data-label="İş">Claude Code için telefonda İzin ver ve Reddet</td>
+<td data-label="Komut"><code>kovan-app hook --print claude</code> bir ayar yazar; onu <code>~/.claude/settings.json</code> dosyasına, oradakilerin yanına siz ekleyin ve yeni bir oturum başlatın</td>
 </tr>
 <tr>
-<td data-label="Task">After a Mac restart</td>
-<td data-label="Command">start KOVAN's session, then run the Start command again; phones stay paired</td>
+<td data-label="İş">Mac yeniden başladıktan sonra</td>
+<td data-label="Komut">KOVAN oturumunu başlatın, sonra yukarıdaki komutu yeniden çalıştırın; telefonlar eşleşmiş kalır</td>
 </tr>
 <tr>
-<td data-label="Task">The phone is paired but shows no sessions</td>
-<td data-label="Command"><code>serve</code> reads another server than your sessions: stop it and start it with the same <code>-L</code>/<code>-S</code> that lists them</td>
+<td data-label="İş">Telefon eşleşti ama oturum göstermiyor</td>
+<td data-label="Komut"><code>serve</code>, oturumlarınızdan başka bir sunucuyu okuyor: durdurun ve onları listeleyen <code>-L</code>/<code>-S</code> ile başlatın</td>
 </tr>
 <tr>
-<td data-label="Task">The phone says the server is unreachable</td>
-<td data-label="Command">is the Start window still open, is the Mac awake, is Tailscale on (both sides)? Do the tailnet's access rules allow the phone to the <code>serve</code> port? From another computer, <code>curl -k https://ADDRESS:8765/v1/health</code> answers <code>401</code> when the server is really reachable at that address; a timeout means it is not.</td>
+<td data-label="İş">Telefon sunucuya ulaşılamadığını söylüyor</td>
+<td data-label="Komut">Pencere hâlâ açık mı, Mac uyanık mı, Tailscale iki yanda da açık mı? Ağınızın kuralları telefona <code>serve</code> kapısını açıyor mu? Başka bir bilgisayardan <code>curl -k https://ADRES:8765/v1/health</code>, sunucu o adresten gerçekten ulaşılabiliyorsa <code>401</code> yanıtını verir; zaman aşımı ulaşılamadığını gösterir.</td>
 </tr>
 <tr>
-<td data-label="Task"><code>serve</code> says &quot;is no address of this computer for the moment&quot;</td>
-<td data-label="Command">the Mac has left that network, or Tailscale is off. The address opens again by itself when it is back; the other one keeps working</td>
+<td data-label="İş"><code>serve</code>, &quot;is no address of this computer for the moment&quot; diyor</td>
+<td data-label="Komut">Mac o ağdan ayrıldı ya da Tailscale kapalı. Adres geri gelince kapı kendiliğinden açılır; öteki adres çalışmayı sürdürür</td>
 </tr>
 <tr>
-<td data-label="Task"><code>serve</code> says &quot;another network gives this computer&quot; that address</td>
-<td data-label="Command">you are in a strange network, and the port is closed there on purpose. Start <code>serve</code> again to answer phones in it too</td>
+<td data-label="İş"><code>serve</code>, &quot;another network gives this computer&quot; diye bir adres yazıyor</td>
+<td data-label="Komut">Yabancı bir ağdasınız ve kapı orada bilerek kapalı. O ağda da telefonlara yanıt vermek için <code>serve</code>'i yeniden başlatın</td>
 </tr>
 <tr>
-<td data-label="Task">The phone says the certificate changed</td>
-<td data-label="Command">the state folder was replaced: pair the phone again</td>
+<td data-label="İş">Telefon sertifikanın değiştiğini söylüyor</td>
+<td data-label="Komut">Durum klasörü değişti: telefonu yeniden eşleştirin</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="optional-start-at-login">Optional: start at login <a class="here" href="#optional-start-at-login" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Starting the server at login with a LaunchAgent is possible, but it is a standing change to the Mac: decide it on purpose. A LaunchAgent would run the same Start command (<code>/usr/bin/caffeinate -is /opt/homebrew/bin/python3 &lt;clone&gt;/server/kovan-app serve -L kovan</code>, with an explicit <code>--state-dir</code> because a LaunchAgent's environment differs from your terminal's) with <code>RunAtLoad</code> and <code>KeepAlive</code>, and write its output to a log file. Pairing still needs a person at a terminal.</p>
-</article><div class="steps"><a class="prev" href="pairing.html"><small>Önceki</small>Eşleştirme</a><a class="next" href="linux.html"><small>Sonraki</small>Linux&#x27;ta</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/run-on-mac.md">Bu sayfanın metni GitHub'da</a></p></main>
-<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#once">Once</a><a class="h2" href="#start">Start</a><a class="h2" href="#pair-a-phone">Pair a phone</a><a class="h2" href="#look-after-it">Look after it</a><a class="h2" href="#optional-start-at-login">Optional: start at login</a></aside>
+<h2 id="i̇sterseniz-oturum-açılınca-başlasın">İsterseniz: oturum açılınca başlasın <a class="here" href="#i̇sterseniz-oturum-açılınca-başlasın" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Sunucuyu oturum açılışında bir LaunchAgent ile başlatmak mümkündür, ama bu Mac'te kalıcı bir değişikliktir: bilerek karar verin. LaunchAgent yukarıdaki komutun aynısını çalıştırır (<code>/usr/bin/caffeinate -is /opt/homebrew/bin/python3 &lt;klasör&gt;/server/kovan-app serve -L kovan</code>; ortamı terminalinizinkinden farklı olduğu için açık bir <code>--state-dir</code> ile), <code>RunAtLoad</code> ve <code>KeepAlive</code> kullanır ve çıktısını bir kayıt dosyasına yazar. Eşleştirme yine de terminalin başında bir insan ister.</p>
+</article><div class="steps"><a class="prev" href="pairing.html"><small>Önceki</small>Eşleştirme</a><a class="next" href="linux.html"><small>Sonraki</small>Linux&#x27;ta</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/run-on-mac.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-kez">Bir kez</a><a class="h2" href="#başlatın">Başlatın</a><a class="h2" href="#telefonu-eşleştirin">Telefonu eşleştirin</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#i̇sterseniz-oturum-açılınca-başlasın">İsterseniz: oturum açılınca başlasın</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.2</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

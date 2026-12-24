@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Makineler (SSH) · KOVAN</title>
+<meta name="description" content="Makineler (SSH)">
+<link rel="alternate" hreflang="en" href="../../en/kovan/machines.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/machines.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html" aria-current=page><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/README.md">Türkçe</a></p>
+<h1 id="makineler-ssh">Makineler (SSH)</h1>
+<p>Makine masası yerel ve SSH uç noktalarını tek bir listede izler. Her <code>[[machine]]</code> girdisi varsayılan olarak yalnız izler; <code>input = true</code> yalnız yazmak istediğiniz kişisel bir uç nokta içindir. İngilizce asıl sayfa: <a href="../kovan/machines.html">Live machine desk</a>.</p>
+<h2 id="yerelde-deneme">Yerelde deneme <a class="here" href="#yerelde-deneme" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan -L desk-a start --detach studio
+kovan -L desk-b start --detach studio
+</code></pre>
+<p><code>machines.toml</code> (özel bir klasörde):</p>
+<pre><code class="language-toml">[[machine]]
+name = &quot;east&quot;
+server = &quot;desk-a&quot;
+input = true
+
+[[machine]]
+name = &quot;west&quot;
+server = &quot;desk-b&quot;
+</code></pre>
+<pre><code class="language-sh">kovan machines machines.toml
+kovan machines machines.toml --json
+kovan desk --machines machines.toml
+</code></pre>
+<ul>
+<li><code>kovan machines machines.toml</code>: canlı envanter</li>
+<li><code>kovan desk --machines machines.toml</code>: en az 60 sütun</li>
+</ul>
+<p><strong>F9</strong> raya geçer, <strong>/</strong> arar, <strong>Enter</strong> seçer, <strong>F10</strong> terminale döner, rayda <strong>q</strong> kapatır.</p>
+<h2 id="rayda-işaretler">Rayda işaretler <a class="here" href="#rayda-işaretler" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Host</strong> yerel, <strong>External</strong> SSH ile ulaşılan makinedir.</li>
+<li><strong>RO</strong> yalnız izlenen (<code>input = true</code> olmayan) makineyi gösterir; o makinenin her panel satırı durum kelimesinden sonra <strong>%</strong> taşır, böylece yalnız izleyebildiğiniz bir satır yazabileceğiniz bir satırla karışmaz.</li>
+<li>Ulaşılamayan bir makine listede kalır ve &quot;Bağlantı yok · son görülme …&quot; gösterir (İngilizce arayüzde &quot;No connection · last seen …&quot;). Bağlantı koptuğunda masa tuşları kendiliğinden başka bir makineye yönlendirmez; mevcut bir satırı siz seçersiniz.</li>
+</ul>
+<h2 id="iterm2-macos">iTerm2 (macOS) <a class="here" href="#iterm2-macos" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>examples/iterm2-desk.py</code> masayı ayrı bir iTerm2 sekmesinde açar; ayrıntılar İngilizce sayfadaki &quot;Open the rail in iTerm2&quot; bölümündedir.</p>
+<h2 id="akış-bildirimleri">Akış bildirimleri <a class="here" href="#akış-bildirimleri" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>kovan flow PROJE mail AD</code> komutu, ayarı değiştirmeden bildirimlerin sessize alındığı UTC saatlerini <code>quiet_window</code> alanında gösterir. Örneğin <code>[22, 7]</code> gece 22.00’den ertesi sabah 07.00’ye kadar geçerlidir. Aralık ayarlanmadığında veya <code>quiet AD 0 0</code> ile temizlendiğinde değer <code>null</code> olur. <code>quiet</code> ise bildirimlerin şu anda sessizde olup olmadığını gösterir.</p>
+<h2 id="ssh-makinesi">SSH makinesi <a class="here" href="#ssh-makinesi" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Uzak makineye aynı KOVAN sürümünü kurun; <code>kovan</code> etkileşimsiz PATH üzerinde olsun ve çalışma alanı orada açık olsun. Parolasız (etkileşimsiz) giriş yapan güvenilir bir SSH takma adı kullanın:</p>
+<pre><code class="language-toml">[[machine]]
+name = &quot;build&quot;
+ssh = &quot;build-box&quot;
+server = &quot;kovan&quot;
+</code></pre>
+<p>Sunucu adı verilmezse <code>kovan</code> kullanılır; yerel bir Unix soketi için <code>server</code> ya da <code>ssh</code> yerine <code>socket = &quot;/mutlak/yol&quot;</code> yazılır. SSH komutları toplu kipte çalışır; rayda parola sorulmaz.</p>
+<h3 id="önce-ethernet-sonra-wi-fi-ve-tailscale">Önce Ethernet, sonra Wi-Fi ve Tailscale <a class="here" href="#önce-ethernet-sonra-wi-fi-ve-tailscale" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>ssh = &quot;Mac-ts&quot;</code> biçiminde tek bir takma ad kullanabilir veya <strong>aynı makineye
+ve aynı sunucuya</strong> ulaşan güvenilir SSH yollarını öncelik sırasıyla yazabilirsiniz.</p>
+<pre><code class="language-toml">[[machine]]
+name = &quot;Mac&quot;
+ssh = [&quot;Mac-ethernet&quot;, &quot;Mac-wifi&quot;, &quot;Mac-ts&quot;]
+</code></pre>
+<p>Aynı bilgisayara giden bütün takma adlara SSH ayarınızda aynı <code>HostKeyAlias</code> değerini verin:</p>
+<pre><code>Host Mac-ethernet Mac-wifi Mac-ts
+  HostKeyAlias my-mac
+</code></pre>
+<p>SSH böylece her yolda sunucu anahtarını <code>my-mac</code> için bildiği anahtarla karşılaştırır
+ve başka bir bilgisayara çıkan takma adı reddeder. Bunun için SSH'nin sunucu anahtarı
+denetimi açık olmalı: <code>StrictHostKeyChecking no</code> ile öbür bilgisayarı da kabul eder.
+Etkileşimli bağlantı ve görev devri hedef bölmeyi ayrıca denetler. Flow'un bunu fark
+etmesinin başka yolu yoktur.
+SSH anahtarı yeni adla sakladığı için değişiklikten sonra bir kez elle bağlanın.</p>
+<p>KOVAN verdiğiniz sırayı izler. Boş liste, boş takma ad ve yinelenen yol
+kabul edilmez. SSH bağlantı süresi son yol için dört, diğerleri için iki saniyedir.
+Masaüstü son başarılı yolu bellekte tutar. Daha öncelikli yolları en fazla
+60 saniyede bir yeniden dener. Yeni bir süreç ilk takma addan başlar.</p>
+<p><code>kovan machines DOSYA</code> çıktısında örneğin <code>Mac · online via Mac-wifi</code> görünür.
+<code>kovan machines DOSYA --json</code> çıktısında her makinenin <code>mode</code> alanı, <code>input = true</code> ise <code>interactive</code>, aksi hâlde <code>monitor</code> değerini alır. Bu izin, bağlantı durumundan bağımsızdır.
+Yan panelde de seçilen yol gösterilir. JSON çıktısındaki <code>route</code> alanı yerel
+veya çevrimdışı makinelerde <code>null</code> olur. Çevrimdışı makine için denenen
+yollar ve her denemenin kısa hata açıklaması listelenir.</p>
+<p>KOVAN yalnızca SSH 255 koduyla sonlandığında, standart çıktı boşken ve
+bağlantı ya da ad çözümleme hatası kesin olarak tanındığında sıradaki yola
+geçer. Kimlik doğrulama reddinde, belirsiz kopmalarda ve uzak komut hatalarında
+durur. Birden çok yol varsa Flow, görev devri ve etkileşimli bağlantı önce
+veri göndermeden <code>true</code> komutuyla bağlantıyı sınar. Asıl istek seçilen yola
+bir kez gönderilir. Ardından bağlantı koparsa işlem yapmadan önce görev geçmişini inceleyin.</p>
+</article><div class="steps"><a class="prev" href="../kovan/desk.html"><small>Önceki</small>Masa</a><a class="next" href="../kovan/flow.html"><small>Sonraki</small>Follow a task from request to review</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/machines.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#yerelde-deneme">Yerelde deneme</a><a class="h2" href="#rayda-işaretler">Rayda işaretler</a><a class="h2" href="#iterm2-macos">iTerm2 (macOS)</a><a class="h2" href="#akış-bildirimleri">Akış bildirimleri</a><a class="h2" href="#ssh-makinesi">SSH makinesi</a><a class="h3" href="#önce-ethernet-sonra-wi-fi-ve-tailscale">Önce Ethernet, sonra Wi-Fi ve Tailscale</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

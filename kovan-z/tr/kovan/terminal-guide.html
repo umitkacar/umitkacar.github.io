@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Terminal guide · KOVAN</title>
+<meta name="description" content="Terminal guide">
+<link rel="alternate" hreflang="en" href="../../en/kovan/terminal-guide.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/terminal-guide.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html" aria-current=page><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
+<h1 id="terminal-guide">Terminal guide</h1>
+<p><a href="#take-a-tour">Tour</a> · <a href="#the-workspace">Workspace</a> · <a href="#keyboard-guide">Keyboard</a> · <a href="#how-it-works">Internals</a> · <a href="#build-both-components">Build</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where you are</th>
+<th>Run</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Where you are">In a regular shell</td>
+<td data-label="Run"><code>kovan</code></td>
+<td data-label="What happens">See local sessions, shell panes and agents in Home</td>
+</tr>
+<tr>
+<td data-label="Where you are">Inside tmux</td>
+<td data-label="Run"><code>kovan open</code></td>
+<td data-label="What happens">Add a sidebar to this window and keep your current focus</td>
+</tr>
+<tr>
+<td data-label="Where you are">Resuming a workspace</td>
+<td data-label="Run"><code>kovan start</code></td>
+<td data-label="What happens">Start or resume the main workspace directly</td>
+</tr>
+<tr>
+<td data-label="Where you are">Starting a project</td>
+<td data-label="Run"><code>kovan start studio</code></td>
+<td data-label="What happens">Create or return to a named workspace</td>
+</tr>
+<tr>
+<td data-label="Where you are">Checking activity</td>
+<td data-label="Run"><code>kovan list</code></td>
+<td data-label="What happens">Read the current session as JSON</td>
+</tr>
+<tr>
+<td data-label="Where you are">Looking for a decision</td>
+<td data-label="Run"><code>kovan next</code></td>
+<td data-label="What happens">Focus the next blocked pane, then a finished pane</td>
+</tr>
+<tr>
+<td data-label="Where you are">Following a task</td>
+<td data-label="Run"><code>kovan -L kovan flow studio desk</code></td>
+<td data-label="What happens">See eligible workers, unread events and task threads in one <a href="../kovan/flow.html">live view</a></td>
+</tr>
+<tr>
+<td data-label="Where you are">Organizing work</td>
+<td data-label="Run"><code>kovan board</code></td>
+<td data-label="What happens">Open the four-column task board</td>
+</tr>
+<tr>
+<td data-label="Where you are">Reading a change</td>
+<td data-label="Run"><code>kovan review</code></td>
+<td data-label="What happens">Review unstaged changes to tracked files</td>
+</tr>
+<tr>
+<td data-label="Where you are">Comparing live endpoints</td>
+<td data-label="Run"><code>kovan machines machines.toml</code></td>
+<td data-label="What happens">See a fresh list with machine-qualified targets</td>
+</tr>
+<tr>
+<td data-label="Where you are">Monitoring multiple servers</td>
+<td data-label="Run"><code>kovan desk --machines machines.toml</code></td>
+<td data-label="What happens">See every configured machine. Enable typing per host with <code>input = true</code></td>
+</tr>
+<tr>
+<td data-label="Where you are">Inspecting the optional local roster</td>
+<td data-label="Run"><code>kovan roster</code></td>
+<td data-label="What happens">Get a read-only view when mesh-list is installed</td>
+</tr>
+<tr>
+<td data-label="Where you are">Previewing a site</td>
+<td data-label="Run"><code>kovan browse</code></td>
+<td data-label="What happens">Open an optional WebKit companion on Linux</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a persistent user installation, run <code>make install</code> after the initial Cargo fetch and add <code>$HOME/.local/bin</code> to PATH. See <a href="../../en/kovan/machines.html#install">installation and upgrades</a> for custom prefixes. An existing different installation will not be overwritten.</p>
+<h2 id="take-a-tour">Take a tour <a class="here" href="#take-a-tour" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../../look/kovan-docs-compact.png" alt="The compact KOVAN sidebar in GNOME Terminal, with windows above a list of agents." /></p>
+<p><em>The demo runs entirely on your machine. All three conversations are local examples.</em></p>
+<ol>
+<li>Press <strong>Enter</strong> in a demo pane. Its example cycles through blocked, working, done and idle. No real agent is launched.</li>
+<li>Press <strong>Tab</strong> to select the sidebar, then <strong>n</strong> to see only the items that need you.</li>
+<li>Press <strong>Esc</strong>, type <strong>/api</strong> and press <strong>Enter</strong> once to focus the matching pane. In the sidebar, <strong>Tab</strong> returns to the previous terminal.</li>
+<li>From a second shell, run <code>kovan -L kovan-demo -t demo board</code> to try the board against the same three examples.</li>
+<li>Press <strong>q</strong> inside an example to close the demo. In a sidebar, <strong>q</strong> closes just the sidebar. Press <strong>Tab</strong> in an example to reopen it.</li>
+</ol>
+<p>The examples use their own <code>kovan-demo</code> socket and <code>demo</code> session. Reserve that session for demonstrations.</p>
+<h2 id="the-workspace">The workspace <a class="here" href="#the-workspace" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="one-window-two-surfaces">One window, two surfaces <a class="here" href="#one-window-two-surfaces" aria-hidden="true" tabindex="-1">#</a></h3>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>Shared tmux server?</strong> Use <code>kovan desk</code> to monitor without attaching a client. Older builds affected by <a href="https://github.com/umitkacar/kovan-z/issues/17">#17</a> need <code>kovan -S /absolute/socket desk --groups teams.toml --monitor</code> with your own paths.</p>
+</blockquote>
+<p>Run <code>kovan desk</code> to check who needs you without changing focus or window size. On your own server, <code>kovan desk --interactive</code> keeps the team list on the left and a live terminal on the right. Each <code>[[machine]]</code> entry defaults to monitoring. Set <code>input = true</code> only for a personal endpoint where you intend to type. Managed endpoints always refuse interactive joins.</p>
+<ul>
+<li><strong>F9</strong> moves focus to the rail. Type <strong>/</strong> to search and <strong>Enter</strong> to switch. <strong>F10</strong> returns to the terminal.</li>
+<li><strong>Ctrl-b d</strong> detaches the right client. Press <strong>q</strong> in the rail to close the view. Use <strong>Ctrl-b</strong> with your own binding if you changed the prefix.</li>
+<li>For a direct entry, run <code>kovan -L default -t studio desk</code>. Add <code>--groups teams.toml</code> to reuse a personal grouping.</li>
+<li>The rail lists sessions from the selected server. A new private display server owns only the view. tmux clients on a shared source session can still see its window selection change.</li>
+<li>The interactive desk needs at least 60 columns. The default monitor can run in a narrower window. KOVAN-managed sessions already have their own sidebar.</li>
+</ul>
+<h3 id="start-with-the-terminal-you-know">Start with the terminal you know <a class="here" href="#start-with-the-terminal-you-know" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Run <code>kovan</code> outside tmux for <strong>Home</strong>. It reads the local <code>default</code> and <code>kovan</code> sockets without opening an agent, installing a hook or connecting to a remote host. To inspect a specific tmux server use <code>kovan -L NAME home</code> or <code>kovan -S SOCKET home</code>. The inventory refreshes every three seconds. Labels and process names appear immediately. Click a row to open the workspace, or use <strong>p</strong> for a read-only preview. Start Home in a regular terminal when attaching, to avoid nesting clients.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>In Home</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Key"><strong>0</strong> · <strong>1–9</strong></td>
+<td data-label="In Home">Show all sessions or choose a workspace</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>↑ ↓</strong> · <strong>j k</strong></td>
+<td data-label="In Home">Move the selection</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>/</strong> · <strong>n</strong></td>
+<td data-label="In Home">Search or toggle Needs You</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Enter</strong> · click a pane</td>
+<td data-label="In Home">Monitor the selection, or attach to an unmanaged personal KOVAN session</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>p</strong> · <strong>Esc</strong></td>
+<td data-label="In Home">Preview without typing, then return to the list</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>o</strong> or <strong>Open</strong></td>
+<td data-label="In Home">Open the selected terminal according to the desk’s input policy</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>N</strong> · <strong>w</strong> · <strong>d</strong></td>
+<td data-label="In Home">Start an agent, start a local shell or try the offline demo</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>s</strong></td>
+<td data-label="In Home">Enter an SSH destination. Enter connects, Esc cancels</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>?</strong> · <strong>q</strong></td>
+<td data-label="In Home">Show help or exit</td>
+</tr>
+</tbody>
+</table></div>
+<p>To skip Home, <code>kovan start</code> starts or resumes <code>main</code> on the <code>kovan</code> socket. A new managed server uses an empty tmux configuration. The managed session enables the mouse and applies KOVAN’s status bar. <strong>Ctrl-b d</strong> detaches. Run the same command to come back.</p>
+<p>Already have your own tmux layout? Use <code>kovan open</code> in any window where you want the sidebar. KOVAN leaves global options alone. All windows in the same session are searchable. Selecting a window affects other clients sharing that tmux session.</p>
+<p>Start your preferred agent normally. On Linux, KOVAN can also recognize a single foreground Bash → Node → Codex chain. It can identify an agent under a Node launcher when the foreground process is unambiguous. Node-only agent CLIs without a distinct foreground child can appear as a shell. If a wrapper hides its process name, set a pane label and provider before launching it.</p>
+<pre><code class="language-sh">tmux set-option -p @kovan-name reviewer
+tmux set-option -p @kovan-agent codex
+</code></pre>
+<p>Remove these overrides when switching tools with <code>tmux set-option -pu @kovan-name</code> and <code>tmux set-option -pu @kovan-agent</code>.</p>
+<h3 id="open-a-terminal-for-typing">Open a terminal for typing <a class="here" href="#open-a-terminal-for-typing" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Home opens a monitor for shared servers at any width. The <code>kovan</code> and <code>kovan-demo</code> servers open directly for typing unless an activity feed manages their socket. Use <strong>Ctrl-b d</strong> to detach from a direct connection or <strong>q</strong> to leave the monitor.</p>
+<p>Press <strong>p</strong> to inspect a pane without attaching. The preview is read-only. <strong>Open</strong>, <strong>Enter</strong> or <strong>o</strong> opens the selected workspace. <strong>Esc</strong> goes back. Use <code>desk --interactive</code> for an unmanaged personal server when you want to type. Ordinary text typed into a preview is never forwarded.</p>
+<h3 id="text-size">Text size <a class="here" href="#text-size" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In GNOME Terminal, use <strong>Ctrl + plus</strong>, <strong>Ctrl + minus</strong> and <strong>Ctrl + 0</strong> to enlarge, shrink and reset text. The terminal menu offers the same controls. On compatible local GNOME Terminal X11 desktops, Home and the sidebar show <strong>[−] Reset [+]</strong> when there is enough width. The center button resets the font size. In an SSH session use your local terminal’s zoom shortcuts.</p>
+<p>The optional controls use the focused window’s GTK actions through <code>gdbus</code>, <code>xprop</code> and <code>xdotool</code>. Home and the sidebar also accept <strong>+</strong>, <strong>-</strong> and <strong>=</strong> outside text entry. No global profile settings change. On Wayland, over SSH or in another terminal, use that terminal’s own shortcuts. <strong>Ctrl-b z</strong> changes the size of a tmux pane, independently of text zoom.</p>
+<h3 id="group-a-workspace">Group a workspace <a class="here" href="#group-a-workspace" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Group existing windows without renaming, moving or restarting them. Store a local file such as <code>teams.toml</code> outside the project if it contains private names.</p>
+<pre><code class="language-toml">[[group]]
+name = &quot;Interface&quot;
+session = &quot;studio&quot;
+windows = [&quot;design&quot;, &quot;accessibility&quot;]
+
+[[group]]
+name = &quot;Other studio panes&quot;
+session = &quot;studio&quot;
+</code></pre>
+<pre><code class="language-sh">kovan -L kovan home --groups teams.toml
+kovan -L kovan home --groups teams.toml --json
+</code></pre>
+<p>Groups match the exact session and window names in file order. Each pane appears once. A group with no window list takes the remaining panes of that session. Unmatched panes stay available under their original session. The JSON form returns a one-time inventory without attaching. Reopen Home to pick up file edits.</p>
+<h3 id="plan-work-without-losing-the-pane">Plan work without losing the pane <a class="here" href="#plan-work-without-losing-the-pane" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../../look/kovan-docs-board.png" alt="KOVAN task board with checkout tests in Doing, a label decision in Review, and release notes in Done." /></p>
+<p>Each card represents a live or retained tmux pane. Use the pane ID from <code>kovan list</code> in place of <code>%2</code>.</p>
+<pre><code class="language-sh">kovan task %2 &quot;Review the checkout flow&quot;
+kovan lane %2 review
+kovan board
+kovan board --print
+kovan lane %2 auto
+kovan task --clear %2
+</code></pre>
+<p>In the board, use <strong>h j k l</strong> or the <strong>arrow keys</strong> to move, <strong>1–4</strong> to assign a lane, <strong>0</strong> to restore automatic placement, and <strong>Enter</strong> to focus the pane. Press <strong>q</strong> to exit.</p>
+<p>Automatic placement sends working panes to <strong>Doing</strong>, blocked or down panes to <strong>Review</strong>, explicit completions to <strong>Done</strong>, and remaining panes to <strong>Todo</strong>. Manual placement changes the card’s lane without changing the agent’s state. Titles and overrides live in tmux pane options and disappear with the pane.</p>
+<h3 id="hand-work-to-another-pane">Hand work to another pane <a class="here" href="#hand-work-to-another-pane" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><img src="../../look/kovan-docs-img-handoff-lifecycle.png" alt="Handoff lifecycle: kovan handoff creates a pending record, kovan accept saves the intent as assigning and then accepted once tmux applies the title, kovan cancel withdraws it, and kovan restore copies a recorded task into an empty pane as a new restored record." /></p>
+<p>See who needs input, wait for one pane or leave an explicit review request. All commands work without a model API. Use two live pane IDs from the same session and replace <code>%2</code> and <code>%5</code> below.</p>
+<pre><code class="language-sh">kovan inbox
+kovan inbox --all --json
+kovan wait %2 --until blocked,done --timeout-ms 30000 --json
+kovan task %2 &quot;Check the checkout totals&quot;
+kovan handoff %2 %5 --note &quot;Compare the receipt with the cart&quot; --stage verify
+</code></pre>
+<p>The last command prints a handoff ID. Replace <code>ID</code> with that value. The source keeps its task. An operator accepts or cancels the request. KOVAN never types into the destination or starts an agent.</p>
+<pre><code class="language-sh">kovan history ID
+kovan accept ID
+kovan history --json
+</code></pre>
+<ul>
+<li><strong>Inbox</strong> orders blocked panes, retained exits, open requests and completions. It omits handoff notes and raw screen text. Use <code>-t SESSION</code> for one session or <code>inbox --all</code> for one server. Add <code>--stale</code> to list only handoffs pending four hours or more. Incomplete scans return nonzero.</li>
+<li><strong>Wait</strong> accepts one or more of <code>working,idle,blocked,done,down,unknown</code>. It exits with 0 on a match, 124 on timeout (default 30 seconds) and 1 on errors, including a missing pane. Only a retained exit counts as <code>down</code>.</li>
+<li><strong>Handoff</strong> supports <code>discover</code>, <code>build</code> (default), <code>verify</code> and <code>decide</code>. The stages are labels. An operator can pass a task between different tools without granting execution rights. Use <code>kovan cancel ID</code> to close a request, including an old one after server shutdown. Cancellation never clears a pane.</li>
+<li><strong>Recovery</strong> uses <code>kovan restore ID %7</code> to copy the title to an empty pane and record the parent ID. Inspect the note in history. Agent conversations, processes and shell state are never restored. Each restore creates a separate record. If an interrupted update shows <code>assigning</code>, inspect the destination and retry <code>kovan accept ID</code> on that record to reconcile it.</li>
+<li><strong>Storage</strong> uses <code>$XDG_STATE_HOME/kovan/handoffs.json</code> or <code>~/.local/state/kovan/handoffs.json</code>. This private, plain-text file contains titles, notes, stages, timestamps and local target identifiers. Keep sensitive data out of notes. History spans local servers. With <code>-t</code>, history filters by the recorded session name even offline, while the live inbox follows session renames.</li>
+</ul>
+<h3 id="compare-saved-inboxes">Compare saved inboxes <a class="here" href="#compare-saved-inboxes" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Export an inbox on each machine and bring the files together through your normal file transfer process. Use a private directory because labels and task titles are visible. For example, on the first host run <code>kovan inbox --all --json &gt; studio.json</code>. After collecting a second snapshot, run</p>
+<pre><code class="language-sh">kovan fleet studio=studio.json lab=lab.json
+kovan fleet studio=studio.json lab=lab.json --html &gt; overview.html
+</code></pre>
+<p>The text and self-contained HTML views show age at export. They never initiate a network connection. Refresh the files to update the view. Host labels are supplied by the operator.</p>
+<h3 id="review-code-and-pull-requests">Review code and pull requests <a class="here" href="#review-code-and-pull-requests" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code class="language-sh">kovan review
+kovan review --staged
+kovan review --prs --repo umitkacar/kovan-z
+kovan review --pr 1 --repo umitkacar/kovan-z
+</code></pre>
+<p>Use <strong>n / p</strong> to jump between files, <strong>j / k</strong> to scroll, <strong>h / l</strong> to pan and <strong>?</strong> for help. Piping the output gives plain text. Local review uses Git. The optional GitHub views use your configured <a href="https://github.com/cli/cli">GitHub CLI</a> and are read-only. The PR list shows up to 50 open requests. Metadata and patches come from separate requests and can change while loading.</p>
+<h3 id="preview-a-local-app">Preview a local app <a class="here" href="#preview-a-local-app" aria-hidden="true" tabindex="-1">#</a></h3>
+<details>
+<summary>Linux browser companion · screenshot and requirements</summary>
+<p><img src="../../look/kovan-docs-browser.png" alt="KOVAN WebKit browser showing its local welcome page and keyboard shortcuts." /></p>
+<pre><code class="language-sh">kovan browse
+kovan browse http://localhost:3000
+</code></pre>
+<p>This opens a separate GTK window with a temporary WebKit session. Use <strong>Ctrl-L</strong> for the address, <strong>Ctrl-R</strong> to reload and <strong>Ctrl-Q</strong> to quit. It accepts HTTPS and loopback HTTP navigation. Sites you open can make network requests.</p>
+<p>The optional browser needs a Linux graphical desktop and Python 3 with PyGObject, GTK 3 and WebKit2GTK 4.1. On Ubuntu the relevant packages are <code>python3-gi</code>, <code>gir1.2-gtk-3.0</code> and <code>gir1.2-webkit2-4.1</code>. The terminal itself has no GTK dependency.</p>
+</details>
+<h3 id="resume-a-session-over-ssh">Resume a session over SSH <a class="here" href="#resume-a-session-over-ssh" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code class="language-sh">kovan remote --print build-box studio
+kovan remote build-box studio
+</code></pre>
+<p>The first command prints the planned command without connecting. The second uses <a href="https://github.com/openssh/openssh-portable">OpenSSH</a> to run <code>kovan start studio</code> on the host you name. Configure your SSH alias and install KOVAN with its bundled client on the remote host first. The remote host owns that session. Use the <a href="../kovan/machines.html">machine desk</a> to list explicitly configured endpoints together.</p>
+<h2 id="keyboard-guide">Keyboard guide <a class="here" href="#keyboard-guide" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Sidebar action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Key"><strong>↑ ↓</strong> or <strong>j k</strong></td>
+<td data-label="Sidebar action">Move the selection without moving terminal focus</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Enter</strong> or click</td>
+<td data-label="Sidebar action">Focus the selected pane</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>/</strong></td>
+<td data-label="Sidebar action">Search names, provider, status, pane ID or window</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Enter</strong> while searching</td>
+<td data-label="Sidebar action">Focus the selected match in one step</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Tab</strong> in the sidebar</td>
+<td data-label="Sidebar action">Return to the previous pane</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Esc</strong></td>
+<td data-label="Sidebar action">Clear a filter, close help or leave the sidebar</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>n</strong></td>
+<td data-label="Sidebar action">Toggle Needs You for blocked, down and unread items</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>a</strong></td>
+<td data-label="Sidebar action">Cycle through visible attention items</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>?</strong></td>
+<td data-label="Sidebar action">Show or hide help</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>r</strong></td>
+<td data-label="Sidebar action">Refresh now</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>q</strong></td>
+<td data-label="Sidebar action">Close the sidebar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-it-works">How it works <a class="here" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><img src="../../look/kovan-docs-img-architecture.png" alt="In interactive mode the rail and a tmux client share one window. The detector reads pane state and the journal records handoffs locally." /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Layer">Terminal</td>
+<td data-label="Responsibility">Sessions, windows, PTYs, scrollback and focus</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/vendor/tmux">tmux C core</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Observation</td>
+<td data-label="Responsibility">Session inventory, screen snapshots and title-change notifications</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux.rs">Rust transport</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/watch.rs">Event listener</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Detection</td>
+<td data-label="Responsibility">Provider identification, rule selection and conservative fallback</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect">Detector</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/manifests">22 manifests</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Coordination</td>
+<td data-label="Responsibility">Short-lived status reports and manual task ownership</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/lifecycle.rs">Lifecycle</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/tasks.rs">Tasks</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Flow</td>
+<td data-label="Responsibility">Persistent task lifecycle, questions, heartbeats and receipts</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/flow.rs">Coordinator</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/flow/desk.rs">Desk</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Handoffs</td>
+<td data-label="Responsibility">Human-approved task transfer, local history and snapshots</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/journal.rs">Journal</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/inbox.rs">Inbox</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/wait.rs">Wait</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/fleet.rs">Fleet</a></td>
+</tr>
+<tr>
+<td data-label="Layer">Interface</td>
+<td data-label="Responsibility">Sidebar, board, diff viewer and examples</td>
+<td data-label="Implementation"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/sidebar.rs">Sidebar</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/board.rs">Board</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/review.rs">Review</a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/sample.rs">Demo</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The sidebar listens for tmux title changes and coalesces bursts. Periodic snapshots cover text-only activity and gaps when the event listener rearms. KOVAN reads visible screens for recognized agents. Pane labels and rule names appear in JSON, while raw titles and screen contents stay out of it.</p>
+<h3 id="reading-the-badges">Reading the badges <a class="here" href="#reading-the-badges" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Badge"><strong>WORKING</strong></td>
+<td data-label="Meaning">The agent reports activity or matches an activity rule</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>NEEDS YOU</strong></td>
+<td data-label="Meaning">A prompt, approval or other request needs input</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>STANDBY</strong></td>
+<td data-label="Meaning">A ready signal matched. A generic Codex title alone is insufficient</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>DONE</strong></td>
+<td data-label="Meaning">A completion report or an explicit completion footer matched</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>UNREAD</strong></td>
+<td data-label="Meaning">This sidebar observed a background completion or a working-to-idle transition</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>DOWN</strong></td>
+<td data-label="Meaning">tmux retained a pane whose process exited</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>SHELL</strong></td>
+<td data-label="Meaning">No known agent was identified</td>
+</tr>
+<tr>
+<td data-label="Badge"><strong>UNKNOWN</strong></td>
+<td data-label="Meaning">The state could not be established, including scrollback without a fresh report</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unread markers are local to a sidebar instance. Focus acknowledges a result. Reading the CLI list does not clear it. Removed panes disappear. A status is a navigation hint. It cannot prove a job succeeded or authorize input.</p>
+<h3 id="lifecycle-signals">Lifecycle signals <a class="here" href="#lifecycle-signals" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>An integration running inside its own tmux pane can report status explicitly. KOVAN does not install global agent hooks.</p>
+<pre><code class="language-sh">kovan report claude working
+kovan report claude blocked
+kovan report claude done
+kovan report clear
+</code></pre>
+<p>Reports expire after 30 seconds. Renew a long-running signal or clear it when switching tools. A fresh report remains visible in copy mode. A retained dead pane always shows DOWN. Without a report the screen detector suspends classification in copy mode. Try an isolated screen classification with <code>printf 'Allow command?\n' | kovan classify --agent codex</code>.</p>
+<h3 id="address-a-specific-workspace">Address a specific workspace <a class="here" href="#address-a-specific-workspace" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code class="language-sh">kovan -L kovan -t studio list
+kovan -L kovan -t studio next
+kovan -L kovan -t studio board
+</code></pre>
+<p>Use <code>-S /absolute/socket</code> for a custom socket and <code>-t SESSION</code> to select a session on a shared server.</p>
+<h2 id="build-both-components">Build both components <a class="here" href="#build-both-components" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The repository contains the tmux 3.8a <strong>release source</strong> and the release’s generated build files. The C build uses an isolated build folder and never downloads a tarball. Future changes to the C core can be made in <code>vendor/tmux</code>. Run <code>make core</code> to compile them. KOVAN uses its own <code>core/tmux</code> executable, resolved relative to the Rust binary. A system tmux executable is unnecessary. For existing sessions, use a compatible tmux 3.8a server.</p>
+<p>The first line fetches the Rust dependencies, once, if they are missing. Everything below it uses only local inputs:</p>
+<pre><code class="language-sh">cargo fetch --locked
+make
+make check
+./target/release/kovan demo
+</code></pre>
+<p>The test suite also requires Python 3, jq, Bash, Git, Clippy and rustfmt. <code>make check</code> runs formatting, Clippy with warnings treated as errors, Rust tests and isolated tmux scenarios. The optional <code>tests/compare.py</code> measures fresh CLI invocations on example screens and requires a separate Herdr CLI. It is not a live latency or accuracy test.</p>
+</article><div class="steps"><a class="prev" href="../kovan/examples.html"><small>Önceki</small>Three ways to try KOVAN</a><a class="next" href="../kovan/keyboard.html"><small>Sonraki</small>Klavye</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/terminal-guide.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#take-a-tour">Take a tour</a><a class="h2" href="#the-workspace">The workspace</a><a class="h3" href="#one-window-two-surfaces">One window, two surfaces</a><a class="h3" href="#start-with-the-terminal-you-know">Start with the terminal you know</a><a class="h3" href="#open-a-terminal-for-typing">Open a terminal for typing</a><a class="h3" href="#text-size">Text size</a><a class="h3" href="#group-a-workspace">Group a workspace</a><a class="h3" href="#plan-work-without-losing-the-pane">Plan work without losing the pane</a><a class="h3" href="#hand-work-to-another-pane">Hand work to another pane</a><a class="h3" href="#compare-saved-inboxes">Compare saved inboxes</a><a class="h3" href="#review-code-and-pull-requests">Review code and pull requests</a><a class="h3" href="#preview-a-local-app">Preview a local app</a><a class="h3" href="#resume-a-session-over-ssh">Resume a session over SSH</a><a class="h2" href="#keyboard-guide">Keyboard guide</a><a class="h2" href="#how-it-works">How it works</a><a class="h3" href="#reading-the-badges">Reading the badges</a><a class="h3" href="#lifecycle-signals">Lifecycle signals</a><a class="h3" href="#address-a-specific-workspace">Address a specific workspace</a><a class="h2" href="#build-both-components">Build both components</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

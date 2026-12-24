@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Desktop comparison · 17 December 2026 · KOVAN</title>
+<meta name="description" content="Desktop comparison · 17 December 2026">
+<link rel="alternate" hreflang="en" href="../../en/kovan/competition.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/competition.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html" aria-current=page><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="../kovan/comparison.html#method">All check definitions</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/docs/compare.html">Interactive table</a> / <a href="../kovan/backlog.html">Backlog</a></p>
+<h1 id="desktop-comparison--17-december-2026">Desktop comparison · 17 December 2026</h1>
+<p><strong>KOVAN 0.9, Orca and T3 Code tie at 19/19 for documented desktop features.</strong> Each score combines supported first-party clients and opt-in features. Availability depends on the host and setup. A separate <a href="#can-i-start-an-agent-with-a-task">agent launch check</a> shows a first-run gap in KOVAN. No matched benchmark establishes a speed or reliability lead.</p>
+<p>The <a href="../kovan/comparison-archive.html#evidence-matrix">14 December record</a> preserves the original 20 checks. The desktop view omits <strong>Interfaces B</strong> for all seven tools. Every retained check has weight one. We also refreshed the evidence, so simply subtracting mobile from the older totals gives different results. The scores measure breadth. Two tools with the same score can provide very different experiences.</p>
+<h2 id="evidence-matrix">Evidence matrix <a class="here" href="#evidence-matrix" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Documented coverage across configurations.</strong> An isolated macOS run of <a href="https://github.com/umitkacar/kovan-z/tree/5cf7c125e002608619a4f145366d13fe70061804">the 0.9 candidate</a> reproduced 15 of the 19 KOVAN checks. The four remaining checks depend on the platform, a configured GitHub client or access to an SSH lab.</p>
+<p><strong>A</strong> and <strong>B</strong> refer to the two <a href="../kovan/comparison.html#method">checks in each category</a>. A dash means the selected sources did not establish the feature. The last row before the total has a single possible point.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>KOVAN 0.9</th>
+<th>tmux</th>
+<th>Herdr</th>
+<th>Orca</th>
+<th>cmux</th>
+<th>T3 Code</th>
+<th>Ruflo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Category">Terminal</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">AB</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Activity</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">—</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Attention</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">AB</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Organization</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">AB</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Handoff</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">—</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Review</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">—</td>
+<td data-label="Herdr">—</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">A</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Automation</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">A</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Remote</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">A</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">A</td>
+</tr>
+<tr>
+<td data-label="Category">Continuity</td>
+<td data-label="KOVAN 0.9">AB</td>
+<td data-label="tmux">A</td>
+<td data-label="Herdr">AB</td>
+<td data-label="Orca">AB</td>
+<td data-label="cmux">AB</td>
+<td data-label="T3 Code">AB</td>
+<td data-label="Ruflo">AB</td>
+</tr>
+<tr>
+<td data-label="Category">Interfaces</td>
+<td data-label="KOVAN 0.9">A</td>
+<td data-label="tmux">—</td>
+<td data-label="Herdr">—</td>
+<td data-label="Orca">A</td>
+<td data-label="cmux">A</td>
+<td data-label="T3 Code">A</td>
+<td data-label="Ruflo">A</td>
+</tr>
+<tr>
+<td data-label="Category"><strong>Desktop / 19</strong></td>
+<td data-label="KOVAN 0.9"><strong>19</strong></td>
+<td data-label="tmux"><strong>9</strong></td>
+<td data-label="Herdr"><strong>16</strong></td>
+<td data-label="Orca"><strong>19</strong></td>
+<td data-label="cmux"><strong>18</strong></td>
+<td data-label="T3 Code"><strong>19</strong></td>
+<td data-label="Ruflo"><strong>18</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Conditions that affect the score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Check">KOVAN · Interfaces A</td>
+<td data-label="Conditions that affect the score">Optional <a href="https://github.com/umitkacar/kovan-z/blob/main/src/extras.rs">browser</a> on a Linux graphical desktop with Python 3, PyGObject, GTK 3 and WebKit2GTK 4.1. Unavailable on macOS.</td>
+</tr>
+<tr>
+<td data-label="Check">KOVAN · Review B</td>
+<td data-label="Conditions that affect the score"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/review.rs">Read-only PR inspection</a> requires configured GitHub CLI (<code>gh</code>) access to the repository. The clean macOS account lacked authentication. Local diffs worked.</td>
+</tr>
+<tr>
+<td data-label="Check">KOVAN · Remote A and B</td>
+<td data-label="Conditions that affect the score">The macOS check used local sockets. The <a href="#two-computer-trial">Linux trial</a> used SSH between two computers and temporarily interrupted one application endpoint.</td>
+</tr>
+<tr>
+<td data-label="Check">KOVAN · Terminal B</td>
+<td data-label="Conditions that affect the score">The single-server desk opens read-only by default. On an unmanaged personal server, use <code>kovan desk --interactive</code> for typing alongside the rail.</td>
+</tr>
+<tr>
+<td data-label="Check">tmux · Terminal B</td>
+<td data-label="Conditions that affect the score">The <a href="https://github.com/tmux/tmux/blob/037105eafd2b63b05a108277d377048188c710aa/tmux.1#L8385-L8410">status bar lists windows</a> while you type. Enable mouse mode to <a href="https://github.com/tmux/tmux/blob/037105eafd2b63b05a108277d377048188c710aa/key-bindings.c#L533">select a window directly</a>. This meets the persistent navigator check and corrects the desktop score from 8 to 9.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-i-start-an-agent-with-a-task">Can I start an agent with a task? <a class="here" href="#can-i-start-an-agent-with-a-task" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>After the snapshot</strong> · <a href="../kovan/workspace-recovery.html"><code>kovan launch</code></a> now previews a prepared task and starts a new session on Enter. The local shell path has an integration test. The table below preserves the original evidence and scores.</p>
+<p><strong>Additional check outside the score.</strong> From a chosen folder, can one action open a new Claude or Codex terminal pane with an initial task? A launch alone gives no evidence that work began or finished.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Documented launch path</th>
+<th>What the operator needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Product"><a href="https://github.com/umitkacar/kovan-z/blob/5cf7c125e002608619a4f145366d13fe70061804/src/mux.rs#L514">KOVAN 0.9</a></td>
+<td data-label="Documented launch path">Separate steps</td>
+<td data-label="What the operator needs"><code>kovan start</code> opens a workspace. Choose a folder, then start the agent and supply the task yourself.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/tmux/tmux/blob/037105eafd2b63b05a108277d377048188c710aa/tmux.1#L3770-L3780">tmux</a></td>
+<td data-label="Documented launch path">Generic process launch</td>
+<td data-label="What the operator needs"><code>new-window -c</code> takes a working directory, executable and arguments. The installed agent CLI must accept an initial prompt.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/cli-reference.mdx#L350-L359">Herdr</a></td>
+<td data-label="Documented launch path">Existing shell pane</td>
+<td data-label="What the operator needs">Prepare a pane in the folder first. <code>agent start</code> launches the provider with its arguments there.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/stablyai/orca/blob/65664f0d64343b62d5a10459852587c4e475f772/docs/site/content/docs/cli/orchestration.mdx#L45-L58">Orca</a></td>
+<td data-label="Documented launch path">Task-based worker launch</td>
+<td data-label="What the operator needs"><code>worker-start</code> uses an existing task and a selected worktree. Depending on settings, the worker can open in chat or a terminal.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/cmux-tui/spec/cli.md#L599-L620">cmux</a></td>
+<td data-label="Documented launch path">Single command in the TUI</td>
+<td data-label="What the operator needs"><code>agent start</code> accepts a split, working directory, agent launcher and <a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/cmux-tui/spec/cli.md#L656-L661">initial prompt arguments</a>.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/apps/server/src/cli/thread.ts#L1039-L1077">T3 Code</a></td>
+<td data-label="Documented launch path">Single command into a thread</td>
+<td data-label="What the operator needs"><code>thread start</code> accepts a project path, message and provider options. This establishes thread launch. A new terminal pane remains unconfirmed.</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="https://github.com/ruvnet/ruflo/blob/9c032d260830b225d9c75e995d664b1a8cdfe625/phone-host/README.md#L84-L94">Ruflo</a></td>
+<td data-label="Documented launch path">Optional phone quick command</td>
+<td data-label="What the operator needs">Full pairing and an installed agent are required to start a tab with an initial prompt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-ruflo-fits">Where Ruflo fits <a class="here" href="#where-ruflo-fits" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/ruvnet/ruflo/blob/9c032d260830b225d9c75e995d664b1a8cdfe625/README.md#run-your-first-task">Ruflo’s setup and first task</a> add agents, hooks, memory and an MCP server to a project. Its <a href="https://github.com/ruvnet/ruflo/blob/9c032d260830b225d9c75e995d664b1a8cdfe625/README.md#mission-control">Mission Control</a> documents run inspection, replay and usage tracking. Start there if you want to configure a project-level agent workflow.</p>
+<p>KOVAN starts with terminal sessions. Use <code>kovan desk</code> to observe a running tmux server without adding a client, or <a href="../kovan/workspace-recovery.html">launch a prepared task</a> in a fresh session. The two tools can address different parts of the same workflow. We have not tested them together. Ruflo scores <strong>18/19 on desktop and 19/20 overall</strong>. <a href="../kovan/comparison.html#ruflo--19">Read all 20 decisions</a>. Its phone connector earns the mobile point. KOVAN earns the multi-machine point with a unified session list. A federation peer list alone does not establish that feature.</p>
+<h2 id="two-computer-trial">Two-computer trial <a class="here" href="#two-computer-trial" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>One Linux trial · KOVAN 0.9.0-alpha.1 · 5/5 input markers reached only their intended pane.</strong></p>
+<p>The <a href="../kovan/machines.html">machine desk</a> connected one local tmux server on a workstation to two independent remote tmux servers on a single remote Linux computer over SSH. Those are <strong>two physical computers and three endpoints</strong>. Every server used session <code>studio</code> and pane <code>%0</code>, so a pane number alone could not distinguish them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Selected endpoints in order</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phase">Connected</td>
+<td data-label="Selected endpoints in order">West, local</td>
+<td data-label="Observation">Each selected source received its own marker. The other two remained unchanged.</td>
+</tr>
+<tr>
+<td data-label="Phase">West unavailable</td>
+<td data-label="Selected endpoints in order">East, local</td>
+<td data-label="Observation">The desk reported West offline. East and local each accepted one more marker.</td>
+</tr>
+<tr>
+<td data-label="Phase">West restored</td>
+<td data-label="Selected endpoints in order">West</td>
+<td data-label="Observation">The fifth marker appended to the original West pane. Server, session, window, pane and process identifiers matched. All clients detached on exit.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the <a href="../kovan/network-test.html#manual-application-outage">manual application outage procedure</a>, the <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/network.py">network test</a> ran with <code>--run --manual-outage</code>. The operator temporarily moved only the isolated West KOVAN executable after detaching its client, then restored it. SSH remained available. No duplicate session or stray input was observed. This exercises application endpoint loss and recovery. Failure of the physical link, a dropped active connection during typing, host restart, two independent remote computers and macOS remain separate test cases.</p>
+<h2 id="what-changed-in-the-evidence">What changed in the evidence <a class="here" href="#what-changed-in-the-evidence" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Finding and scoring decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tool"><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN 0.9</a></td>
+<td data-label="Finding and scoring decision">The <a href="https://github.com/umitkacar/kovan-z/tree/13ff7e960c490bd4c95ef710434a93660b3b3aa5">0.8 baseline</a> covered <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/machines.sh">local servers</a>, duplicate proposals and stale targets. The <a href="#two-computer-trial">two-computer trial</a> adds the live management point for Remote B.</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="https://github.com/tmux/tmux/blob/037105eafd2b63b05a108277d377048188c710aa/tmux.1#L6295-L6300">tmux</a></td>
+<td data-label="Finding and scoring decision">A bell highlights a window. <a href="https://github.com/tmux/tmux/blob/037105eafd2b63b05a108277d377048188c710aa/tmux.1#L3954-L3962">Alert navigation</a> can jump to it. Both qualify for Attention under the original wording. Neither identifies an agent's work state. This upstream manual can differ from the bundled core.</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/README.md">Herdr</a></td>
+<td data-label="Finding and scoring decision"><a href="https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/cli-reference.mdx#L345-L363">Agent prompts and waits</a> support dispatch with bounded state observation. <a href="https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/docs/next/website/src/content/docs/session-state.mdx">Restore behavior</a> distinguishes preserved screens from resumed conversations. Our sources did not establish a first-party desktop browser or either code review check.</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="https://github.com/stablyai/orca/blob/65664f0d64343b62d5a10459852587c4e475f772/README.md">Orca</a></td>
+<td data-label="Finding and scoring decision"><a href="https://github.com/stablyai/orca/blob/65664f0d64343b62d5a10459852587c4e475f772/docs/site/content/docs/cli/orchestration.mdx">Runs, tasks and dispatches</a> support scoped completion, decisions and waits. <a href="https://github.com/stablyai/orca/blob/65664f0d64343b62d5a10459852587c4e475f772/docs/site/content/docs/model/session-restore.mdx">Session restore</a> provides retained context. A full score says nothing about whether a specific interrupted process survives.</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/README.md">cmux</a></td>
+<td data-label="Finding and scoring decision">The Mac <a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/CLI/CMUXCLI%2BAgentMessages.swift#L3-L32">agent message and inbox commands</a> can route task text to another agent through hooks and track replies. This satisfies Handoff A on the same basis as Herdr prompts. <a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/cmux-tui/docs/machines.md">Machine navigation</a> is optional in the TUI. The <a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/CLI/CMUXCLI%2BTypedDiffViewer.swift#L118-L121">diff viewer</a> earns Review A. <a href="https://github.com/manaflow-ai/cmux/blob/23532758bf7777befe8d3127da5b254c80479b7f/docs/pr-handoff.md">Linking an existing PR</a> leaves creation to an external tool.</td>
+</tr>
+<tr>
+<td data-label="Tool"><a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/README.md">T3 Code</a></td>
+<td data-label="Finding and scoring decision"><a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/docs/user/subagents.md">Delegated work</a> can run on another linked machine. Beyond the CLI reviewed earlier, the <a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/apps/server/src/mcp/toolkits/orchestrator/tools.ts#L304-L315">MCP wait tool</a> accepts <a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/packages/contracts/src/orchestratorMcp.ts#L653-L685">a deadline and a named settlement condition</a>. This earns Automation B. <a href="https://github.com/pingdotgg/t3code/blob/59557c97061664f82027bd8da72804a0af42aacd/docs/user/workflows.md">Durable workflows</a> require enabling Labs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The review changes how we score previously overlooked evidence. It does not establish when any capability first shipped. The <a href="https://github.com/umitkacar/kovan-z/blob/main/THIRD_PARTY.md">source inventory</a> separately records code provenance.</p>
+<h2 id="local-contention-trial">Local contention trial <a class="here" href="#local-contention-trial" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A Linux release build ran <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/flow_race.py">100 local races</a> on 15 December. Each request had two simultaneous submitters. After discarding those responses, the client replayed the original ID. Two callers then tried to record a start. Each job received the same result twice.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Interval</th>
+<th style="text-align:right">Pairs</th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">p95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Interval">Submit both CLI calls</td>
+<td style="text-align:right" data-label="Pairs">100</td>
+<td style="text-align:right" data-label="Median">265.9 ms</td>
+<td style="text-align:right" data-label="p95">427.0 ms</td>
+</tr>
+<tr>
+<td data-label="Interval">Start both CLI calls</td>
+<td style="text-align:right" data-label="Pairs">100</td>
+<td style="text-align:right" data-label="Median">290.5 ms</td>
+<td style="text-align:right" data-label="p95">438.2 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each interval spans the first caller's launch to the last caller's return. All pairs overlapped. The journal held 100 distinct jobs, 100 start events and 100 results, with zero automatic verifications. This tests local bookkeeping on one private tmux server, including CLI startup. The agents were represented by a test composer. No external model ran, and the timing does not measure model response time. No other product was timed.</p>
+<h2 id="how-to-measure-a-lead">How to measure a lead <a class="here" href="#how-to-measure-a-lead" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A perfect coverage score can only tie another perfect score. For a stronger claim, publish a paired experiment under the following protocol. <strong>All numbers below are proposed thresholds. No measurement is implied.</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>User action</th>
+<th>What to time or count</th>
+<th>Target and failure condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="User action">Find the agent needing a decision</td>
+<td data-label="What to time or count">From an independently timestamped approval prompt to a visible actionable indicator, with 20 panes</td>
+<td data-label="Target and failure condition">p95 within 500 ms across 100 prompts. Report false alarms and every missed prompt.</td>
+</tr>
+<tr>
+<td data-label="User action">Switch to another machine</td>
+<td data-label="What to time or count">Select a row, then observe the intended test terminal echo a unique operator marker</td>
+<td data-label="Target and failure condition">p95 within 1 second on the same LAN over 100 warm switches. Any wrong target, duplicated marker or changed draft fails.</td>
+</tr>
+<tr>
+<td data-label="User action">Recover from lost connectivity</td>
+<td data-label="What to time or count">Restore a link while other machines are still active and measure time to a fresh, selectable row</td>
+<td data-label="Target and failure condition">p95 within 10 seconds over 30 reconnects. No input may move to a fallback target.</td>
+</tr>
+<tr>
+<td data-label="User action">Retry a delegated task</td>
+<td data-label="What to time or count">Repeat the same request concurrently, then retry after losing the receipt</td>
+<td data-label="Target and failure condition">100 races. Require one durable record per request. Report worker starts separately. Any duplicate start or false completion fails.</td>
+</tr>
+<tr>
+<td data-label="User action">Account for an interrupted worker</td>
+<td data-label="What to time or count">Stop the test worker before acceptance, after acceptance and after starting</td>
+<td data-label="Target and failure condition">10 attempts per boundary. Each missing heartbeat yields one actionable alert within the configured deadline plus one observation interval. Zero false verified results.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the same workstation, remote hosts, terminal dimensions, versions, agent workload and network conditions within each pair. Separate cold starts from warm switches. Randomize product order and repeat each scenario in three independent batches. Include timeouts and skipped scenarios in the report. Preserve anonymized event IDs, elapsed times and failure counts. If a product lacks a comparable path, record it as untested for that experiment. Never convert a missing timing into a win.</p>
+<p>Claim a lead only for a named activity. For example, require every batch to satisfy the safety conditions and show a p95 at least 20% lower than the fastest comparable peer. Publish the raw sample counts, median, p95 and error rates with the claim. A run with no observed failures still has uncertainty.</p>
+</article><div class="steps"><a class="prev" href="../kovan/comparison.html"><small>Önceki</small>Which workspace fits your workflow?</a><a class="next" href="../kovan/comparison-archive.html"><small>Sonraki</small>Which workspace fits your workflow?</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/competition.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#evidence-matrix">Evidence matrix</a><a class="h2" href="#can-i-start-an-agent-with-a-task">Can I start an agent with a task?</a><a class="h2" href="#where-ruflo-fits">Where Ruflo fits</a><a class="h2" href="#two-computer-trial">Two-computer trial</a><a class="h2" href="#what-changed-in-the-evidence">What changed in the evidence</a><a class="h2" href="#local-contention-trial">Local contention trial</a><a class="h2" href="#how-to-measure-a-lead">How to measure a lead</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

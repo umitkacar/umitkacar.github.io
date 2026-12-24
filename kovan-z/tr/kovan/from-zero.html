@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Sıfırdan kurulum · KOVAN</title>
+<meta name="description" content="Sıfırdan kurulum">
+<link rel="alternate" hreflang="en" href="../../en/kovan/from-zero.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/from-zero.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html" aria-current=page><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.tr.md">KOVAN</a> / <a href="../kovan/from-zero.html">English</a></p>
+<h1 id="sıfırdan-kurulum">Sıfırdan kurulum</h1>
+<p>Mac ya da Ubuntu bir bilgisayarınız var ve daha önce hiç program derlemediniz. Yaklaşık on beş dakikada ilk ajanınız KOVAN'da çalışır. Her satırı terminale kopyalayın, Enter'a basın ve ekranda çıkanı buradakiyle karşılaştırın.</p>
+<ol start="5">
+<li>adımdaki ajanın kendisi dışında hiçbir şey hesap ya da anahtar istemez.</li>
+</ol>
+<h2 id="ajanınız-kursun">Ajanınız kursun <a class="here" href="#ajanınız-kursun" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bilgisayarda Claude Code ya da Codex zaten var mı? Şunu yapıştırın:</p>
+<pre><code class="language-text">Bu bilgisayara benim için KOVAN'ı kur. Önce şu sayfayı oku ve
+sistemime (macOS ya da Ubuntu) uyan adımları izle:
+https://raw.githubusercontent.com/umitkacar/kovan-z/main/docs/tr/from-zero.md
+
+- Her komutu, neyi değiştireceğiyle birlikte, çalıştırmadan önce
+  bana göster.
+- install.sh dosyasını çalıştırmadan önce oku ve ne yaptığını bana
+  iki cümleyle anlat.
+- Önce neyin kurulu olduğuna bak, yalnızca eksikleri kur.
+- sudo isteyen her şeyi ve Homebrew kurulumunu ben çalıştırırım:
+  komutu ver, sonra bekle.
+- Var olan bir kovan'a dokunma, hiçbir tmux sunucusunu durdurma.
+- PATH satırını yalnızca henüz yoksa ekle.
+- Kendi kabuğunda kovan'ı, kurulumun &quot;Verified installation&quot;
+  yanında yazdığı tam yolla çağır.
+- Kurulumu kısa bir TMPDIR ile çalıştır: curl ... | TMPDIR=/tmp sh
+- Hiçbir korumayı kapatma: izin kipi, güvenlik duvarı, anahtarlık,
+  kurulumun denetimleri. Bir adım bunu gerektiriyor gibiyse dur ve
+  bana söyle.
+- Bir adım olmazsa dur ve bana mesajı göster.
+- En sonda o yolla &quot;doctor --smoke&quot; çalıştır ve sonucu göster. İlk
+  oturumumu nasıl açacağımı ve hepsini nasıl kaldıracağımı söyle.
+</code></pre>
+<p>Aşağıdakiler aynı adımların elle yapılanıdır.</p>
+<h2 id="1-terminali-açın">1. Terminali açın <a class="here" href="#1-terminali-açın" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Mac:</strong> <kbd>Command</kbd> + <kbd>Boşluk</kbd> tuşlarına basın, <code>Terminal</code> yazın, <kbd>Enter</kbd>'a basın.</li>
+<li><strong>Ubuntu:</strong> <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> tuşlarına basın.</li>
+</ul>
+<h2 id="2-araçları-bir-kez-kurun">2. Araçları bir kez kurun <a class="here" href="#2-araçları-bir-kez-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN sizin bilgisayarınızda derlenir. Bunun için birkaç araç gerekir.</p>
+<p><strong>Mac.</strong> Araçlar <a href="https://brew.sh">Homebrew</a> ile gelir. Sizde olup olmadığını <code>brew --version</code> söyler. Yoksa <a href="https://brew.sh">brew.sh</a> sayfasındaki satırı çalıştırın. Parolanızı ister, Apple'ın komut satırı araçlarını da kurar ve en sonda <strong>Next steps</strong> başlığı altında iki satır yazar: onları da çalıştırın. Sonra:</p>
+<pre><code class="language-sh">brew install rust pkgconf bison libevent
+</code></pre>
+<p>Homebrew bir süredir mi kurulu? O zaman <code>brew install</code> bu dördünden sizde olanları ve onlara bağlı her şeyi de günceller; bu uzun sürebilir ve başka programları değiştirebilir. Bunu istemiyorsanız yalnız <code>brew list --versions rust pkgconf bison libevent</code> çıktısında görünmeyenleri yazın.</p>
+<p><strong>Ubuntu 24.04.</strong> İlk satır parolanızı ister. İkincisi <code>Do you want to continue? [Y/n]</code> diye sorarsa <kbd>Enter</kbd>'a basın. Üçüncüsü <a href="https://rustup.rs">Rust kurulumudur</a>: sorduğunda yine <kbd>Enter</kbd>'a basın. Ubuntu'nun kendi Rust'ı bu iş için eskidir.</p>
+<pre><code class="language-sh">sudo apt update
+sudo apt install curl git build-essential pkg-config bison libevent-dev libncurses-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+</code></pre>
+<h2 id="3-kovanı-kurun">3. KOVAN'ı kurun <a class="here" href="#3-kovanı-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/umitkacar/kovan-z/main/install.sh | sh
+</code></pre>
+<p>İsterseniz önce <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">betiği okuyun</a>. Araçları denetler, kaynağın sabit bir halini alır, sağlama toplamını karşılaştırır, iki ile beş dakika arasında derler ve sonucu dener. En sonda şu yazar:</p>
+<pre><code class="language-text">Verified installation: /Users/siz/.local/bin/kovan
+</code></pre>
+<p>Ubuntu'da yol <code>/home/</code> ile başlar. Bir araç eksikse hangisi olduğunu söyler ve hiçbir şey kurmaz.</p>
+<h2 id="4-terminale-yerini-söyleyin">4. Terminale yerini söyleyin <a class="here" href="#4-terminale-yerini-söyleyin" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Kurulum hiçbir ayarınızı değiştirmez; bu yüzden terminal komutu henüz tanımaz. Bir kez:</p>
+<p><strong>Mac</strong></p>
+<pre><code class="language-sh">echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc
+</code></pre>
+<p><strong>Ubuntu</strong></p>
+<pre><code class="language-sh">echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.bashrc
+</code></pre>
+<p><strong>Verified installation</strong> yanında başka bir yol mu yazıyor? O zaman <code>$HOME/.local/bin</code> yerine o klasörü yazın.</p>
+<p>Terminali kapatıp yenisini açın. Şimdi:</p>
+<pre><code class="language-sh">kovan --version
+kovan demo
+</code></pre>
+<p>İlk satır <code>kovan 0.9.0-alpha.8</code> yanıtını verir. İkincisi hesap ve internet istemeden üç terminalli bir örnek açar. Çıkmak için <kbd>Ctrl</kbd> + <kbd>b</kbd>, sonra <kbd>d</kbd>.</p>
+<h2 id="5-i̇lk-ajanınız">5. İlk ajanınız <a class="here" href="#5-i̇lk-ajanınız" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bir projenizin klasörüne gidip başlatın. Henüz yoksa ilk satır boş bir klasör açar:</p>
+<pre><code class="language-sh">mkdir -p ~/projem
+cd ~/projem
+kovan start
+</code></pre>
+<p>KOVAN, kenar çubuğuyla açılır. Büyük bölüme her zamanki gibi <code>claude</code> ya da <code>codex</code> yazın. Henüz yok mu? Nasıl kurulacağını <a href="https://code.claude.com/docs/en/setup">Claude Code</a> ve <a href="https://github.com/openai/codex">Codex</a> sayfaları anlatır.</p>
+<p>Ajan kenar çubuğunda belirir: çalışıyor, bitti ya da sizi bekliyor.</p>
+<ul>
+<li><strong>Çalışır bırakıp çıkmak:</strong> <kbd>Ctrl</kbd> + <kbd>b</kbd>, sonra <kbd>d</kbd>. Ajan çalışmayı sürdürür.</li>
+<li><strong>Geri dönmek:</strong> yeniden <code>kovan start</code>.</li>
+<li><strong>Bir terminal daha:</strong> <kbd>Ctrl</kbd> + <kbd>b</kbd>, sonra <kbd>c</kbd>.</li>
+</ul>
+<h2 id="6-telefonunuzda">6. Telefonunuzda <a class="here" href="#6-telefonunuzda" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/umitkacar/kovan-z-app">Kovan-Z</a> aynı ajanları iPhone'da gösterir. Onun <a href="../start.html">başlangıç sayfası</a> bu sayfanın bittiği yerden sürer.</p>
+<h2 id="kaldırmak-isterseniz">Kaldırmak isterseniz <a class="here" href="#kaldırmak-isterseniz" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Önce neyin kapatılacağını ve hangi dosyaların KOVAN'a ait olduğunu <a href="../../en/kovan/install.html#remove-kovan">kaldırma sayfası (İngilizce)</a> anlatır. Oradaki kapatma komutları <code>kovan</code> adlı sunucudaki bütün oturumları kapatır; bu bilgisayarda başka bir KOVAN varsa onunkileri de. Önce <code>list-sessions</code> çıktısına bakın. Sonra <code>~/.zshrc</code> dosyasını (Ubuntu'da <code>~/.bashrc</code>) açıp 4. adımdaki satırı çıkarın. Rust ve öteki araçlar kalabilir; KOVAN çalışmak için onlara ihtiyaç duymaz.</p>
+<h2 id="bir-şey-yolunda-gitmezse">Bir şey yolunda gitmezse <a class="here" href="#bir-şey-yolunda-gitmezse" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ekranda yazan</th>
+<th>Yapılacak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Ekranda yazan"><code>command not found: kovan</code></td>
+<td data-label="Yapılacak">4. adım, sonra <strong>yeni</strong> bir terminal penceresi.</td>
+</tr>
+<tr>
+<td data-label="Ekranda yazan"><code>command not found: brew</code></td>
+<td data-label="Yapılacak">Homebrew'un <strong>Next steps</strong> altındaki iki satırı eksik. Kurulumunu yeniden çalıştırın, en sonda yazar.</td>
+</tr>
+<tr>
+<td data-label="Ekranda yazan"><code>Missing cargo</code> ya da başka bir araç</td>
+<td data-label="Yapılacak">2. adım, sonra yeniden 3. adım.</td>
+</tr>
+<tr>
+<td data-label="Ekranda yazan"><code>Rust 1.89 or newer is required</code></td>
+<td data-label="Yapılacak">Mac: <code>brew upgrade rust</code>. Ubuntu: <code>rustup update</code>.</td>
+</tr>
+<tr>
+<td data-label="Ekranda yazan"><code>Keeping the existing installation</code></td>
+<td data-label="Yapılacak">Sizde eski bir KOVAN vardı ve yerinde duruyor. Yenisi, en sonda yazan yoldadır.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Geri kalan her şeye <code>kovan doctor</code> bakar. Dahası: <a href="../kovan/troubleshooting.html">Sorun giderme (İngilizce)</a> · <a href="../kovan/getting-started.html">Daha uzun ilk tur</a> · <a href="../kovan/install.html">Öteki kurulum yolları (İngilizce)</a></p>
+</article><div class="steps"><a class="prev" href="../kovan/install.html"><small>Önceki</small>KOVAN&#x27;ı kurun</a><a class="next" href="../kovan/getting-started.html"><small>Sonraki</small>İlk oturum</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/from-zero.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#ajanınız-kursun">Ajanınız kursun</a><a class="h2" href="#1-terminali-açın">1. Terminali açın</a><a class="h2" href="#2-araçları-bir-kez-kurun">2. Araçları bir kez kurun</a><a class="h2" href="#3-kovanı-kurun">3. KOVAN&#x27;ı kurun</a><a class="h2" href="#4-terminale-yerini-söyleyin">4. Terminale yerini söyleyin</a><a class="h2" href="#5-i̇lk-ajanınız">5. İlk ajanınız</a><a class="h2" href="#6-telefonunuzda">6. Telefonunuzda</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a><a class="h2" href="#bir-şey-yolunda-gitmezse">Bir şey yolunda gitmezse</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

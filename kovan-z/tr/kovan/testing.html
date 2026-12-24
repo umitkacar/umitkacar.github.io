@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Verify a candidate · KOVAN</title>
+<meta name="description" content="Verify a candidate">
+<link rel="alternate" hreflang="en" href="../../en/kovan/testing.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/testing.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html" aria-current=page><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
+<h1 id="verify-a-candidate">Verify a candidate</h1>
+<p>Use a disposable checkout and local examples. Keep credentials and private work out of screenshots. Record the commit, binary paths, terminal version, operating system and viewport. Test the copy you intend to distribute.</p>
+<h2 id="automated-checks">Automated checks <a class="here" href="#automated-checks" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">git rev-parse HEAD
+cargo fetch --locked
+make check
+make test
+./target/release/kovan --version
+./target/core/tmux -V
+git diff --exit-code --stat
+</code></pre>
+<p>After the initial dependency fetch the Make targets use local inputs. An existing Cargo cache can skip that fetch. Tests also use Bash, Git, jq, Python 3, Clippy and rustfmt. If you set CARGO_TARGET_DIR, adjust the binary paths accordingly.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>What it exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Target"><code>make core</code></td>
+<td data-label="What it exercises">Compile the shipped tmux source in its own build directory</td>
+</tr>
+<tr>
+<td data-label="Target"><code>make test</code></td>
+<td data-label="What it exercises">Run Rust tests and the integration scripts using the debug binary</td>
+</tr>
+<tr>
+<td data-label="Target"><code>make check-core</code></td>
+<td data-label="What it exercises">Run Rust tests and integration scripts with a release CLI</td>
+</tr>
+<tr>
+<td data-label="Target"><code>make check</code></td>
+<td data-label="What it exercises">Check formatting and Clippy, then run check-core</td>
+</tr>
+<tr>
+<td data-label="Target"><code>make check-docs</code></td>
+<td data-label="What it exercises">Check local guide links in both languages, coverage totals, the offline comparison data, and the <a href="../kovan/wiki.html">knowledge graph</a> against the program. After a change of a command, setting, module or test run <code>python3 scripts/docs-graph.py</code> and commit what it writes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Build the core first if invoking Cargo tests directly. If your branch includes the <a href="https://github.com/umitkacar/kovan-z/pull/1">source replay change</a>, run <code>TMUX_ARCHIVE=/path/to/tmux-3.8a.tar.gz make check</code> to test against that exact release tarball. A green documentation check alone does not verify a live installation.</p>
+<h2 id="computer-use-walkthrough">Computer Use walkthrough <a class="here" href="#computer-use-walkthrough" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Use the GUI in a fresh terminal. When sharing a display, agree on a single person controlling input at a time. Mark each row pass, fail or not run. Record what you saw, including the first unexpected action.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Expected observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Action">Launch <code>kovan demo</code></td>
+<td data-label="Expected observation">Three examples, no provider login</td>
+</tr>
+<tr>
+<td data-label="Action">Press Enter in the first example</td>
+<td data-label="Expected observation">Its status changes and other examples remain visible</td>
+</tr>
+<tr>
+<td data-label="Action">Tab, then <strong>n</strong></td>
+<td data-label="Expected observation">Attention filter changes the visible set</td>
+</tr>
+<tr>
+<td data-label="Action">Clear filters, type <strong>/api</strong>, Enter once</td>
+<td data-label="Expected observation">The test example receives focus</td>
+</tr>
+<tr>
+<td data-label="Action">Click a different example</td>
+<td data-label="Expected observation">Active pane follows the click</td>
+</tr>
+<tr>
+<td data-label="Action">Open and dismiss help in the sidebar</td>
+<td data-label="Expected observation">Focus and selection remain understandable</td>
+</tr>
+<tr>
+<td data-label="Action">Enlarge, shrink and reset the font</td>
+<td data-label="Expected observation">Text changes without changing a global profile</td>
+</tr>
+<tr>
+<td data-label="Action">Run <code>kovan -L kovan-demo -t demo board --print</code> in a second shell</td>
+<td data-label="Expected observation">The same example panes are represented</td>
+</tr>
+<tr>
+<td data-label="Action">Open Home and select <strong>p</strong> on a disposable shell</td>
+<td data-label="Expected observation">Preview stays read-only</td>
+</tr>
+<tr>
+<td data-label="Action">Use <code>desk --interactive</code> with two disposable shells</td>
+<td data-label="Expected observation">Type harmless sample text, switch and return. Only the intended shell receives it</td>
+</tr>
+<tr>
+<td data-label="Action">Reduce the window width and widen it</td>
+<td data-label="Expected observation">Navigation remains usable. Record the direct-attach fallback for narrow windows</td>
+</tr>
+<tr>
+<td data-label="Action">Detach the view and reconnect</td>
+<td data-label="Expected observation">The original shell processes remain available</td>
+</tr>
+<tr>
+<td data-label="Action">Open the HTML tour and comparison locally</td>
+<td data-label="Expected observation">Search, filters and reset work without network access</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="workflow-and-recovery">Workflow and recovery <a class="here" href="#workflow-and-recovery" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/workflow.sh">Workflow scenarios</a> create their own tmux servers and exercise waits, timeout handling, exact session names, journal storage, concurrent acceptance, offline recovery, malformed history and HTML escaping. <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/demo.py">Demo checks</a> exercise interactive examples. <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/desk.sh">Desk checks</a> verify actual keyboard input paths. The <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/targeting.rs">targeting regressions</a> exercise session and window changes.</p>
+<p>For an optional offline detector comparison, put a separate Herdr CLI on PATH, build the release binary and run <code>python3 tests/compare.py /absolute/path/to/a/new-directory</code> from the repository root. The script alternates fresh CLI processes over example screens. These measurements include command startup and different parsing paths. They do not predict live interactive performance.</p>
+<h2 id="multi-server-checks">Multi-server checks <a class="here" href="#multi-server-checks" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/machines.sh">Machine scenarios</a> use independent local servers with identical pane IDs. They exercise receipt deduplication, operator acceptance, typing isolation, a session change from another client, loss of one endpoint, reconnection and stale target rejection. <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/install.sh">Installation checks</a> use a disposable prefix with spaces and verify the matching core. Neither script establishes cross-host or macOS acceptance.</p>
+<h2 id="independent-feedback">Independent feedback <a class="here" href="#independent-feedback" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>For each test, record the observable result before checking another reviewer's notes. Include one task that felt effortless, one step you would change and whether you would use the product daily. Separate missing functionality from a crash or focus defect. Include short reproduction steps for failures. Never include a raw journal or real agent transcript.</p>
+<h2 id="coordination-acceptance">Coordination acceptance <a class="here" href="#coordination-acceptance" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Run <code>make test</code> and <code>make check</code> with the bundled tmux. <a href="../kovan/flow.html">Flow</a> tests use a private server and an explicitly labeled example composer. They cover stale observations, paused workers, retries, concurrent starts, two-way questions and result review. To repeat the separate 100-pair <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/flow_race.py">contention test</a> after a release build, run</p>
+<pre><code class="language-sh">PATH=&quot;$PWD/target/core:$PATH&quot; KOVAN_BIN=&quot;$PWD/target/release/kovan&quot; python3 -IB tests/flow_race.py
+</code></pre>
+<p>The optional <a href="../kovan/network-test.html">two-computer test</a> requires dedicated disposable terminals. For the interactive Flow desk, open a task, check that the mail cursor stays unchanged, add an event from another shell, and verify the thread updates. Return with Esc, switch columns with Tab, resize to 39×9, quit with q and compare terminal settings before and after.</p>
+<h2 id="observer-regression-checks">Observer regression checks <a class="here" href="#observer-regression-checks" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/readonly.sh">Read-only test</a> verifies a detached server stays detached. With a normal client present, the preview must have both client flags, preserve the source dimensions before and after switching, ignore typed markers and refuse a second desk. <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/flow.sh">Flow tests</a> include an idle terminal with positive job count, stale activity and an explicit wait for unknown. Use a private test server for every input scenario.</p>
+</article><div class="steps"><a class="prev" href="../kovan/agent-state-v2.html"><small>Önceki</small>KOVAN Agent State Engine v2</a><a class="next" href="../kovan/distribution.html"><small>Sonraki</small>Native distribution</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/testing.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#automated-checks">Automated checks</a><a class="h2" href="#computer-use-walkthrough">Computer Use walkthrough</a><a class="h2" href="#workflow-and-recovery">Workflow and recovery</a><a class="h2" href="#multi-server-checks">Multi-server checks</a><a class="h2" href="#independent-feedback">Independent feedback</a><a class="h2" href="#coordination-acceptance">Coordination acceptance</a><a class="h2" href="#observer-regression-checks">Observer regression checks</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

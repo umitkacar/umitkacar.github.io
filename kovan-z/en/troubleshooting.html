@@ -22,7 +22,7 @@
 <a class="lang" href="../tr/troubleshooting.html" lang="tr" hreflang="tr">Türkçe</a>
 </header>
 <div class="all">
-<details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a></nav></details>
+<details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
 <main id="text"><article><h1 id="troubleshooting">Troubleshooting</h1>
 <p>Find what you see, do what stands beside it.</p>
 <p><strong>First, three quick looks.</strong> They solve most of it.</p>
@@ -144,14 +144,19 @@
 <td data-label="What to do"><code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>), then a new window. Or add <code>--kovan</code> with the path the installer printed.</td>
 </tr>
 <tr>
-<td data-label="You see">The phone says <code>Computer unreachable</code>, the server runs, and <code>sudo ufw status</code> on Ubuntu says <code>active</code></td>
-<td data-label="What it means">The firewall of Ubuntu lets no phone in. <code>curl</code> on the computer itself works all the same.</td>
-<td data-label="What to do"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>, with your own network in place of <code>192.168.0.0/24</code> (what stands behind <code>inet</code> in <code>ip -4 addr</code>, but not the line with <code>127.0.0.1</code>). To take it back: <code>sudo ufw delete</code> and the rest of the same line.</td>
+<td data-label="You see"><code>This computer's firewall is on.</code></td>
+<td data-label="What it means">The firewall of Ubuntu lets no phone in until you allow it. The phone says <code>Computer unreachable</code>, or that the computer did not answer; <code>curl</code> on the computer itself works all the same. An older server says nothing about it: look with <code>sudo ufw status</code>.</td>
+<td data-label="What to do"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>, with your own network in place of <code>192.168.0.0/24</code> (what stands behind <code>inet</code> in <code>ip -4 addr</code>, but not the line with <code>127.0.0.1</code>), and with the port that the server names. To take it back: <code>sudo ufw delete</code> and the rest of the same line. Another firewall, such as <code>firewalld</code> on Fedora, stops a phone in the same way, and <code>kovan-app</code> does not see it.</td>
 </tr>
 <tr>
 <td data-label="You see"><code>needs Python 3.11+ built with OpenSSL</code></td>
 <td data-label="What it means">This is the old Python that comes with macOS.</td>
 <td data-label="What to do"><code>brew install python</code>, then a new terminal window.</td>
+</tr>
+<tr>
+<td data-label="You see"><code>cannot be opened</code> behind the word port</td>
+<td data-label="What it means">Another program has this port, or another <code>kovan-app serve</code> runs with a folder of its own.</td>
+<td data-label="What to do">Use the one that runs, or take another port: add <code>--port 8766</code>, and pair again.</td>
 </tr>
 <tr>
 <td data-label="You see"><code>no Tailscale address found</code></td>
@@ -200,21 +205,36 @@
 </tr>
 <tr>
 <td data-label="You see">The QR code does not fit</td>
-<td data-label="What it means">The window is too small: it needs about 61 columns and 32 rows.</td>
+<td data-label="What it means">The window is too small: it needs 61 columns and about 40 rows.</td>
 <td data-label="What to do">Enlarge the window, or run <code>kovan-app pair --png code.png</code> and open the picture. Delete it afterwards.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="my-phone-is-lost">My phone is lost <a class="here" href="#my-phone-is-lost" aria-hidden="true" tabindex="-1">#</a></h2>
-<pre><code class="language-sh">kovan-app devices            # your phones, each with its ID
-kovan-app revoke DEVICE_ID   # this one is out at once
-</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type"><code>kovan-app devices</code></td>
+<td data-label="What it does">shows your phones, each with its ID</td>
+</tr>
+<tr>
+<td data-label="Type"><code>kovan-app revoke DEVICE_ID</code></td>
+<td data-label="What it does">this one is out at once</td>
+</tr>
+</tbody>
+</table></div>
 <p>Your agents keep running.</p>
 <h2 id="nothing-here-fits">Nothing here fits <a class="here" href="#nothing-here-fits" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><a href="https://github.com/umitkacar/kovan-z-app/issues">Open an issue</a> with the message you see, your iOS version and the output of <code>kovan --version</code>. Leave out addresses, codes and anything private.</p>
 </article><div class="steps"><a class="prev" href="linux.html"><small>Before</small>On Linux</a><a class="next" href="privacy.html"><small>Next</small>Privacy</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#on-the-phone">On the phone</a><a class="h2" href="#on-the-computer">On the computer</a><a class="h2" href="#my-phone-is-lost">My phone is lost</a><a class="h2" href="#nothing-here-fits">Nothing here fits</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.2</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

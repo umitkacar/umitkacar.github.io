@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Workflows · KOVAN</title>
+<meta name="description" content="Workflows">
+<link rel="alternate" hreflang="en" href="../../en/kovan/workflows.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/workflows.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html" aria-current=page><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
+<h1 id="workflows">Workflows</h1>
+<p>Copy-paste recipes for running several agents with KOVAN 0.9: dispatch work, get it acknowledged, wait for a state, hand a task to another pane, review the result and restore after a restart.</p>
+<p>KOVAN records and routes <strong>task metadata</strong>. It never types a prompt into an agent, never starts a model and never decides that work is finished. You, or an integration you trust, do those steps.</p>
+<h2 id="two-ways-to-pass-work">Two ways to pass work <a class="here" href="#two-ways-to-pass-work" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Handoff</th>
+<th>Flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="">Moves</td>
+<td data-label="Handoff">A task title from one pane to another</td>
+<td data-label="Flow">A task to any enrolled, eligible worker</td>
+</tr>
+<tr>
+<td data-label="">Approval</td>
+<td data-label="Handoff">You accept each handoff</td>
+<td data-label="Flow">The coordinator places work automatically, the worker acknowledges</td>
+</tr>
+<tr>
+<td data-label="">Progress</td>
+<td data-label="Handoff">None, only the title</td>
+<td data-label="Flow">seen, accept, started, heartbeat, ask/answer, result, verify</td>
+</tr>
+<tr>
+<td data-label="">Best for</td>
+<td data-label="Handoff">Ad hoc &quot;please check this&quot; between two panes</td>
+<td data-label="Flow">A queue of similar jobs and an audit trail</td>
+</tr>
+<tr>
+<td data-label="">Commands</td>
+<td data-label="Handoff"><code>task</code>, <code>handoff</code>, <code>accept</code>, <code>cancel</code>, <code>history</code>, <code>restore</code></td>
+<td data-label="Flow"><code>kovan flow PROJECT …</code></td>
+</tr>
+<tr>
+<td data-label="">Reference</td>
+<td data-label="Handoff"><a href="../kovan/cli.html#handoff-journal">CLI</a></td>
+<td data-label="Flow"><a href="../kovan/flow.html">Flow</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="set-up-once">Set up once <a class="here" href="#set-up-once" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Start a workspace and open a few agent windows:</p>
+<pre><code class="language-sh">kovan start studio
+</code></pre>
+<ul>
+<li><code>kovan start studio</code>: in a regular terminal; Ctrl-b c for more windows</li>
+</ul>
+<p>Run the recipes below from a <strong>second terminal</strong>, so you never type into an agent by mistake. A small shell helper keeps the server and session fixed:</p>
+<pre><code class="language-sh">studio() { kovan -L kovan -t studio &quot;$@&quot;; }
+flow()   { kovan -L kovan flow studio &quot;$@&quot;; }
+studio list
+studio board --print
+</code></pre>
+<p>Replace <code>%1</code>, <code>%2</code>, <code>%3</code> in the examples with real IDs from <code>studio list</code>. Pane IDs belong to one server and change after a restart, so list again whenever in doubt.</p>
+<h2 id="dispatch">Dispatch <a class="here" href="#dispatch" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="enroll-workers">Enroll workers <a class="here" href="#enroll-workers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A worker is a named pane with one skill. Enroll each agent pane once:</p>
+<pre><code class="language-sh">flow enroll reader review %2
+flow enroll builder build %3
+flow status
+</code></pre>
+<ul>
+<li><code>flow status</code>: JSON: workers, eligibility, jobs</li>
+</ul>
+<p>A worker receives work only while all of these hold: it is enabled, it has the requested skill, it is not the task's origin, its pane has no task title and no other active Flow task, and its screen shows a recognized <strong>empty Claude or Codex prompt</strong>. A shell, a demo pane, a draft in the composer or copy mode does not qualify. When an <a href="../kovan/cli.html#activity-and-the-read-only-desk">activity feed</a> is configured, the feed must also be fresh and report zero background jobs for that window. KOVAN checks the pane again before assignment, acceptance and start.</p>
+<h3 id="submit-a-task">Submit a task <a class="here" href="#submit-a-task" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code class="language-sh">flow submit docs1 author review &quot;Check the install guide&quot;
+</code></pre>
+<p><code>docs1</code> is your request ID, <code>author</code> is the origin name and <code>review</code> the required skill. If no worker qualifies, the task stays <strong>waiting</strong>. Nothing schedules it until you ask:</p>
+<pre><code class="language-sh">flow tick
+flow watch author 600
+</code></pre>
+<ul>
+<li><code>flow tick</code>: place waiting work once</li>
+<li><code>flow watch author 600</code>: keep placing and print new alerts for 10 minutes</li>
+</ul>
+<p>Re-running the same <code>submit</code> with the same ID and arguments is safe and returns the recorded task. The same ID with different content is refused.</p>
+<h2 id="acknowledge">Acknowledge <a class="here" href="#acknowledge" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The worker side records each real event, in order. Use the attempt number from <code>flow show ID</code> (it starts at 1).</p>
+<pre><code class="language-sh">flow mail reader
+flow seen docs1 reader 1
+flow accept docs1 reader 1
+flow started docs1 reader 1
+flow read docs1 reader 3
+</code></pre>
+<ul>
+<li><code>flow mail reader</code>: unread events for reader</li>
+<li><code>flow seen docs1 reader 1</code>: the offer was read</li>
+<li><code>flow accept docs1 reader 1</code>: takes it; <code>flow decline docs1 reader 1</code> does not</li>
+<li><code>flow started docs1 reader 1</code>: work actually began</li>
+<li><code>flow read docs1 reader 3</code>: mark reader's events up to seq 3 as read</li>
+</ul>
+<p>Acceptance and start are assertions by the caller. Recording an offer does not start a model. Then give the agent its instructions yourself, in its pane.</p>
+<h2 id="track-and-answer">Track and answer <a class="here" href="#track-and-answer" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">flow heartbeat docs1 reader 1
+flow ask docs1 reader 1 &quot;Which platform?&quot;
+flow answer docs1 author 1 &quot;Linux desktop&quot;
+flow desk
+flow show docs1
+</code></pre>
+<ul>
+<li><code>flow heartbeat docs1 reader 1</code>: at least every 5 minutes while running</li>
+<li><code>flow ask docs1 reader 1 &quot;Which platform?&quot;</code>: worker asks; task waits for input</li>
+<li><code>flow answer docs1 author 1 &quot;Linux desktop&quot;</code>: origin answers; task runs again</li>
+<li><code>flow desk</code>: live read-only view, Tab / Enter / Esc / q</li>
+<li><code>flow show docs1</code>: full thread as JSON</li>
+</ul>
+<p>After five minutes without a heartbeat in accepted or running, the next <code>tick</code> or <code>watch</code> emits one <strong>stalled</strong> event. Nothing is retried automatically.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Need">Stop new placements for a worker</td>
+<td data-label="Command"><code>flow pause reader</code> · later <code>flow resume reader</code></td>
+</tr>
+<tr>
+<td data-label="Need">Cancel work that has not started</td>
+<td data-label="Command"><code>flow cancel docs1 author 1</code></td>
+</tr>
+<tr>
+<td data-label="Need">Stop running work</td>
+<td data-label="Command">Origin: <code>flow cancel docs1 author 1</code>, then worker: <code>flow stopped docs1 reader 1</code></td>
+</tr>
+<tr>
+<td data-label="Need">Mute alerts at night (UTC)</td>
+<td data-label="Command"><code>flow quiet author 22 7</code> · clear with <code>flow quiet author 0 0</code></td>
+</tr>
+<tr>
+<td data-label="Need">Jump to a worker's pane</td>
+<td data-label="Command"><code>flow jump reader</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="wait-for-a-state">Wait for a state <a class="here" href="#wait-for-a-state" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>kovan wait</code> blocks until a pane reaches one of the requested states, or the deadline passes. It never changes focus.</p>
+<pre><code class="language-sh">studio wait %2 --until blocked,done --timeout-ms 600000 --json
+case $? in
+  0)   echo &quot;matched: open the pane and look&quot; ;;
+  124) echo &quot;timed out: check the pane and the target&quot; ;;
+  *)   echo &quot;error: list again before retrying&quot; ;;
+esac
+</code></pre>
+<p>Valid states are <code>working</code>, <code>blocked</code>, <code>idle</code>, <code>done</code>, <code>down</code> and <code>unknown</code>. The default budget is 30 seconds. An ordinary shell reads <code>unknown</code>, so waiting on it for <code>idle</code> usually times out. Only ask for <code>unknown</code> explicitly, and never treat that match as permission to dispatch. For the whole session at once, read the inbox instead:</p>
+<pre><code class="language-sh">studio inbox
+kovan -L kovan inbox --all --json
+kovan -L kovan inbox --all --stale
+</code></pre>
+<ul>
+<li><code>studio inbox</code>: blocked, done and pending handoffs</li>
+<li><code>kovan -L kovan inbox --all --stale</code>: only handoffs pending four hours or more</li>
+</ul>
+<p>An integration running inside its own pane can make its state explicit. Reports expire after 30 seconds:</p>
+<pre><code class="language-sh">kovan report codex working
+kovan report clear
+</code></pre>
+<ul>
+<li><code>kovan report codex working</code>: run inside that pane</li>
+</ul>
+<h2 id="hand-off-a-task">Hand off a task <a class="here" href="#hand-off-a-task" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">studio task %1 &quot;Verify checkout rounding&quot;
+studio lane %1 review
+studio handoff %1 %2 --note &quot;Compare cart and receipt totals&quot; --stage verify --json
+studio inbox
+</code></pre>
+<ul>
+<li><code>studio inbox</code>: shows a PENDING row with the handoff ID</li>
+</ul>
+<p>The source keeps its task. The destination is unchanged until you accept. Stages are <code>discover</code>, <code>build</code> (default), <code>verify</code> and <code>decide</code>. The source needs a task title and the destination must have none.</p>
+<p>Look at what you are about to accept, then accept it. That writes the title on %2:</p>
+<pre><code class="language-sh">studio history ID
+studio accept ID
+</code></pre>
+<p>Or decline it. No pane changes:</p>
+<pre><code class="language-sh">studio cancel ID
+</code></pre>
+<p>Acceptance writes only the title. Select the destination pane and give the agent its instructions yourself.</p>
+<p>A request still pending after four hours shows its age and <code>review overdue</code> in the inbox (<code>needs_review</code> in JSON). List them with <code>kovan inbox --all --stale</code>, then accept or cancel each one yourself. KOVAN never closes an old request on its own.</p>
+<h2 id="review">Review <a class="here" href="#review" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Look at the change itself:</p>
+<pre><code class="language-sh">kovan review
+kovan review --staged
+kovan review --prs --repo OWNER/REPO
+kovan review --pr 42 --repo OWNER/REPO
+kovan review --open
+kovan review --pr 42 --comments --wait
+</code></pre>
+<ul>
+<li><code>kovan review</code>: tracked working-tree diff in the review viewer</li>
+<li><code>kovan review --staged</code>: staged changes</li>
+<li><code>kovan review --prs --repo OWNER/REPO</code>: open pull requests through the GitHub CLI</li>
+<li><code>kovan review --open</code>: read the pushed branch, then open a request after a typed yes</li>
+<li><code>kovan review --pr 42 --comments --wait</code>: for the agent: ends when somebody has written</li>
+</ul>
+<p>Record the outcome. For Flow, the worker reports and a <strong>third</strong> name verifies:</p>
+<pre><code class="language-sh">flow result docs1 reader 1 ok &quot;Install check passed&quot; &quot;checks/install.log&quot;
+flow verify docs1 reviewer 1
+</code></pre>
+<p>Use <code>failed</code> or <code>partial</code> instead of <code>ok</code> when that is the truth. The evidence field is a text reference. Flow never opens it or runs it. Neither the worker nor the origin can verify their own task.</p>
+<p>For handoffs, move the card when you are satisfied:</p>
+<pre><code class="language-sh">studio lane %2 done
+studio task --clear %2
+</code></pre>
+<ul>
+<li><code>studio lane %2 done</code>: moves the card; <code>studio lane %2 auto</code> lets KOVAN choose the lane again</li>
+<li><code>studio task --clear %2</code>: free the pane for the next task</li>
+</ul>
+<p>Lanes are your planning view. They do not change the agent's state.</p>
+<h2 id="restore-and-recover">Restore and recover <a class="here" href="#restore-and-recover" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="after-a-restart">After a restart <a class="here" href="#after-a-restart" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Handoff history and the Flow ledger live in your user state directory, independent of tmux.</p>
+<pre><code class="language-sh">kovan history
+kovan start studio
+studio list
+studio restore ID %7
+</code></pre>
+<ul>
+<li><code>kovan history</code>: every recorded handoff, even with no server running</li>
+<li><code>kovan start studio</code>: recreate the session</li>
+<li><code>studio list</code>: find an empty pane, say %7</li>
+<li><code>studio restore ID %7</code>: new linked record; copies the saved title only</li>
+</ul>
+<p>A restored pane never inherits another agent's conversation. Reopen the project and resume your agent separately.</p>
+<h3 id="failed-or-lost-work-in-flow">Failed or lost work in Flow <a class="here" href="#failed-or-lost-work-in-flow" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Situation">A command's reply was lost</td>
+<td data-label="Do this"><code>flow show ID</code>, then replay the identical command. Conflicting content is refused</td>
+</tr>
+<tr>
+<td data-label="Situation">Declined, cancelled, or verified as failed or partial</td>
+<td data-label="Do this"><code>flow retry docs1 author 1 docs1b</code> creates a linked attempt 2</td>
+</tr>
+<tr>
+<td data-label="Situation">A worker's pane was replaced</td>
+<td data-label="Do this">Cancel or resolve its work, then <code>flow enroll</code> the new pane</td>
+</tr>
+<tr>
+<td data-label="Situation">An interrupted handoff</td>
+<td data-label="Do this">Follow <a href="../kovan/troubleshooting.html#yarıda-kalan-devir">Interrupted handoff</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="across-machines">Across machines <a class="here" href="#across-machines" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Combine saved inbox snapshots offline: <a href="../kovan/cli.html#fleet"><code>kovan fleet</code></a>.</li>
+<li>One rail across SSH hosts and proposals between them: <a href="../kovan/machines.html">Machine desk</a>.</li>
+<li>Drive one Flow coordinator from another desktop: <code>kovan flow --via machines.toml NAME studio status</code> (<a href="../kovan/flow.html#one-coordinator-from-another-desktop">details</a>).</li>
+<li>Start or resume KOVAN on a remote host: <code>kovan remote --print build-box studio</code> shows the SSH command, <code>kovan remote build-box studio</code> runs it.</li>
+</ul>
+<p>See also: <a href="../kovan/desk.html">The desk</a> · <a href="../kovan/keyboard.html">Keyboard reference</a> · <a href="../kovan/troubleshooting.html">Troubleshooting</a></p>
+</article><div class="steps"><a class="prev" href="../kovan/flow.html"><small>Önceki</small>Follow a task from request to review</a><a class="next" href="../kovan/workspace-recovery.html"><small>Sonraki</small>Start a task and recover a workspace</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/workflows.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#two-ways-to-pass-work">Two ways to pass work</a><a class="h2" href="#set-up-once">Set up once</a><a class="h2" href="#dispatch">Dispatch</a><a class="h3" href="#enroll-workers">Enroll workers</a><a class="h3" href="#submit-a-task">Submit a task</a><a class="h2" href="#acknowledge">Acknowledge</a><a class="h2" href="#track-and-answer">Track and answer</a><a class="h2" href="#wait-for-a-state">Wait for a state</a><a class="h2" href="#hand-off-a-task">Hand off a task</a><a class="h2" href="#review">Review</a><a class="h2" href="#restore-and-recover">Restore and recover</a><a class="h3" href="#after-a-restart">After a restart</a><a class="h3" href="#failed-or-lost-work-in-flow">Failed or lost work in Flow</a><a class="h2" href="#across-machines">Across machines</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

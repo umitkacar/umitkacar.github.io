@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>İlk oturum · KOVAN</title>
+<meta name="description" content="İlk oturum">
+<link rel="alternate" hreflang="en" href="../../en/kovan/getting-started.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/getting-started.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html" aria-current=page><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/README.md">Türkçe</a></p>
+<h1 id="i̇lk-oturum">İlk oturum</h1>
+<p>Bu sayfa sizi temiz bir kopyadan çalışan bir ajan masasına yaklaşık on dakikada götürür. İngilizce asıl sayfa: <a href="../kovan/getting-started.html">Getting started</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Adım</th>
+<th>Süre</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Adım">1. Derle</td>
+<td data-label="Süre">3–5 dk</td>
+<td data-label="Sonuç"><code>kovan</code> PATH üzerinde, paketlenmiş tmux çekirdeği yanında</td>
+</tr>
+<tr>
+<td data-label="Adım">2. Demo</td>
+<td data-label="Süre">1 dk</td>
+<td data-label="Sonuç">Durumlar, kenar çubuğu ve gelen kutusu</td>
+</tr>
+<tr>
+<td data-label="Adım">3. İlk ajan paneli</td>
+<td data-label="Süre">2 dk</td>
+<td data-label="Sonuç">Kenar çubuklu yönetilen bir oturumda gerçek bir ajan</td>
+</tr>
+<tr>
+<td data-label="Adım">4. İlk devir</td>
+<td data-label="Süre">2 dk</td>
+<td data-label="Sonuç">Önerilen, kabul edilen ve kaydedilen bir görev</td>
+</tr>
+<tr>
+<td data-label="Adım">5. Masa</td>
+<td data-label="Süre">1 dk</td>
+<td data-label="Sonuç">Tüm oturumlar tek rayda</td>
+</tr>
+</tbody>
+</table></div>
+<p>Derleme, demo ve devir adımları ajan hesabı, model API anahtarı ya da barındırılan bir servis gerektirmez; 3. adım yalnız kendi ajan CLI'nizi (ör. <code>claude</code>, <code>codex</code>) başlatır.</p>
+<h2 id="1-derle">1. Derle <a class="here" href="#1-derle" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN iki çalıştırılabilir dosyayı birlikte taşır: Rust istemcisi <code>kovan</code> ve bu depodaki kaynaktan derlenen tmux 3.8a çekirdeği. İstemci PATH'teki başka bir tmux'u kullanmaz.</p>
+<p>Gerekenler (Ubuntu): Rust 1.89+ ve Cargo, <code>build-essential</code>, <code>pkg-config</code>, <code>bison</code>, <code>libevent-dev</code>, <code>libncurses-dev</code>, <code>git</code>.</p>
+<p>tmux dışındaki normal bir terminalde:</p>
+<pre><code class="language-sh">git clone https://github.com/umitkacar/kovan-z.git
+cd kovan-z
+cargo fetch --locked
+make
+export PATH=&quot;$PWD/target/release:$PATH&quot;
+kovan --version
+</code></pre>
+<ul>
+<li><code>cargo fetch --locked</code>: ağı kullanan tek adım</li>
+<li><code>make</code>: önce target/core/tmux, sonra target/release/kovan</li>
+</ul>
+<p>Bir öneke kurmak için <code>make install</code> (varsayılan <code>~/.local</code>) kullanın. Sorun olursa: <a href="../kovan/troubleshooting.html#derleme-ve-kurulum-sorunları">Troubleshooting</a>.</p>
+<h2 id="2-çevrimdışı-demo">2. Çevrimdışı demo <a class="here" href="#2-çevrimdışı-demo" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan demo
+</code></pre>
+<p>Üç örnek &quot;ajan&quot; <code>kovan-demo</code> adlı ayrı bir tmux sunucusunda açılır; hiçbiri bir modelle konuşmaz. Örnekte <strong>Enter</strong> durumu değiştirir; <strong>Tab</strong> kenar çubuğuna geçer, <strong>/tests</strong> ve <strong>Enter</strong> eşleşen örneğe odaklanır; kenar çubuğunda <strong>Tab</strong> önceki panele döner; örnekte <strong>q</strong> demoyu kapatır.</p>
+<h2 id="3-i̇lk-ajan-paneli">3. İlk ajan paneli <a class="here" href="#3-i̇lk-ajan-paneli" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan start studio
+</code></pre>
+<p><code>kovan</code> adlı kendi tmux sunucusunda, solda kenar çubuğu olan <code>studio</code> oturumu açılır. Kısa yol: terminalde <code>kovan</code> yazıp <strong>N</strong> tuşuna basın; ajanı, klasörü ve görevi sorar, başlatmadan önce önizleme gösterir. Ya da kabukta ajanınızı her zamanki gibi başlatın (<code>claude</code>, <code>codex</code>, ...). Birkaç saniye içinde satır <strong>SHELL</strong>'den ajanın durumuna (<strong>BEKLEMEDE</strong>, <strong>ÇALIŞIYOR</strong>) geçer. Bir sarmalayıcı yüzünden <strong>SHELL</strong> kalırsa paneli kendiniz etiketleyin:</p>
+<pre><code class="language-sh">tmux set-option -p @kovan-agent codex
+tmux set-option -p @kovan-name reviewer
+</code></pre>
+<h2 id="4-i̇lk-devir">4. İlk devir <a class="here" href="#4-i̇lk-devir" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Bir devir, bir panelin görevini başka bir panele önerir; hiçbir panele bir şey yazılmaz.</p>
+<pre><code class="language-sh">kovan task %1 &quot;Fix checkout rounding&quot;
+kovan handoff %1 %2 --note &quot;Compare the cart and receipt totals&quot; --stage verify
+kovan inbox
+kovan accept KİMLİK
+kovan board --print
+</code></pre>
+<ul>
+<li><code>kovan inbox</code>: devir kimliğiyle bekleyen satır</li>
+</ul>
+<p>Kabul bir mesaj göndermez; hedef panele talimatı siz verirsiniz.</p>
+<h2 id="5-tek-ray">5. Tek ray <a class="here" href="#5-tek-ray" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Oturumdan çıkın (<strong>Ctrl-b d</strong>) ve tmux dışındaki normal bir terminalde çalıştırın:</p>
+<pre><code class="language-sh">kovan -L kovan desk
+kovan -L kovan desk --interactive
+</code></pre>
+<ul>
+<li><code>kovan -L kovan desk</code>: istemci eklemeden izle</li>
+<li><code>kovan -L kovan desk --interactive</code>: kendi sunucunuz: sağda yazın</li>
+</ul>
+<p><strong>F9</strong> raya, <strong>F10</strong> terminale geçer; rayda <strong>q</strong> masayı kapatır, oturumlar çalışmaya devam eder. Ayrıntı: <a href="../kovan/desk.html">Masa</a>, <a href="../kovan/keyboard.html">Klavye</a>.</p>
+</article><div class="steps"><a class="prev" href="../kovan/from-zero.html"><small>Önceki</small>Sıfırdan kurulum</a><a class="next" href="../kovan/examples.html"><small>Sonraki</small>Three ways to try KOVAN</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/getting-started.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#1-derle">1. Derle</a><a class="h2" href="#2-çevrimdışı-demo">2. Çevrimdışı demo</a><a class="h2" href="#3-i̇lk-ajan-paneli">3. İlk ajan paneli</a><a class="h2" href="#4-i̇lk-devir">4. İlk devir</a><a class="h2" href="#5-tek-ray">5. Tek ray</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

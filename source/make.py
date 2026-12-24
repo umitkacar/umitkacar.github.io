@@ -30,14 +30,14 @@ SAY = {
                hero="Ajanlarınız, bir kovan, cebinizde.", begin="On dakikada başlayın", code="GitHub'daki kod", look="Uygulamaya bir bakış", sample="Görüntüler örnek kovandan.", privacy="Gizlilik",
                lead="Bilgisayarınızda çalışan Claude Code, Codex ve öteki ajanlara telefonunuzdan bakın, yazın, izin verin ya da reddedin. Açık kaynak; hesap yok, arada bizim sunucumuz yok.",
                books={"app": ("Telefon uygulaması", "Kovan-Z'yi kurun, eşleştirin, kullanın."), "kovan": ("KOVAN", "Bilgisayardaki taraf: ajanların çalıştığı kovan.")},
-               groups={"app": "Telefon uygulaması", "begin": "Başlarken", "everyday": "Her gün", "ideas": "Kavramlar", "reference": "Başvuru", "project": "Proje"},
+               groups={"app": "Telefon uygulaması", "begin": "Başlarken", "everyday": "Her gün", "ideas": "Kavramlar", "reference": "Başvuru", "project": "KOVAN'ı geliştirenler için"},
                shots=("Kovan: kim sizi bekliyor, bir bakışta", "Soru: komutun tamamı, İzin ver ve Reddet", "Terminal: canlı ve kendi renkleriyle", "Eşleştirme: iki ekranda aynı altı rakam")),
     "en": dict(name="Hive-Z", search="Search the pages", none="Nothing found.", here="On this page", menu="Contents", other="Türkçe", prev="Before", next="Next",
                source="The text of this page on GitHub", missing="", skip="Go to the text", map="Map",
                hero="Your agents, one hive, in your pocket.", begin="Start in ten minutes", code="The code on GitHub", look="A look at the app", sample="Pictures from the sample hive.", privacy="Privacy",
                lead="Look at Claude Code, Codex and your other agents from your phone, write to them, allow or deny. Open source; no account, and no server of ours in between.",
                books={"app": ("The phone app", "Set Hive-Z up, pair it, use it."), "kovan": ("KOVAN", "The side on your computer: the hive in which the agents work.")},
-               groups={"app": "The phone app", "begin": "Begin", "everyday": "Every day", "ideas": "Ideas", "reference": "Reference", "project": "The project"},
+               groups={"app": "The phone app", "begin": "Begin", "everyday": "Every day", "ideas": "Ideas", "reference": "Reference", "project": "For those who build KOVAN"},
                shots=("The hive: who waits for you, in one look", "The question: the whole command, Allow and Deny", "The terminal: live and in its own colours", "Pairing: the same six digits on both screens")),
 }
 # Until the app's repository has a docs/pages.json of its own.
@@ -144,18 +144,17 @@ def anchors(book: Book, page: str, language: str) -> tuple[str, ...]:
     return tuple(slug(plain(tokens[n + 1]), seen) for n, t in enumerate(tokens) if t.type == "heading_open")
 
 
-def place(book: Book, page: str, mark: str, language: str, said_in: str) -> str:
-    """The anchor in the page as it stands here. An English text names the English one also where the page is Turkish: the same heading then."""
-    if not mark: return ""
-    mark, here = unquote(mark), anchors(book, page, language)
-    if mark not in here:
-        english = anchors(book, page, "en")
-        if mark in english and len(english) == len(here):
-            mark = here[english.index(mark)]
-        else:
-            faults.append(f"{book.key}: {said_in} leads to no place: {page}#{mark} ({language})")
-            return ""
-    return f"#{mark}"
+def address(book: Book, page: str, mark: str, language: str, back: str, said_in: str) -> str:
+    """The page, and the heading as it is called there. An English text names the English heading also where the page is Turkish: the same
+    one then. A Turkish page that has no such part yet sends the reader to the English one, where it stands."""
+    to = back + book.web(page)
+    if not mark: return to
+    mark, here, english = unquote(mark), anchors(book, page, language), anchors(book, page, "en")
+    if mark in here: return f"{to}#{mark}"
+    if mark in english:
+        return f"{to}#{here[english.index(mark)]}" if len(english) == len(here) else f"{back}../en/{book.web(page)}#{mark}"
+    faults.append(f"{book.key}: {said_in} leads to no place: {page}#{mark} ({language})")
+    return to
 
 
 pictures: dict[str, bytes] = {}
@@ -179,13 +178,12 @@ def link(book: Book, target: str, path: str, page: str, back: str, language: str
         if target.startswith(f"{other.repo}/blob/main/"):
             rest = urlsplit(target[len(other.repo) + 11:])
             if rest.path in other.by_file:
-                to = other.by_file[rest.path]
-                return back + other.web(to) + place(other, to, rest.fragment, language, page)
+                return address(other, other.by_file[rest.path], rest.fragment, language, back, page)
     parts = urlsplit(target)
     if parts.scheme:
         return target
     if not parts.path:
-        return place(book, page, parts.fragment, language, page) or "#text"
+        return "#" + address(book, page, parts.fragment, language, back, page).partition("#")[2]
     whole: list[str] = []
     for part in (PurePosixPath(path).parent / parts.path).parts:
         if part == "..":
@@ -193,8 +191,7 @@ def link(book: Book, target: str, path: str, page: str, back: str, language: str
         elif part != ".": whole.append(part)
     file, mark = "/".join(whole), f"#{parts.fragment}" if parts.fragment else ""
     if file in book.by_file:
-        to = book.by_file[file]
-        return back + book.web(to) + place(book, to, parts.fragment, language, page)
+        return address(book, book.by_file[file], parts.fragment, language, back, page)
     if not book.has(file):
         faults.append(f"{book.key}: {page} leads to nothing: {target}")
     return f"{book.repo}/blob/main/{file}{mark}"

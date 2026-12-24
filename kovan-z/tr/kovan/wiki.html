@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>KOVAN haritası · KOVAN</title>
+<meta name="description" content="KOVAN haritası">
+<link rel="alternate" hreflang="en" href="../../en/kovan/wiki.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/wiki.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html" aria-current=page><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article><h1 id="kovan-haritası">KOVAN haritası</h1>
+<p>16 kavramda KOVAN. Her birinin kısa bir sayfası var: nedir, nasıl görülür, neyi yapmaz ve kodda nerededir.</p>
+<p><strong>Yeni misiniz?</strong> <a href="../kovan/install.html">Kurun</a>, sonra <a href="../kovan/from-zero.html">Sıfırdan kurulum</a>. <strong>Anlamadığınız bir ileti mi var?</strong> <a href="../kovan/troubleshooting.html">Sorun giderme</a>. Komutların tam listesi İngilizcedir: <a href="../kovan/cli.html">CLI reference</a>.</p>
+<h2 id="her-şeyin-temeli">Her şeyin temeli <a class="here" href="#her-şeyin-temeli" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Tek cümleyle</th>
+<th>Bağları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-server.html">Sunucu ve oturum</a></strong></td>
+<td data-label="Tek cümleyle">Terminallerinizin sahibi olan tmux sunucusu. Pencere kapansa da onlar yaşar.</td>
+<td data-label="Bağları">taşıdığı: <a href="../kovan/wiki-sidebar.html">Kenar çubuğu</a>, <a href="../kovan/wiki-agent-state.html">Ajan durumu</a>, <a href="../kovan/wiki-snapshot.html">Anlık görüntü</a>, <a href="../kovan/wiki-desk.html">Masa</a>, <a href="../kovan/wiki-launch.html">Başlatma</a>, <a href="../kovan/wiki-checkpoint.html">Kayıt noktası ve kurtarma</a>, <a href="../kovan/wiki-check-up.html">Kontrol ve dil</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-checkpoint.html">Kayıt noktası ve kurtarma</a></strong></td>
+<td data-label="Tek cümleyle">Kendiliğinden kaydedilen düzen; sunucu kaybolunca geri gelir. Yalnızca kabuklar.</td>
+<td data-label="Bağları">sakladığı: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a>, <a href="../kovan/wiki-board.html">Görev panosu</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-check-up.html">Kontrol ve dil</a></strong></td>
+<td data-label="Tek cümleyle">Bu kurulum eksiksiz mi ve hangi dilde konuşuyor?</td>
+<td data-label="Bağları">okuduğu: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="görmek">Görmek <a class="here" href="#görmek" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Tek cümleyle</th>
+<th>Bağları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-sidebar.html">Kenar çubuğu</a></strong></td>
+<td data-label="Tek cümleyle">Pencerenin solundaki liste: her ajan, durumu ve ona götüren tek tuş.</td>
+<td data-label="Bağları">üzerinde çalıştığı: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a><br>gösterdiği: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a>, <a href="../kovan/wiki-board.html">Görev panosu</a><br>götürdüğü: <a href="../kovan/wiki-attention.html">Sizi bekleyenler</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-agent-state.html">Ajan durumu</a></strong></td>
+<td data-label="Tek cümleyle">Çalışıyor, sizi bekliyor, bitti, beklemede, kapalı ya da belirsiz; her zaman nedeniyle birlikte.</td>
+<td data-label="Bağları">üzerinde çalıştığı: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-live-events.html">Canlı olaylar</a></strong></td>
+<td data-label="Tek cümleyle">Claude Code ve Codex'in kendi kancalarıyla kendileri hakkında söyledikleri.</td>
+<td data-label="Bağları">daha kesin yaptığı: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-question.html">Ajanın sorusu</a></strong></td>
+<td data-label="Tek cümleyle">Sizi bekleyen ajanın sorusu, kelimesi kelimesine ve seçenekleriyle. KOVAN onu asla yanıtlamaz.</td>
+<td data-label="Bağları">okuduğu: <a href="../kovan/wiki-snapshot.html">Anlık görüntü</a><br>götürdüğü: <a href="../kovan/wiki-attention.html">Sizi bekleyenler</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-snapshot.html">Anlık görüntü</a></strong></td>
+<td data-label="Tek cümleyle">Bir sunucunun bütün panelleri tek okumada, JSON olarak: kim, durumu, nedeni ve okunduğu an.</td>
+<td data-label="Bağları">okuduğu: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a>, <a href="../kovan/wiki-server.html">Sunucu ve oturum</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-desk.html">Masa</a></strong></td>
+<td data-label="Tek cümleyle">Solda bütün ajanlar, sağda tek canlı terminal; hiçbir panel yerinden oynamaz.</td>
+<td data-label="Bağları">gösterdiği: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a><br>açtığı: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a><br>okuduğu: <a href="../kovan/wiki-snapshot.html">Anlık görüntü</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ulaşmak">Ulaşmak <a class="here" href="#ulaşmak" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Tek cümleyle</th>
+<th>Bağları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-attention.html">Sizi bekleyenler</a></strong></td>
+<td data-label="Tek cümleyle">Şu anda size kimin ihtiyacı var, tek listede; ve bu olana kadar bekleyen bir komut.</td>
+<td data-label="Bağları">beklediği: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a><br>gösterdiği: <a href="../kovan/wiki-handoff.html">Devir</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-machines.html">Makineler</a></strong></td>
+<td data-label="Tek cümleyle">SSH ile başka bilgisayarlardaki ajanlar; yalnızca adını verdiğiniz bilgisayarlarda.</td>
+<td data-label="Bağları">parçası olduğu: <a href="../kovan/wiki-desk.html">Masa</a><br>okuduğu: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-launch.html">Başlatma</a></strong></td>
+<td data-label="Tek cümleyle">Bir klasörde, bir görevle yeni ajan. Bir şey başlamadan önce hepsini görürsünüz.</td>
+<td data-label="Bağları">açtığı: <a href="../kovan/wiki-server.html">Sunucu ve oturum</a><br>beklediği: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="birlikte-çalışmak">Birlikte çalışmak <a class="here" href="#birlikte-çalışmak" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Tek cümleyle</th>
+<th>Bağları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-board.html">Görev panosu</a></strong></td>
+<td data-label="Tek cümleyle">Her panele bir başlık ve bir sütun; ajanın şu anda ne yaptığından ayrı.</td>
+<td data-label="Bağları">okuduğu: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-handoff.html">Devir</a></strong></td>
+<td data-label="Tek cümleyle">İş bir panelden ötekine bir notla geçer ve ancak kabul edilince geçerli olur.</td>
+<td data-label="Bağları">taşıdığı: <a href="../kovan/wiki-board.html">Görev panosu</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-flow.html">Flow (iş akışı)</a></strong></td>
+<td data-label="Tek cümleyle">Çok ajan için görev kuyruğu: verildi, görüldü, kabul edildi, başladı, soruldu, teslim edildi.</td>
+<td data-label="Bağları">i̇ş verdiği: <a href="../kovan/wiki-agent-state.html">Ajan durumu</a><br>üzerinde çalıştığı: <a href="../kovan/wiki-machines.html">Makineler</a><br>götürdüğü: <a href="../kovan/wiki-review.html">İnceleme</a></td>
+</tr>
+<tr>
+<td data-label="Kavram"><strong><a href="../kovan/wiki-review.html">İnceleme</a></strong></td>
+<td data-label="Tek cümleyle">Değişikliği terminalde okuyun, pull request'i açın, yorumları ajana ulaştırın.</td>
+<td data-label="Bağları">beklediği: <a href="../kovan/wiki-attention.html">Sizi bekleyenler</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bu-harita-nasıl-doğru-kalıyor">Bu harita nasıl doğru kalıyor? <a class="here" href="#bu-harita-nasıl-doğru-kalıyor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/concepts.json"><code>concepts.json</code></a> dosyasından ve programın kendisinden üretilir: 38 komut, 13 ayar, 14 panel seçeneği, 70 modül, 62 test. Birinin kavramı yoksa ya da bir sayfa var olmayan bir şeyin adını anarsa <code>make check</code> hata verir. Adları ve en önemli sayıları betik denetler; cümleleri, o parçayı yazanlar koda karşı okudu.</p>
+</article><div class="steps"><a class="prev" href="../kovan/iterm2.html"><small>Önceki</small>iTerm2 front end</a><a class="next" href="../kovan/wiki-server.html"><small>Sonraki</small>Sunucu ve oturum</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/wiki/README.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#her-şeyin-temeli">Her şeyin temeli</a><a class="h2" href="#görmek">Görmek</a><a class="h2" href="#ulaşmak">Ulaşmak</a><a class="h2" href="#birlikte-çalışmak">Birlikte çalışmak</a><a class="h2" href="#bu-harita-nasıl-doğru-kalıyor">Bu harita nasıl doğru kalıyor?</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

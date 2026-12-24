@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>KOVAN Agent State Engine v2 • observations and transitions · KOVAN</title>
+<meta name="description" content="KOVAN Agent State Engine v2 • observations and transitions">
+<link rel="alternate" hreflang="en" href="../../en/kovan/agent-state-v2.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/agent-state-v2.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html" aria-current=page><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><h1 id="kovan-agent-state-engine-v2--observations-and-transitions">KOVAN Agent State Engine v2 • observations and transitions</h1>
+<h2 id="decision">Decision <a class="here" href="#decision" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Use provider events for observations and task evidence for decisions. A session, a turn, a child task, and an assignment have different lifetimes. The twenty labels below describe several dimensions. The absence of evidence is <strong>UNKNOWN</strong>, never a free slot. Availability, progress and verification are separate decisions.</p>
+<p>The labels are names in the JSON. Two of them are other words on the screen: KOVAN shows <strong>STANDBY</strong> (Turkish: BEKLEMEDE) for <code>idle</code>. The label <code>standby</code>, a duty record, is shown to people as <strong>ON CALL</strong> (NÖBETTE).</p>
+<h2 id="trigger-map">Trigger map <a class="here" href="#trigger-map" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>D</strong> is a direct signal for the named scope. <strong>C</strong> requires correlation, metadata or a policy. <strong>K</strong> requires a KOVAN or external task record. These are design options. Only the preview subset below runs in this change.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Required check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Label">IDLE</td>
+<td data-label="Claude Code">D live process <code>status=idle</code></td>
+<td data-label="Codex">D loaded thread <code>idle</code></td>
+<td data-label="Required check">Never treat idle as assignment permission.</td>
+</tr>
+<tr>
+<td data-label="Label">STANDBY</td>
+<td data-label="Claude Code">K duty record</td>
+<td data-label="Codex">K duty record</td>
+<td data-label="Required check">Explicit on-call schedule in force.</td>
+</tr>
+<tr>
+<td data-label="Label">QUEUED</td>
+<td data-label="Claude Code">K assignment queue</td>
+<td data-label="Codex">K assignment queue</td>
+<td data-label="Required check">A queue receipt precedes start.</td>
+</tr>
+<tr>
+<td data-label="Label">SCHEDULED</td>
+<td data-label="Claude Code">K scheduled run</td>
+<td data-label="Codex">K scheduled run</td>
+<td data-label="Required check">Named schedule and next due time.</td>
+</tr>
+<tr>
+<td data-label="Label">WORKING</td>
+<td data-label="Claude Code">D <code>status=busy</code></td>
+<td data-label="Codex">D <code>turn/started</code> or active thread with empty flags</td>
+<td data-label="Required check">Coarse activity. An outstanding request takes priority.</td>
+</tr>
+<tr>
+<td data-label="Label">THINKING</td>
+<td data-label="Claude Code">C no general live reasoning signal assumed</td>
+<td data-label="Codex">D <code>item/started</code> of type <code>reasoning</code></td>
+<td data-label="Required check">An item type is sufficient. Never collect reasoning text.</td>
+</tr>
+<tr>
+<td data-label="Label">EXECUTING</td>
+<td data-label="Claude Code">C tool start and matching result. PreToolUse alone precedes permission</td>
+<td data-label="Codex">D started command, file change or tool call</td>
+<td data-label="Required check">End on matching item completion or interrupted turn.</td>
+</tr>
+<tr>
+<td data-label="Label">TESTING</td>
+<td data-label="Claude Code">C known test runner started</td>
+<td data-label="Codex">C command execution linked to a test plan</td>
+<td data-label="Required check">Verify run ID and exit status. No guesses from arbitrary text.</td>
+</tr>
+<tr>
+<td data-label="Label">REVIEWING</td>
+<td data-label="Claude Code">C assigned review with a matched start</td>
+<td data-label="Codex">D <code>enteredReviewMode</code> item</td>
+<td data-label="Required check">Exit review on a matching event. Independent verification is separate.</td>
+</tr>
+<tr>
+<td data-label="Label">BACKGROUND</td>
+<td data-label="Claude Code">D background session kind or named running child</td>
+<td data-label="Codex">C known background operation or subagent with independent lifecycle</td>
+<td data-label="Required check">Session kind is not a count of children.</td>
+</tr>
+<tr>
+<td data-label="Label">MONITORING</td>
+<td data-label="Claude Code">C confirmed active Monitor subscription</td>
+<td data-label="Codex">C active, registered watch with a target</td>
+<td data-label="Required check">Require a watch ID, target, lease and stop condition. A timer alone proves nothing.</td>
+</tr>
+<tr>
+<td data-label="Label">DELEGATED</td>
+<td data-label="Claude Code">C SubagentStart correlated to a handoff</td>
+<td data-label="Codex">C completed spawn or handoff with child acknowledgement</td>
+<td data-label="Required check">Do not mark the child as started from a dispatch attempt.</td>
+</tr>
+<tr>
+<td data-label="Label">WAITING</td>
+<td data-label="Claude Code">D <code>waiting</code> with input, dialog or worker reason</td>
+<td data-label="Codex">D <code>waitingOnUserInput</code> or active sleep/wait item</td>
+<td data-label="Required check">Retain the reason and expected resumption event.</td>
+</tr>
+<tr>
+<td data-label="Label">APPROVAL</td>
+<td data-label="Claude Code">D <code>waitingFor=permission prompt</code> or sandbox request</td>
+<td data-label="Codex">D <code>waitingOnApproval</code></td>
+<td data-label="Required check">Request hooks can resolve automatically. Clear on resolution.</td>
+</tr>
+<tr>
+<td data-label="Label">PAUSED</td>
+<td data-label="Claude Code">D SDK task update <code>paused</code></td>
+<td data-label="Codex">D goal status <code>paused</code></td>
+<td data-label="Required check">Interrupted does not imply resumable.</td>
+</tr>
+<tr>
+<td data-label="Label">BLOCKED</td>
+<td data-label="Claude Code">D background session <code>blocked</code></td>
+<td data-label="Codex">D goal status <code>blocked</code></td>
+<td data-label="Required check">Distinguish authorization, input and operational failures.</td>
+</tr>
+<tr>
+<td data-label="Label">STALLED</td>
+<td data-label="Claude Code">K progress deadline</td>
+<td data-label="Codex">K progress deadline</td>
+<td data-label="Required check">Require fresh evidence, no progress, and no legitimate wait.</td>
+</tr>
+<tr>
+<td data-label="Label">DONE</td>
+<td data-label="Claude Code">D background session <code>done</code> or SDK task completion</td>
+<td data-label="Codex">D completed turn or complete goal</td>
+<td data-label="Required check">Always show scope. A completed turn is not verified work.</td>
+</tr>
+<tr>
+<td data-label="Label">FAILED</td>
+<td data-label="Claude Code">D background <code>failed</code> or StopFailure for a turn</td>
+<td data-label="Codex">D failed turn</td>
+<td data-label="Required check">A failed tool can be recovered within the same turn.</td>
+</tr>
+<tr>
+<td data-label="Label">OFFLINE</td>
+<td data-label="Claude Code">C confirmed endpoint loss</td>
+<td data-label="Codex">C confirmed endpoint loss</td>
+<td data-label="Required check">One probe failure, an absent PID or <code>notLoaded</code> is insufficient.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep <code>stopped</code>, <code>interrupted</code>, and <code>killed</code> as explicit source outcomes. Preserve simultaneous facts such as <strong>busy + blocked</strong> and <strong>idle + monitoring</strong>. In the attention list, prioritize approvals and input requests over ordinary activity.</p>
+<h2 id="read-only-preview">Read-only preview <a class="here" href="#read-only-preview" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">claude agents --json | kovan observe claude
+printf '%s\n' '{&quot;method&quot;:&quot;thread/status/changed&quot;,&quot;params&quot;:{&quot;threadId&quot;:&quot;example&quot;,&quot;status&quot;:{&quot;type&quot;:&quot;active&quot;,&quot;activeFlags&quot;:[&quot;waitingOnApproval&quot;]}}}' | kovan observe codex
+</code></pre>
+<p>One bounded JSON document on stdin. Claude input is an Agent View array. Codex input is one App Server notification, supplied by a client already receiving events. No program is spawned, no connection opened, no hook installed and no pane modified. The output is a projection of that input in order. Each observation has its own scope. It carries no prompts, task text, directories, user names or provider identifiers. Correlation remains the responsibility of the caller.</p>
+<p>This preview maps Claude session kind, live process status, waiting reason and background state independently. Codex supports thread status, turn start/completion, selected item starts and goal updates. Unrecognized values yield <code>unknown</code>. The examples do not subscribe to unrelated CLI sessions. No result can authorize dispatch. Do not apply event samples as durable current state.</p>
+<h2 id="basic-engine-and-replay">Basic engine and replay <a class="here" href="#basic-engine-and-replay" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The same public build contains the provider adapters, state catalog and bounded
+Petri net. No account, licence server or extension is required. The existing
+<code>observe claude</code> and <code>observe codex</code> commands keep their version 1 JSON.</p>
+<pre><code class="language-sh">kovan observe --catalog
+printf '%s\n' '[{&quot;pid&quot;:12,&quot;kind&quot;:&quot;background&quot;,&quot;status&quot;:&quot;busy&quot;,&quot;state&quot;:&quot;blocked&quot;}]' | kovan observe --v2 claude
+kovan observe --replay codex &lt;&lt;'JSON'
+{
+  &quot;attempt&quot;: &quot;run-1&quot;,
+  &quot;snapshot&quot;: {&quot;method&quot;:&quot;turn/completed&quot;,&quot;params&quot;:{&quot;threadId&quot;:&quot;example&quot;,&quot;turn&quot;:{&quot;status&quot;:&quot;completed&quot;}}},
+  &quot;events&quot;: [
+    {&quot;attempt&quot;:&quot;run-1&quot;,&quot;seq&quot;:1,&quot;event&quot;:&quot;queued&quot;},
+    {&quot;attempt&quot;:&quot;run-1&quot;,&quot;seq&quot;:2,&quot;event&quot;:&quot;started&quot;},
+    {&quot;attempt&quot;:&quot;run-1&quot;,&quot;seq&quot;:3,&quot;event&quot;:&quot;delegated&quot;},
+    {&quot;attempt&quot;:&quot;run-1&quot;,&quot;seq&quot;:4,&quot;event&quot;:&quot;child_started&quot;}
+  ]
+}
+JSON
+</code></pre>
+<p>The child is still running. The foreground turn is done. The result keeps
+<code>signals.signal=done</code>, sets <code>primary=delegated</code>, and leaves <code>task.verified=false</code>.
+The primary label is a display choice. Always retain the underlying signals
+and task fields. A watch can coexist with an idle process. An approval request
+takes priority over a watch. Sending a request alone produces a wait, not
+evidence of a running child.</p>
+<p>When a verified attempt is replayed alongside a busy provider, the live activity
+stays primary (for example, <code>working</code>) and <code>task.verified</code> stays true. Only an
+idle or completed provider observation can display <code>done</code> for that attempt.</p>
+<p>The catalog has 20 labels. Twelve have a mapping from at least one provider,
+four more require replay events (queued, testing, monitoring and delegated).
+Standby, scheduled, stalled and offline require external records supplied to
+the timeline command. The catalog marks these with
+<code>requires_external_evidence=true</code>. Support means a parser exists. It does
+not imply automatic collection. Unknown, stopped, cancelled, down and
+interrupted are preserved outside the catalog. No label authorizes assignment.</p>
+<h2 id="compare-observations-over-time">Compare observations over time <a class="here" href="#compare-observations-over-time" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>kovan observe --timeline SOURCE</code> accepts one JSON array on stdin. It reads
+1–4096 samples, at most 2 MiB. Each sample contains an integer <code>at_ms</code> and
+one <code>row</code> object, or an explicit null for an absent observation. Use a single
+subject per run and strictly increasing nonnegative timestamps. Keep different
+hosts, restarts, task attempts and session generations in separate runs.
+The CLI rejects mismatched IDs and timestamps. It does not echo IDs, source
+text, commands, replies or arbitrary status strings.</p>
+<pre><code class="language-sh">kovan observe --timeline ruflo &lt;&lt;'JSON'
+[
+  {&quot;at_ms&quot;:10,&quot;row&quot;:{&quot;agentId&quot;:&quot;example&quot;,&quot;status&quot;:&quot;idle&quot;}},
+  {&quot;at_ms&quot;:35,&quot;row&quot;:{&quot;agentId&quot;:&quot;example&quot;,&quot;status&quot;:&quot;busy&quot;}},
+  {&quot;at_ms&quot;:58,&quot;row&quot;:{&quot;agentId&quot;:&quot;example&quot;,&quot;status&quot;:&quot;busy&quot;}},
+  {&quot;at_ms&quot;:80,&quot;row&quot;:{&quot;agentId&quot;:&quot;example&quot;,&quot;status&quot;:&quot;idle&quot;}}
+]
+JSON
+</code></pre>
+<p>This produces three segments. The middle segment has <code>signal=busy</code>,
+<code>primary=working</code>, two samples, <code>first_ms=35</code> and <code>last_ms=58</code>. These
+timestamps bound observations. The actual transition may have occurred
+between polls. The result always carries <code>verification=unverified</code> and
+<code>dispatch=false</code>. Use the separate replay command for receipt validation.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>One row and stable key</th>
+<th>What the public engine preserves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source"><code>herdr</code></td>
+<td data-label="One row and stable key">Agent row, <code>pane_id</code> + <code>agent_status</code></td>
+<td data-label="What the public engine preserves">Idle, working, blocked, done and unknown. A negative <code>interactive_ready</code> vetoes idle. Even a positive value cannot prove authentication.</td>
+</tr>
+<tr>
+<td data-label="Source"><code>orca</code></td>
+<td data-label="One row and stable key">Agent row, <code>orcaSessionId</code> + <code>state</code></td>
+<td data-label="What the public engine preserves">Working, waiting, blocked, done, interrupted and failed. An empty list becomes a null sample for the tracked subject.</td>
+</tr>
+<tr>
+<td data-label="Source"><code>ruflo</code></td>
+<td data-label="One row and stable key">Agent status row, <code>agentId</code> + <code>status</code></td>
+<td data-label="What the public engine preserves">Busy becomes working. Registration alone gives unknown. A return to idle says nothing about the answer.</td>
+</tr>
+<tr>
+<td data-label="Source"><code>ruflo-task</code></td>
+<td data-label="One row and stable key">Task row, <code>taskId</code> + <code>status</code></td>
+<td data-label="What the public engine preserves">Pending, queued and assigned retain separate signals. Running, completed, failed and cancelled remain distinguishable.</td>
+</tr>
+<tr>
+<td data-label="Source"><code>t3</code></td>
+<td data-label="One row and stable key"><code>threadId</code> + <code>status</code>, or a thread-show object with a nested <code>thread</code></td>
+<td data-label="What the public engine preserves">Waiting for a child or a user overrides a running label. A known approval takes priority. An explicit context-size failure carries <code>cause=context_limit</code>.</td>
+</tr>
+<tr>
+<td data-label="Source"><code>kovan</code></td>
+<td data-label="One row and stable key">One list row, <code>id</code> + <code>state</code></td>
+<td data-label="What the public engine preserves">Background and waiting refine working when <code>work_mode</code> is present.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the product's own export and select the intended row. The timeline reader
+does not launch other products, register hooks or modify existing terminals.
+The live KOVAN CLI also supports <code>wait %0 --until background,waiting --json</code>.
+The older <code>--until working</code> keeps matching both modes for compatibility.</p>
+<h3 id="optional-evidence-on-one-sample">Optional evidence on one sample <a class="here" href="#optional-evidence-on-one-sample" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All time fields use the same millisecond clock as <code>at_ms</code>. Each annotation
+applies only to its own sample. Source identity, lease authenticity and the
+independence of probes are the caller's responsibility.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Evidence example</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Evidence example"><code>{&quot;kind&quot;:&quot;duty&quot;,&quot;until_ms&quot;:5000}</code></td>
+<td data-label="Rule">Idle becomes standby before expiry.</td>
+</tr>
+<tr>
+<td data-label="Evidence example"><code>{&quot;kind&quot;:&quot;schedule&quot;,&quot;due_ms&quot;:5000}</code></td>
+<td data-label="Rule">Idle becomes scheduled before the due time.</td>
+</tr>
+<tr>
+<td data-label="Evidence example"><code>{&quot;kind&quot;:&quot;progress&quot;,&quot;last_ms&quot;:30,&quot;deadline_ms&quot;:100,&quot;heartbeat_until_ms&quot;:200}</code></td>
+<td data-label="Rule">Working becomes stalled only at or after the missed progress deadline, with the last progress before that deadline and a still-valid heartbeat. A wait, approval or unknown observation cannot satisfy this rule.</td>
+</tr>
+<tr>
+<td data-label="Evidence example"><code>{&quot;kind&quot;:&quot;endpoint&quot;,&quot;failed_probes&quot;:2,&quot;until_ms&quot;:5000}</code></td>
+<td data-label="Rule">A missing row can become offline after at least two reported failed probes, before expiry. A single miss stays unknown.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, a monitor with no new output is not sufficient evidence of a
+stall. Supply a progress record only if a meaningful progress check is due.</p>
+<p>Reference interfaces include <a href="https://herdr.dev/tui/docs/concepts/">Herdr agent states</a>,
+<a href="https://github.com/stablyai/orca/blob/main/docs/site/content/docs/model/agents-sessions.mdx">Orca sessions</a>,
+<a href="https://github.com/ruvnet/ruflo/blob/main/v3/mcp/tools/agent-tools.ts">Ruflo agents</a>,
+<a href="https://github.com/ruvnet/ruflo/blob/main/v3/mcp/tools/task-tools.ts">Ruflo tasks</a>
+and <a href="https://github.com/pingdotgg/t3code/blob/main/packages/client-runtime/src/state/threadStatus.ts">T3 thread status</a>.
+These are independent products. Versions and surfaces can differ.</p>
+<h3 id="replay-contract">Replay contract <a class="here" href="#replay-contract" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Use one attempt per input and exactly one snapshot row. Supply an opaque
+attempt ID of 1–128 bytes and 1–256 events with the same ID, consecutively
+numbered from 1. The caller must correlate the snapshot, work revision, test
+run, reviewer, watch lease and child identity before replay. When the revision
+changes, use a new attempt or send <code>changed</code>. The engine does not authenticate receipts, assess
+their age or check reviewer independence. A successful replay validates only
+the supplied order. It does not change the live sidebar or authorize dispatch.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Permitted order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Evidence">Assignment</td>
+<td data-label="Permitted order"><code>queued</code> → <code>started</code></td>
+</tr>
+<tr>
+<td data-label="Evidence">Watch</td>
+<td data-label="Permitted order"><code>watch_started</code> → <code>watch_stopped</code></td>
+</tr>
+<tr>
+<td data-label="Evidence">Delegation</td>
+<td data-label="Permitted order"><code>delegated</code> → <code>child_started</code> → <code>child_finished</code></td>
+</tr>
+<tr>
+<td data-label="Evidence">Test</td>
+<td data-label="Permitted order"><code>test_started</code> → <code>test_passed</code> or <code>test_failed</code></td>
+</tr>
+<tr>
+<td data-label="Evidence">Review</td>
+<td data-label="Permitted order"><code>review_started</code> → <code>review_passed</code> or <code>review_failed</code></td>
+</tr>
+<tr>
+<td data-label="Evidence">Join</td>
+<td data-label="Permitted order"><code>verified</code> after both passes, no outstanding watch or child</td>
+</tr>
+<tr>
+<td data-label="Evidence">Another version</td>
+<td data-label="Permitted order"><code>changed</code> or <code>moved</code> at any time after <code>started</code> and before the end</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>changed</code> says that the work itself is another one: a test and a review that run
+or have passed no longer count, and both can start again. <code>moved</code> says that only
+the base is another one, on which the work lands. It takes the test away and
+leaves the review. <code>verified</code> is refused until the missing checks have passed.</p>
+<p>A test or a review may carry <code>subject</code>, an opaque word of 1–128 bytes without
+control characters, the same at its start and at its end. The late answer to a
+check that was overtaken is then accepted and counts for nothing, and the output
+has <code>test_subject</code> and <code>review_subject</code> of the present checks. Without subjects
+a late answer cannot be told from the answer to the check that runs now.
+With git, use the full commit of the reviewed head for a review. It stays the
+same when only the base moves, and every new commit asks for a new review. Use
+the tree that will land for a test: <code>git merge-tree --write-tree BASE HEAD</code> gives
+it before the merge. Do not use <code>git patch-id --stable</code>: it ignores indentation,
+so two changes with another meaning can share one word. KOVAN runs no git.</p>
+<p>Testing and review may overlap. A failed check ends the attempt. Pending
+branches in a failed trace describe the last recorded state. Invalid transitions,
+unknown events, gaps and cross-attempt steps fail the whole replay. A caller
+may consume the versioned JSON in a separate process. Missing extensions
+never change the Basic result. No module is loaded dynamically.</p>
+<h2 id="next-steps">Next steps <a class="here" href="#next-steps" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>Replay opt-in streams with a key comprising provider, host, session generation, turn, task and attempt. Reject duplicate or late observations. Expire orphaned events.</li>
+<li>Compare the proposed projection with labelled cases for mixed foreground and background work, permission plus children, silent watches and network loss. Measure false readiness and missed approvals separately.</li>
+<li>Only then evaluate a Petri net in shadow mode for slot contention, uncertain delivery and the test-plus-review join. It must not infer progress from process activity.</li>
+</ol>
+<h2 id="primary-sources">Primary sources <a class="here" href="#primary-sources" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/agent-view#list-sessions-as-json">Claude Agent View</a>, <a href="https://code.claude.com/docs/en/hooks">hooks</a>, <a href="https://code.claude.com/docs/en/tools-reference#monitor-tool">Monitor</a>, <a href="https://github.com/anthropics/claude-agent-sdk-python/blob/main/src/claude_agent_sdk/types.py">SDK task events</a>.</li>
+<li><a href="https://developers.openai.com/codex/app-server/">Codex App Server</a> and <a href="https://developers.openai.com/codex/hooks/">hooks</a>. Check the installed protocol with <code>codex app-server generate-json-schema --out DIR</code>. The command is experimental and schemas may change.</li>
+</ul>
+</article><div class="steps"><a class="prev" href="../kovan/architecture.html"><small>Önceki</small>Architecture</a><a class="next" href="../kovan/testing.html"><small>Sonraki</small>Verify a candidate</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/agent-state-v2.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#decision">Decision</a><a class="h2" href="#trigger-map">Trigger map</a><a class="h2" href="#read-only-preview">Read-only preview</a><a class="h2" href="#basic-engine-and-replay">Basic engine and replay</a><a class="h2" href="#compare-observations-over-time">Compare observations over time</a><a class="h3" href="#optional-evidence-on-one-sample">Optional evidence on one sample</a><a class="h3" href="#replay-contract">Replay contract</a><a class="h2" href="#next-steps">Next steps</a><a class="h2" href="#primary-sources">Primary sources</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

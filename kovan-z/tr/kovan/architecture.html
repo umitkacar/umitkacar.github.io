@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Architecture · KOVAN</title>
+<meta name="description" content="Architecture">
+<link rel="alternate" hreflang="en" href="../../en/kovan/architecture.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/architecture.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html" aria-current=page><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
+<h1 id="architecture">Architecture</h1>
+<p>KOVAN is one Rust executable plus a bundled tmux build (the <em>core</em>). tmux owns every PTY, process, session and client. KOVAN reads tmux state, classifies what it sees, keeps a small amount of metadata, and changes only focus, layout and its own <code>@kovan-*</code> pane options. It never sends keystrokes to a pane. The module header says it directly: &quot;Keep tmux in charge of sessions and panes. Never send input to a target.&quot;
+There is no daemon. Every KOVAN process belongs to a visible pane or a foreground command and ends with it.</p>
+<h2 id="processes">Processes <a class="here" href="#processes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN always runs the core next to its own executable and never a <code>tmux</code> found on <code>PATH</code>. A distribution tmux may speak a different protocol.  Every query is a short-lived core client started with an argument vector and <code>-u</code> (UTF-8 output whatever the locale), with stdin closed and a 3-second deadline. stderr is discarded, except for the session discovery query, which reads it to tell &quot;no server running&quot; apart from a real failure. A client that overruns is killed and reaped.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Started by</th>
+<th>Lives in</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Process">Sidebar <code>kovan sidebar $S:@W</code></td>
+<td data-label="Started by"><code>kovan</code> / <code>open</code> / <code>start</code></td>
+<td data-label="Lives in">A pane split on the left of your window (<code>split-window -bfhd</code>), marked <code>@kovan-sidebar=1</code>, <code>remain-on-exit off</code></td>
+<td data-label="Role">Lists the session's panes, focuses on Enter. Refuses to run unless its PID is the pane's PID.</td>
+</tr>
+<tr>
+<td data-label="Process">Title watcher thread</td>
+<td data-label="Started by">Sidebar</td>
+<td data-label="Lives in">Inside the sidebar process</td>
+<td data-label="Role">Runs <code>tmux wait-for -E -F FILTER pane-title-changed</code> on the current server and wakes the sidebar on a title change in the session's windows.</td>
+</tr>
+<tr>
+<td data-label="Process">Monitor</td>
+<td data-label="Started by"><code>kovan desk</code></td>
+<td data-label="Lives in">Calling terminal</td>
+<td data-label="Role">Lists the source without attaching a client.</td>
+</tr>
+<tr>
+<td data-label="Process">Desk (outer server)</td>
+<td data-label="Started by"><code>kovan desk --interactive</code></td>
+<td data-label="Lives in">A private tmux server <code>-L kovan-desk-PID-NANOS</code>, started with <code>-f /dev/null</code>, <code>exit-unattached on</code>, <code>status off</code>, no prefix key</td>
+<td data-label="Role">Holds two panes. The source server receives no options.</td>
+</tr>
+<tr>
+<td data-label="Process">Desk terminal</td>
+<td data-label="Started by"><code>desk --interactive</code></td>
+<td data-label="Lives in">Right pane</td>
+<td data-label="Role">A source client uses <code>attach-session -E -f ignore-size</code> with a pinned target. A managed socket refuses this mode.</td>
+</tr>
+<tr>
+<td data-label="Process"><code>kovan internal-rail SOURCE FILE</code></td>
+<td data-label="Started by">Desk</td>
+<td data-label="Lives in">Left pane of the desk</td>
+<td data-label="Role">Lists panes of the source server and moves the inner client with <code>switch-client -c TTY</code>. It first checks that the right pane, its TTY and PID, and exactly one matching source client are unchanged.</td>
+</tr>
+<tr>
+<td data-label="Process"><code>kovan internal-program ssh</code></td>
+<td data-label="Started by">iTerm2 front end</td>
+<td data-label="Lives in">Local child</td>
+<td data-label="Role">Prints the path of the ssh that KOVAN takes and the PATH that goes with it, each with a zero byte behind it. Starts nothing.</td>
+</tr>
+<tr>
+<td data-label="Process">Desk lock</td>
+<td data-label="Started by"><code>kovan desk</code></td>
+<td data-label="Lives in"><code>$XDG_RUNTIME_DIR/kovan/desk-PID</code> (else <code>$HOME/.cache/kovan/desk-PID</code>), PID = source server</td>
+<td data-label="Role">A directory locked with <code>flock</code> while the desk runs, so one desk per user and server.</td>
+</tr>
+<tr>
+<td data-label="Process">Machine desk with an input-enabled host</td>
+<td data-label="Started by"><code>kovan desk --machines FILE</code></td>
+<td data-label="Lives in">A private server <code>-L kovan-machines-PID-MS</code></td>
+<td data-label="Role">Left: <code>kovan internal-machines FILE local|mesh</code>. Right: <code>kovan machine-welcome</code>, replaced on each selection by <code>respawn-pane -k</code> with a <code>machine-join</code> command.</td>
+</tr>
+<tr>
+<td data-label="Process"><code>kovan machine-join PIN --interactive</code></td>
+<td data-label="Started by">Machine desk</td>
+<td data-label="Lives in">Right pane</td>
+<td data-label="Role">The route must allow input. The endpoint rechecks the pin, refuses managed sockets and uses <code>attach-session -E -f ignore-size</code>.</td>
+</tr>
+<tr>
+<td data-label="Process">Endpoint helpers <code>machine-inventory</code>, <code>machine-receive</code>, <code>machine-flow</code></td>
+<td data-label="Started by"><code>machines</code>, <code>transfer</code>, <code>flow --via</code>, machine desk</td>
+<td data-label="Lives in">Local child or <code>ssh -T</code></td>
+<td data-label="Role">Exchange bounded JSON: at most 4 MiB back, a 7-second deadline, the request on stdin.</td>
+</tr>
+<tr>
+<td data-label="Process">Demo examples <code>kovan sample N</code></td>
+<td data-label="Started by"><code>demo</code></td>
+<td data-label="Lives in">Panes of the <code>kovan-demo</code> server</td>
+<td data-label="Role">Offline examples that publish pane reports.</td>
+</tr>
+<tr>
+<td data-label="Process"><code>flow watch</code> / <code>flow serve</code></td>
+<td data-label="Started by">You</td>
+<td data-label="Lives in">Foreground terminal</td>
+<td data-label="Role">One-per-second scheduling loop, for 1–3600 s.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Servers: <code>start</code> uses <code>-L kovan</code> and <code>demo</code> uses <code>-L kovan-demo</code>, both started with an empty configuration. <code>home</code> scans <code>-L default</code> and <code>-L kovan</code>. <code>desk</code> without <code>-L</code>/<code>-S</code> uses <code>-L default</code>.</p>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph T[&quot;Your terminal (outside tmux)&quot;]
+    K[&quot;kovan desk&quot;]
+  end
+  subgraph O[&quot;Private desk server: -L kovan-desk-PID-NANOS&quot;]
+    RAIL[&quot;left pane&lt;br/&gt;kovan internal-rail SOURCE FILE&quot;]
+    INNER[&quot;right pane&lt;br/&gt;interactive client · attach-session -E -f ignore-size&quot;]
+  end
+  subgraph S[&quot;Source tmux server (default, kovan or -L / -S)&quot;]
+    AG[&quot;agent and shell panes&quot;]
+    SB[&quot;sidebar pane&lt;br/&gt;kovan sidebar $S:@W&quot;]
+  end
+  subgraph M[&quot;Private machine desk: -L kovan-machines-PID-MS&quot;]
+    MR[&quot;left pane&lt;br/&gt;kovan internal-machines FILE local|mesh&quot;]
+    MJ[&quot;right pane&lt;br/&gt;machine-join PIN --interactive (local or ssh -tt)&quot;]
+  end
+  E[&quot;configured endpoints&lt;br/&gt;kovan -L SERVER machine-inventory&quot;]
+
+  K --&gt;|&quot;desk --interactive&quot;| O
+  K --&gt;|&quot;desk · monitor only&quot;| S
+  INNER ==&gt;|&quot;attached client, own PTY&quot;| S
+  RAIL --&gt;|&quot;list-panes / capture-pane, 3 s deadline&quot;| S
+  RAIL --&gt;|&quot;switch-client -c TTY&quot;| INNER
+  SB --&gt;|&quot;list-panes / capture-pane&quot;| AG
+  SB -.-&gt;|&quot;wait-for pane-title-changed&quot;| S
+  MR --&gt;|&quot;every 2 s, 7 s deadline&quot;| E
+  MR --&gt;|&quot;respawn-pane -k&quot;| MJ
+  MJ ==&gt;|&quot;attach-session -E&quot;| AG
+</code></pre>
+<h2 id="how-a-state-is-detected">How a state is detected <a class="here" href="#how-a-state-is-detected" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each scan runs one <code>list-panes -s</code> with a fixed format. Every free-text field (window name, command, title, labels, task, report) passes through tmux's <code>s/[\x01-\x1f\x7f]/ /</code> substitution, and fields are separated by <code>\x1f</code>. Session, window and pane IDs must be strictly numeric (<code>$N</code>, <code>@N</code>, <code>%N</code>) or the whole scan is rejected.
+The agent of a pane is taken from, in order:</p>
+<ol>
+<li>a fresh pane report (<code>kovan report</code>),</li>
+<li>the <code>@kovan-agent</code> pane option, otherwise the pane's current command, normalized to a canonical agent name (22 agents, with aliases such as <code>claude-code</code> or <code>codex-x86_64-unknown-linux-gnu</code>), 3. on Linux, a bounded foreground process check for Claude and Codex. It accepts up to four parent-to-child steps through <code>timeout</code>, Bash, sh, dash, zsh and a final Node launcher. Up to three intermediate shells can connect the pane to its foreground job. The detector reads process names, executable paths, start times, child IDs and terminal metadata from procfs. It never inspects arguments, environment variables, file descriptors or terminal contents to determine identity.</li>
+</ol>
+<p>Every step below the job leader must have exactly one candidate in the same foreground group on the same terminal. The detector rechecks the path before reporting a match. Ambiguous, stopped and background jobs stay unclassified. In a noninteractive shell script, GNU <code>timeout</code> can create a different process group. To keep an interactive agent on the foreground terminal, use <code>timeout --foreground 30m codex</code>. In this mode the timeout applies to the immediate command and may leave child processes running. The launcher only supplies an identity hint. A silent, redirected command needs explicit activity evidence to show progress.</p>
+<p>The state then follows the first rule that applies:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th><code>state</code></th>
+<th><code>detail</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Condition">Pane process exited (retained dead pane)</td>
+<td data-label="state"><code>down</code></td>
+<td data-label="detail"><code>pane process exited</code></td>
+</tr>
+<tr>
+<td data-label="Condition">A pane report younger than 30 s</td>
+<td data-label="state">the reported state</td>
+<td data-label="detail"><code>pane_report</code> (<code>local_demo</code> in the demo)</td>
+</tr>
+<tr>
+<td data-label="Condition">Pane in copy mode or another mode</td>
+<td data-label="state"><code>unknown</code></td>
+<td data-label="detail"><code>pane in mode</code></td>
+</tr>
+<tr>
+<td data-label="Condition">Recognized agent</td>
+<td data-label="state">from the screen rules</td>
+<td data-label="detail">a rule ID, <code>snapshot unavailable</code> if the capture failed</td>
+</tr>
+<tr>
+<td data-label="Condition">A known shell, terminal tool or dashboard (<code>kind</code> <code>terminal</code>)</td>
+<td data-label="state"><code>unknown</code></td>
+<td data-label="detail"><code>terminal process</code></td>
+</tr>
+<tr>
+<td data-label="Condition">Anything else</td>
+<td data-label="state"><code>unknown</code></td>
+<td data-label="detail"><code>unrecognized process</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>That result is the pane reading (<code>pane_state</code>). An optional activity feed is then applied on top of it, and can only veto idleness or add activity, never establish readiness: background jobs above 0 make any state except <code>blocked</code> and <code>down</code> <code>working</code>, and with the feed on, an <code>idle</code> pane without a fresh count reads <code>unknown</code>. Every reader (list, sidebar, board, Home, desk rail, inbox, wait, machines, Flow) uses this combined state. The feed format is in <a href="../kovan/cli.html#activity-and-the-read-only-desk">cli.md</a>.
+Screen rules come from 22 TOML manifests compiled into the binary (<code>src/detect/manifests/</code>), adapted from Herdr v0.9.5. Each manifest has prioritized rules with <code>contains</code>, <code>regex</code> and <code>line_regex</code> matchers, <code>all</code>/<code>any</code>/<code>not</code> gates, and a screen region (whole screen, OSC title, bottom or top N lines, around the prompt marker, inside or above the prompt box). Rules are sorted by priority and the first match wins. Manifests load lazily, with limits on rules (128), gate depth (8), gates (512) and matchers (1024 total, 512 characters each).
+KOVAN's changes to the Herdr engine:</p>
+<ul>
+<li>Only bundled manifests are read. Nothing is loaded from disk or the network, and results contain a rule ID, never screen text. - Progress bar: the scan also reads tmux's OSC 9;4 state (<code>pane_pb_state</code>, <code>pane_pb_progress</code>) and gives it to the manifest's <code>osc_progress</code> rules as <code>4;3</code> (indeterminate), <code>4;1;N</code> (normal), <code>4;2;N</code> (error) or <code>4;4;N</code> (paused). It competes at each rule's own priority, like the title, and is part of the reading cache. A hidden bar is passed as no evidence, because tmux reports <code>hidden</code> for a cleared bar and for a pane that never set one. So progress can add <code>working</code> or <code>blocked</code> (Kiro, Qwen, Letta) and can never establish <code>idle</code>: the Claude and Grok idle-progress rules stay unreachable, and so does Grok's <code>4;1;-1</code>, which tmux does not store. A bar left behind by a program that stopped without clearing it keeps the pane <code>working</code> until tmux or a later OSC 9;4 sequence clears it; the bar never makes a pane <code>idle</code>, so the failure mode is a false <code>working</code>, accepted for 0.9 (merge decision 2026-12-19). - No implicit idle: Codex's catch-all title rule and Cline's default working rule return <code>unknown</code>. Rules marked <code>skip_state_update</code> (transcript viewers) return <code>unknown</code>. - A busy progress bar does not hide a dialog: for any agent, when a reading is <code>working</code> only because of the bar, the blocking dialog or transcript viewer read without the bar stands. Like the title rule below, this is checked after the manifest, so it holds whatever priority a manifest gives its progress rule. - A busy title does not hide a dialog: for Claude, Codex, Qwen, Hermes and Amp, a screen showing a blocking dialog or transcript viewer overrides a &quot;working&quot; title. - Codex is <code>idle</code> only for an untouched composer with a recognized footer, and <code>done</code> only for its &quot;Goal achieved&quot; footer. A scroll marker (<code>↓ Back to bottom</code>, <code>Earlier messages available</code>) in the last 12 lines makes it <code>blocked</code> (<code>codex_scrolled</code>), because the visible composer may be old. An <code>esc to interrupt</code> hint or a <code>• Working (… esc to interrupt)</code> timer next to the prompt, or <code>Pursuing goal (…)</code> in the live footer, makes it <code>working</code> (<code>codex_active_footer</code>, <code>codex_pursuing_goal</code>). A line that only ends in a duration, such as <code>passed (12s)</code>, is not activity: unless its final timer carries the <code>to interrupt</code> hint it reads <code>unknown</code> (<code>ambiguous_elapsed_summary</code>). An untouched composer with a recognized footer below it refines that to <code>idle</code> or <code>done</code> only when the duration line is not in the status row (the first line above the composer that is not a <code>↳</code> queued message or a separator rule), or when its label ends in a completion word (<code>finished</code>, <code>completed</code>, <code>succeeded</code>, <code>failed</code>, <code>passed</code>). Any other timer line in the status row, such as <code>• Running tests (12s)</code>, may be a live status whose hint is hidden or did not fit and stays <code>unknown</code>. The hint counts only inside a timer that ends the line (blanks and a <code> · …</code> status suffix may follow), not earlier on the line. Every line of the block the timer rule matched is read, so a finished summary above a live status does not hide it: one live timer makes the screen <code>working</code>. A matched block in which no line parses as a timer line reads <code>unknown</code> (<code>codex_unparsed_timer</code>) and, like the next case, is never refined to <code>idle</code>. Codex's own <code>• Working (12s)</code> status without the hint is never <code>idle</code>: it reads <code>unknown</code> (<code>codex_hintless_working_timer</code>) even above an untouched composer, and <code>working</code> only while the title shows Codex's spinner (<code>osc_title_working</code>) or a <code>↳</code> queued message sits between it and the composer (<code>codex_active_footer</code>). A <code>↳</code> queued message directly above the composer is never <code>idle</code>: it reads <code>working</code> (<code>codex_active_footer</code>) under a timer with the interrupt hint or under <code>Working (12s)</code>, and otherwise <code>unknown</code> (<code>codex_queued_input</code>), including under a bare duration such as <code>• Ran cargo test (12s)</code>.  - Setup requires input. An anchored Codex sign-in selector or a Claude theme chooser with its navigation footer produces <code>blocked</code>, even if a busy marker is present. A mention of login or a theme in ordinary output is insufficient.</li>
+<li>One Gemini selector is tightened so ordinary words in a draft cannot read as an approval prompt.
+Apart from Codex's &quot;Goal achieved&quot;, <code>done</code> only comes from a pane report.</li>
+</ul>
+<p>A per-process cache keeps the classification, never the screen, keyed by server, session, window, pane, pane PID and agent. An entry is reused for up to 800 ms while tmux's pane output generation and the pane title are unchanged. The cache holds at most 512 entries and is cleared when full.</p>
+<h2 id="data-and-journals">Data and journals <a class="here" href="#data-and-journals" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Two locations hold files. Nothing else is written outside tmux.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Path"><code>$XDG_STATE_HOME/kovan/</code> if that variable is an absolute path, else <code>$HOME/.local/state/kovan/</code></td>
+<td data-label="Contents"><code>handoffs.json</code> (handoff journal), <code>flow-v1.json</code> (Flow ledger) and <code>workspace-v1-*.json</code> with <code>workspace-v1-*.agents</code> (<a href="../kovan/workspace-recovery.html">layout checkpoints</a>)</td>
+</tr>
+<tr>
+<td data-label="Path"><code>$XDG_RUNTIME_DIR/kovan/</code> if absolute, else <code>$HOME/.cache/kovan/</code></td>
+<td data-label="Contents">An empty directory used as a launch lock for sidebars and sessions (4-second wait), and one <code>desk-PID</code> lock directory per tmux server with an open desk</td>
+</tr>
+</tbody>
+</table></div>
+<p>KOVAN only reads the optional activity feed (<code>KOVAN_ACTIVITY_FILE</code>, or <code>lib/kovan/activity.toml</code> under the installation prefix and the JSON file it names). It never writes either.</p>
+<p>KOVAN writes private state through synced temporary files and atomic replacement. Writers wait up to one second for the shared directory lock. Flow and handoff operations release it before terminal queries and validate the saved snapshot again before committing. Flow retries a conflicting mutation up to three times. Accept and restore persist intent first and hold a separate claim for that handoff during the tmux write. A competing operation on the same record fails immediately. After a crash, inspect history and retry the same acceptance if necessary.</p>
+<p>Records are never deleted. <code>history</code> shows every record, including after the tmux server has exited.</p>
+<h3 id="handoff-journal-format">Handoff journal format <a class="here" href="#handoff-journal-format" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>handoffs.json</code> is one JSON array of records plus a trailing newline. Fields are listed in <a href="../kovan/json-api.html#handoff-record">json-api.md</a>. Every record is validated on read: pane IDs numeric, ID <code>h</code> followed by digits, task ≤ 120 and note ≤ 1000 printable characters, session ≤ 256, stage from the four known values, and any <code>transfer</code> part re-validated. One invalid record makes the whole journal unreadable instead of silently skipping it.
+A record binds its destination to <code>target</code>: the server's <code>PID:START_TIME</code>, the session ID, the window ID and the pane's process ID. A record ID is <code>h</code> + Unix milliseconds + a 6-digit sequence number.</p>
+<h3 id="handoff-states">Handoff states <a class="here" href="#handoff-states" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; pending: handoff, or machine-receive (transfer)
+  pending --&gt; assigning: accept (intent saved first)
+  assigning --&gt; accepted: title written and read back
+  assigning --&gt; assigning: write failed or interrupted, run accept again
+  pending --&gt; cancelled: cancel
+  assigning --&gt; cancelled: cancel
+  accepted --&gt; [*]
+  cancelled --&gt; [*]
+
+  state &quot;restore ID %TO&quot; as R
+  [*] --&gt; R: copy of an accepted or restored record, parent = ID
+  R --&gt; restored: pending, assigning, then title written in the same command
+  restored --&gt; [*]
+</code></pre>
+<ul>
+<li><strong>pending</strong>: stored. The destination pane must stay the same server, session, window and process, and stay without a task.</li>
+<li><strong>assigning</strong>: the intent was saved before tmux was touched. tmux and a file cannot share a transaction, so a crash at this point is repaired by running <code>accept</code> again. If the pane already shows exactly the recorded title, the record is closed without a second write. - <strong>accepted</strong> / <strong>restored</strong>: the title was written with <code>set-option -po</code> (tmux's no-overwrite flag, which also guards concurrent accepts) and read back. A restored record has a <code>parent</code>.</li>
+<li><strong>cancelled</strong>: closed without touching a pane. Allowed from <code>pending</code> and <code>assigning</code>.</li>
+</ul>
+<p><code>inbox</code> shows <code>pending</code> and <code>assigning</code> records as <code>pending</code> items.</p>
+<h3 id="flow-ledger">Flow ledger <a class="here" href="#flow-ledger" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>flow-v1.json</code> holds <code>{workers, jobs, quiet}</code> for all projects of the user. A job's <code>events</code> array is its thread. <code>read</code> keeps a per-recipient cursor, and <code>mail</code> returns events addressed to a name above its cursor.
+Job states and who may move them (<code>origin</code> = submitter, <code>worker</code> = assigned worker, <code>reviewer</code> = anyone else except <code>system</code>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>Action (actor)</th>
+<th>To</th>
+<th>Event kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="From">—</td>
+<td data-label="Action (actor)"><code>submit</code> (origin)</td>
+<td data-label="To"><code>waiting</code></td>
+<td data-label="Event kind"><code>submitted</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>waiting</code></td>
+<td data-label="Action (actor)">dispatch during <code>submit</code>, <code>retry</code>, <code>tick</code> (system)</td>
+<td data-label="To"><code>recorded</code></td>
+<td data-label="Event kind"><code>recorded</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>recorded</code></td>
+<td data-label="Action (actor)"><code>seen</code> (worker)</td>
+<td data-label="To"><code>seen</code></td>
+<td data-label="Event kind"><code>seen</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>seen</code></td>
+<td data-label="Action (actor)"><code>accept</code> (worker)</td>
+<td data-label="To"><code>accepted</code></td>
+<td data-label="Event kind"><code>accepted</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>recorded</code>, <code>seen</code></td>
+<td data-label="Action (actor)"><code>decline</code> (worker)</td>
+<td data-label="To"><code>declined</code></td>
+<td data-label="Event kind"><code>decline</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>accepted</code></td>
+<td data-label="Action (actor)"><code>started</code> (worker)</td>
+<td data-label="To"><code>running</code></td>
+<td data-label="Event kind"><code>started</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>running</code></td>
+<td data-label="Action (actor)"><code>heartbeat</code> (worker)</td>
+<td data-label="To"><code>running</code></td>
+<td data-label="Event kind">none (lease renewed)</td>
+</tr>
+<tr>
+<td data-label="From"><code>running</code></td>
+<td data-label="Action (actor)"><code>ask</code> (worker)</td>
+<td data-label="To"><code>needs_input</code></td>
+<td data-label="Event kind"><code>question</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>needs_input</code></td>
+<td data-label="Action (actor)"><code>answer</code> (origin)</td>
+<td data-label="To"><code>running</code></td>
+<td data-label="Event kind"><code>answer</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>accepted</code>, <code>running</code></td>
+<td data-label="Action (actor)">300 s without heartbeat, at the next action or <code>tick</code></td>
+<td data-label="To"><code>uncertain</code></td>
+<td data-label="Event kind"><code>stalled</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>waiting</code>, <code>recorded</code>, <code>seen</code>, <code>accepted</code>, or <code>uncertain</code> never started</td>
+<td data-label="Action (actor)"><code>cancel</code> (origin)</td>
+<td data-label="To"><code>cancelled</code></td>
+<td data-label="Event kind"><code>cancel</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>running</code>, <code>needs_input</code>, <code>uncertain</code></td>
+<td data-label="Action (actor)"><code>cancel</code> (origin)</td>
+<td data-label="To"><code>cancelling</code></td>
+<td data-label="Event kind"><code>cancel</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>cancelling</code></td>
+<td data-label="Action (actor)"><code>stopped</code> (worker)</td>
+<td data-label="To"><code>cancelled</code></td>
+<td data-label="Event kind"><code>stopped</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>running</code>, <code>needs_input</code>, <code>uncertain</code></td>
+<td data-label="Action (actor)"><code>result</code> (worker)</td>
+<td data-label="To"><code>result</code></td>
+<td data-label="Event kind"><code>result</code>, then <code>subject</code> with <code>--subject</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>cancelling</code>, <code>cancelled</code></td>
+<td data-label="Action (actor)"><code>result</code> (worker)</td>
+<td data-label="To"><code>cancelled</code></td>
+<td data-label="Event kind"><code>late_result</code>, then <code>subject</code> with <code>--subject</code></td>
+</tr>
+<tr>
+<td data-label="From"><code>result</code></td>
+<td data-label="Action (actor)"><code>verify</code> (reviewer)</td>
+<td data-label="To"><code>verified</code></td>
+<td data-label="Event kind"><code>verified</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A worker slot is held in <code>recorded</code>, <code>seen</code>, <code>accepted</code>, <code>running</code>, <code>needs_input</code>, <code>uncertain</code> and <code>cancelling</code>. Dispatch picks, in submission order, an enabled worker of the same project and skill that is not the origin and holds no slot. Its pane must have been observed within the last 5 seconds, be idle, have no task title, and show a recognized empty Codex or Claude composer. The pane is checked a second time right before assignment.</p>
+<h2 id="refresh-model-and-latency">Refresh model and latency <a class="here" href="#refresh-model-and-latency" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Snapshots are the source of truth. Wake-ups only shorten the wait for the next snapshot.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Refresh</th>
+<th>Worst-case delay of a change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Surface">Sidebar</td>
+<td data-label="Refresh">A scan every 300 ms when quiet. A title change wakes a scan right away (bursts coalesced over 18 ms). At most 20 scans per second (50 ms floor). The watcher refreshes its window filter every 3 s.</td>
+<td data-label="Worst-case delay of a change">about 300 ms plus scan time for output-only changes, under 100 ms for title changes</td>
+</tr>
+<tr>
+<td data-label="Surface">Desk rail</td>
+<td data-label="Refresh">Every 2 s, plus right after a selection.</td>
+<td data-label="Worst-case delay of a change">2 s</td>
+</tr>
+<tr>
+<td data-label="Surface">Machine desk</td>
+<td data-label="Refresh">One thread per endpoint, every 2 s after the previous reply. The roster every 5 s.</td>
+<td data-label="Worst-case delay of a change">2 s plus the round trip, up to 7 s</td>
+</tr>
+<tr>
+<td data-label="Surface">Board</td>
+<td data-label="Refresh">1 s after the previous scan finished.</td>
+<td data-label="Worst-case delay of a change">1 s plus scan time</td>
+</tr>
+<tr>
+<td data-label="Surface">Home</td>
+<td data-label="Refresh">Every 3 s.</td>
+<td data-label="Worst-case delay of a change">3 s</td>
+</tr>
+<tr>
+<td data-label="Surface">Flow desk</td>
+<td data-label="Refresh">Every 2 s, or <strong>r</strong>.</td>
+<td data-label="Worst-case delay of a change">2 s</td>
+</tr>
+<tr>
+<td data-label="Surface"><code>flow watch</code> / <code>serve</code></td>
+<td data-label="Refresh">Once per second.</td>
+<td data-label="Worst-case delay of a change">1 s</td>
+</tr>
+<tr>
+<td data-label="Surface"><code>wait</code></td>
+<td data-label="Refresh">Every 100 ms.</td>
+<td data-label="Worst-case delay of a change">100 ms. Shorter states can be missed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fixed time limits: tmux query 3 s; endpoint exchange 7 s (SSH <code>ConnectTimeout=4</code>, <code>ServerAliveInterval=5</code>, <code>ServerAliveCountMax=2</code>); pane report validity 30 s; activity observation age 30 s; classification cache 800 ms; Flow observation age 5 s; Flow lease 300 s; launch lock 4 s.</p>
+<h2 id="security-model">Security model <a class="here" href="#security-model" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>KOVAN treats window names, pane titles, commands, labels, task titles, notes, screen text and remote replies as hostile input.</p>
+<ul>
+<li><strong>No shell.</strong> Every external program (core, <code>ssh</code>, <code>gh</code>, <code>git</code>, <code>python3</code>, <code>mesh-list</code>) is started with <code>std::process::Command</code> and an argument vector. Commands that tmux starts in a pane are passed as several argv elements, which tmux runs directly without a shell. - <strong>Option values cannot become flags.</strong> User text goes to tmux after <code>--</code> (<code>set-option -p -t TARGET -- KEY VALUE</code>). - <strong>Targets are numeric.</strong> Every pane, window and session target KOVAN builds comes from IDs checked with <code>valid_id</code> (<code>%</code>, <code>@</code>, <code>$</code> followed by digits only). A machine pin must re-encode to exactly the input. Names are never used as targets, except <code>=NAME:</code> after the name passed the session-name rule. - <strong>Text is cleaned for the terminal.</strong> tmux replaces C0 controls in every free-text field before it reaches KOVAN. Every terminal renderer drops control characters and bidirectional overrides and isolates. Inbox, fleet, machines and flow output replace control, line separator and bidirectional characters with U+FFFD. - <strong>Stored text is validated.</strong> Handoff notes, task titles, Flow text and stages must be printable, within length limits, and free of control and bidirectional-override characters. A handoff title may not end in <code>;</code> (tmux's command separator). - <strong>HTML is escaped.</strong> <code>fleet --html</code> escapes <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, uses only validated host labels and fixed state names as markup, and declares <code>Content-Security-Policy: default-src 'none'</code> (inline styles only) in a meta tag. - <strong>SSH carries no operator text on its command line.</strong> Only fixed verbs, validated server names and numeric pins appear after <code>--</code> and the host. Notes, titles and Flow arguments travel as JSON on stdin. Host and <code>program</code> values are restricted to safe characters, and SSH runs in batch mode. - <strong>Bounded input.</strong> stdin screens ≤ 1 MiB, proposals ≤ 32 KiB, Flow requests &lt; 16 KiB, endpoint replies and snapshots ≤ 4 MiB, machines file &lt; 64 KiB, groups file ≤ 256 KiB. The machines file, transfer proposals, receipts and pane pins reject unknown fields.</li>
+<li><strong>Identity before action.</strong> <code>wait</code>, <code>accept</code>, <code>transfer</code>, <code>machine-join</code> and Flow assignments recheck server PID and start time, session, window, pane and pane PID right before acting, and stop on any difference. - <strong>Private, link-free storage.</strong> See <a href="#data-and-journals">Data and journals</a>.</li>
+<li><strong>Own sockets only.</strong> <code>-S</code> takes an absolute path whose directory belongs to the caller with no group or other write access. An existing path must be a socket owned by the caller. - <strong>Activity can only veto.</strong> The feed can mark a pane busy or undecided, never ready. It must match the exact socket, be at most 30 seconds old and list each session and window once. A managed socket is opened read-only by the desk, Home and the machine desk. - <strong>No authentication between labels.</strong> Worker, origin, reviewer and machine names are routing labels inside one OS account. They do not prove separate identities.</li>
+</ul>
+<h2 id="failure-and-recovery">Failure and recovery <a class="here" href="#failure-and-recovery" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Failure">Shared or detached source server</td>
+<td data-label="Behaviour">The default desk reads pane metadata without attaching, preserving window geometry and input routing.</td>
+</tr>
+<tr>
+<td data-label="Failure">Activity feed missing, stale or for another socket</td>
+<td data-label="Behaviour">Idle panes read <code>unknown</code> (<code>activity_unavailable</code>). Flow assigns nothing to them. Panes in other states keep their reading.</td>
+</tr>
+<tr>
+<td data-label="Failure">Nobody attached to the source server</td>
+<td data-label="Behaviour"><code>kovan desk</code> shows the rail only and attaches nothing, so detached windows keep their size.</td>
+</tr>
+<tr>
+<td data-label="Failure">Pane screen cannot be captured</td>
+<td data-label="Behaviour"><code>unknown</code> with <code>snapshot unavailable</code>. <code>inbox</code> counts it as an error, so the result is never reported as complete.</td>
+</tr>
+<tr>
+<td data-label="Failure">Title watcher fails or the server lacks the feature</td>
+<td data-label="Behaviour">The watcher stops. The 300 ms polling continues.</td>
+</tr>
+<tr>
+<td data-label="Failure">Crash during <code>accept</code></td>
+<td data-label="Behaviour">The record stays <code>assigning</code>. Run <code>accept</code> again: it writes the title, or closes the record if the title is already there.</td>
+</tr>
+<tr>
+<td data-label="Failure">Journal save fails after the pane changed</td>
+<td data-label="Behaviour">Error <code>history save failed (...); inspect task before retrying</code>. Inspect the pane and <code>history</code> first.</td>
+</tr>
+<tr>
+<td data-label="Failure">Destination changed, pane closed, task present or another open handoff</td>
+<td data-label="Behaviour"><code>accept</code>, <code>restore</code> and <code>transfer</code> are refused. The record is unchanged.</td>
+</tr>
+<tr>
+<td data-label="Failure">Lost transfer receipt</td>
+<td data-label="Behaviour">Repeat with the same <code>--id</code>. Identical content returns the stored receipt.</td>
+</tr>
+<tr>
+<td data-label="Failure">Lost <code>flow --via</code> reply</td>
+<td data-label="Behaviour"><code>delivery unconfirmed</code>. <code>show ID</code> on the same coordinator, then replay the identical command, also when it shows nothing: a request can still arrive after the look. Submissions and results are idempotent; a second <code>started</code> is refused, then look again.</td>
+</tr>
+<tr>
+<td data-label="Failure">Worker goes silent</td>
+<td data-label="Behaviour">After 300 s without a heartbeat, the next <code>tick</code> (or action) moves the job to <code>uncertain</code>, posts one <code>stalled</code> event to the origin and keeps the slot. There is no automatic retry.</td>
+</tr>
+<tr>
+<td data-label="Failure">Endpoint unavailable</td>
+<td data-label="Behaviour"><code>machines</code> prints <code>online: false</code>, exits 1. The machine desk shows &quot;Connecting…&quot; until the first probe returns, then &quot;No connection&quot; if it failed, and keeps polling. It never routes a selection to another host.</td>
+</tr>
+<tr>
+<td data-label="Failure">Desk layout altered</td>
+<td data-label="Behaviour">The rail stops with <code>Unexpected desk layout</code> or <code>view changed</code> instead of switching the wrong client.</td>
+</tr>
+<tr>
+<td data-label="Failure"><code>start</code> on a name taken by a foreign session</td>
+<td data-label="Behaviour">Refused. A managed session whose panes all exited gets a new shell. A demo is repaired.</td>
+</tr>
+</tbody>
+</table></div>
+</article><div class="steps"><a class="prev" href="../kovan/json-api.html"><small>Önceki</small>JSON interfaces for automation</a><a class="next" href="../kovan/agent-state-v2.html"><small>Sonraki</small>KOVAN Agent State Engine v2</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/architecture.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#processes">Processes</a><a class="h2" href="#how-a-state-is-detected">How a state is detected</a><a class="h2" href="#data-and-journals">Data and journals</a><a class="h3" href="#handoff-journal-format">Handoff journal format</a><a class="h3" href="#handoff-states">Handoff states</a><a class="h3" href="#flow-ledger">Flow ledger</a><a class="h2" href="#refresh-model-and-latency">Refresh model and latency</a><a class="h2" href="#security-model">Security model</a><a class="h2" href="#failure-and-recovery">Failure and recovery</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

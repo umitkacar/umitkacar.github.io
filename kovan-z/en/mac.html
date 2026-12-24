@@ -22,7 +22,7 @@
 <a class="lang" href="../tr/mac.html" lang="tr" hreflang="tr">Türkçe</a>
 </header>
 <div class="all">
-<details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a></nav></details>
+<details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
 <main id="text"><article><h1 id="keep-the-server-running-on-a-mac">Keep the server running on a Mac</h1>
 <p>First time here? Begin with <a href="start.html">Start</a>. This page has the details for every day.</p>
 <p><code>kovan-app serve</code> must run on the Mac while the phone is used. This page gives the commands. Nothing here installs a login item or a background service: start it yourself, in a terminal window you keep open.</p>
@@ -32,15 +32,16 @@
 <li>Python 3.11 or newer built with OpenSSL, for example Homebrew's <code>/opt/homebrew/bin/python3</code>. macOS's <code>/usr/bin/python3</code> (3.9, LibreSSL) is refused by the launcher.</li>
 <li>Tailscale on the Mac and on the phone, signed in to the same tailnet. <code>serve</code> listens on the Mac's Tailscale address by default; use <code>--host &lt;LAN address&gt;</code> only on a network you trust.</li>
 <li>If your tailnet has access rules (ACLs or grants), they must let the phone reach the Mac on the <code>serve</code> port (8765 unless you pass <code>--port</code>). Otherwise the phone times out while the Mac sees nothing. Allow the port, or run <code>serve --host &lt;LAN address&gt;</code> with the phone on the same Wi-Fi.</li>
-<li>A clone of this repository, for example in <code>~/kovan-app</code>. There is no installed <code>kovan-app</code> command: every command below runs the launcher from the clone with its full path.</li>
+<li>The small server of this repository, with the word <code>kovan-app</code> as <a href="start.html#1-get-the-small-server">Start</a> sets it up.</li>
 <li>A LAN address can change: the router may give the Mac a new one (DHCP) after a restart or a Wi-Fi rejoin, and a phone learns the new one only from the Mac itself, over an address that still works. So name the Tailscale address as well (<code>--host lan --host &lt;Tailscale address&gt;</code>): it does not change. With a LAN address alone, give the Mac a DHCP reservation in the router, or pair again after a change.</li>
 </ul>
 <h2 id="start">Start <a class="here" href="#start" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Open a terminal window for the server and leave it open:</p>
-<pre><code class="language-sh">caffeinate -is /opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app serve -L kovan
+<pre><code class="language-sh">caffeinate -is kovan-app serve -L kovan
 </code></pre>
 <ul>
 <li><code>caffeinate -is</code> keeps the Mac from sleeping while the server runs (a sleeping Mac cannot answer the phone). Closing the window or Ctrl-C stops both.</li>
+<li>Start it from a terminal of your own and not through an agent. When an agent has started it all the same, <code>serve</code> forgets what belongs to the session of that agent, so no agent that a phone starts gets it. Your own settings and your sign-in stay.</li>
 <li><code>-L kovan</code> is the server <code>kovan start</code> used above. The phone sees exactly the server <code>serve</code> names: use the same <code>-L NAME</code> or <code>-S /absolute/path/to/socket</code> as the <code>kovan</code> commands that list your sessions. Without <code>-L</code> or <code>-S</code>, <code>serve</code> reads tmux's default server, and the phone pairs but shows no sessions.</li>
 <li>Before you pair, check that this server lists the sessions you expect: <code>kovan -L kovan inbox --all --json</code>.</li>
 <li>Add <code>--kovan /absolute/path/to/kovan</code> if <code>kovan</code> is not on <code>PATH</code>.</li>
@@ -48,14 +49,14 @@
 <li><code>serve</code> looks at its addresses every 3 seconds and never stops because of them. When the router gives the Mac another address, it follows; a phone that can also reach the Tailscale address learns the new one from there. In a strange network it opens nothing by itself, and says so. It refuses to start when the Mac has none of the addresses you named.</li>
 <li>Only one <code>serve</code> runs on a state folder; a second one is refused.</li>
 <li>If the computer's name is too long for the pairing QR (a Turkish letter takes up to six bytes in it), <code>serve</code> shortens it at a letter and says so.</li>
-<li>The first line names the address and the certificate SHA-256. Its hint says <code>kovan-app pair</code>; run it with the full launcher path as below.</li>
-<li>The certificate and the paired phones are kept in <code>$XDG_STATE_HOME/kovan-app/</code> when <code>XDG_STATE_HOME</code> is set, otherwise in <code>~/.local/state/kovan-app/</code> (0700), so a restart keeps every pairing. Every window must see the same folder: if <code>XDG_STATE_HOME</code> differs between them, pass the same <code>--state-dir DIR</code> to every command, before the subcommand (<code>... server/kovan-app --state-dir DIR serve -L kovan</code>).</li>
+<li>The first line names the address and the certificate SHA-256.</li>
+<li>The certificate and the paired phones are kept in <code>$XDG_STATE_HOME/kovan-app/</code> when <code>XDG_STATE_HOME</code> is set, otherwise in <code>~/.local/state/kovan-app/</code> (0700), so a restart keeps every pairing. Every window must see the same folder: if <code>XDG_STATE_HOME</code> differs between them, pass the same <code>--state-dir DIR</code> to every command, before the subcommand (<code>kovan-app --state-dir DIR serve -L kovan</code>).</li>
 </ul>
 <h2 id="pair-a-phone">Pair a phone <a class="here" href="#pair-a-phone" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>In a second terminal window:</p>
-<pre><code class="language-sh">/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app pair
+<pre><code class="language-sh">kovan-app pair
 </code></pre>
-<p>The QR needs a window of about 61 columns by 32 rows. If it does not fit, enlarge the window, or write it to an image with <code>pair --png FILE</code> and open that file; keep the file private and remove it after pairing.</p>
+<p>The QR needs a window of 61 columns by about 40 rows. If it does not fit, enlarge the window, or write it to an image with <code>pair --png FILE</code> and open that file; keep the file private and remove it after pairing.</p>
 <p><code>pair</code> does not check that the server answers. Keep the Start window open; if the server stopped, start it again first, then run <code>pair</code> for a new QR.</p>
 <p>Scan the QR with Hive-Z. When the phone asks, the window shows the phone's name and 6 digits: answer <code>y</code> only if the phone shows the same digits. The code is valid for 5 minutes and for one phone. Ctrl-C in that window closes the code at once, whether or not the phone has scanned it. The window ends with the ID of the phone this code paired (<code>revoke</code> takes that ID).</p>
 <h2 id="look-after-it">Look after it <a class="here" href="#look-after-it" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -69,15 +70,15 @@
 <tbody>
 <tr>
 <td data-label="Task">List paired phones</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app devices</code></td>
+<td data-label="Command"><code>kovan-app devices</code></td>
 </tr>
 <tr>
 <td data-label="Task">Unpair a phone (its next request is refused)</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app revoke DEVICE_ID</code></td>
+<td data-label="Command"><code>kovan-app revoke DEVICE_ID</code></td>
 </tr>
 <tr>
 <td data-label="Task">Allow and Deny on the phone, for Claude Code</td>
-<td data-label="Command"><code>/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app hook --print claude</code> prints a setting; add it to <code>~/.claude/settings.json</code> yourself, beside what stands there, and start a new session</td>
+<td data-label="Command"><code>kovan-app hook --print claude</code> prints a setting; add it to <code>~/.claude/settings.json</code> yourself, beside what stands there, and start a new session</td>
 </tr>
 <tr>
 <td data-label="Task">After a Mac restart</td>
@@ -110,6 +111,6 @@
 </article><div class="steps"><a class="prev" href="pairing.html"><small>Before</small>Pairing</a><a class="next" href="linux.html"><small>Next</small>On Linux</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/run-on-mac.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#once">Once</a><a class="h2" href="#start">Start</a><a class="h2" href="#pair-a-phone">Pair a phone</a><a class="h2" href="#look-after-it">Look after it</a><a class="h2" href="#optional-start-at-login">Optional: start at login</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.2</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.6</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>
