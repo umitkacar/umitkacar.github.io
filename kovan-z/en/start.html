@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Start: your agents on your iPhone · Hive-Z</title>
+<meta name="description" content="From nothing to the first bee, in ten minutes">
+<link rel="alternate" hreflang="tr" href="../tr/start.html">
+<link rel="icon" href="../look/logo.png">
+<link rel="stylesheet" href="../look/site.css">
+<script src="../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">Go to the text</a>
+<header>
+<a class="name" href="index.html"><img src="../look/logo.png" width="34" height="34" alt=""><b>Hive-Z</b></a>
+<div class="search"><input type="search" placeholder="Search the pages" aria-label="Search the pages" autocomplete="off" spellcheck="false" data-none="Nothing found." data-back=""><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../tr/start.html" lang="tr" hreflang="tr">Türkçe</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a></nav></details>
+<main id="text"><article><h1 id="start-your-agents-on-your-iphone">Start: your agents on your iPhone</h1>
+<p>About ten minutes, once. After that, opening the app is enough.</p>
+<p><strong>You need</strong></p>
+<ul>
+<li>a Mac or a Linux computer with KOVAN and Claude Code, or another agent running in KOVAN: <a href="https://github.com/umitkacar/kovan-z/blob/main/docs/from-zero.md">from zero, line by line</a>;</li>
+<li>Python 3.11 or later on that computer (on a Mac: <code>brew install python</code>);</li>
+<li>an iPhone with iOS 17 or later. The app is not in the App Store yet: <a href="develop.html#put-the-app-on-a-phone">put it on your phone</a> from a Mac with Xcode;</li>
+<li>both on the same Wi-Fi, or both on <a href="https://tailscale.com">Tailscale</a>. Tailscale also works away from home.</li>
+</ul>
+<h2 id="let-your-agent-do-the-computers-part">Let your agent do the computer's part <a class="here" href="#let-your-agent-do-the-computers-part" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Paste this into Claude Code or Codex:</p>
+<pre><code class="language-text">Set up the computer's side of Hive-Z for me. First read
+https://raw.githubusercontent.com/umitkacar/kovan-z-app/main/docs/start.md
+and do steps 1 and 2.
+
+- KOVAN has to be there first. Is it missing? Then read
+  https://raw.githubusercontent.com/umitkacar/kovan-z/main/docs/from-zero.md
+- Show me each command, and what it changes, before you run it.
+- Look at what is there already and install only what is missing.
+- I run everything with sudo myself: give me the command, then wait.
+- Change no file in ~/.claude without showing me the change first.
+- &quot;kovan-app serve&quot; has to keep running in a window of its own. Tell me
+  the line, and I start it there.
+- Leave &quot;kovan-app pair&quot; to me: it shows a code, and I compare six
+  digits and answer y. Never print or keep that code.
+- Switch no protection off: no permission mode, no firewall, no
+  keychain. If a step seems to need that, stop and tell me.
+- When a step fails, stop and show me the message.
+</code></pre>
+<h2 id="1-get-the-small-server">1. Get the small server <a class="here" href="#1-get-the-small-server" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>It runs on your computer and answers only your own phones.</p>
+<pre><code class="language-sh">git clone https://github.com/umitkacar/kovan-z-app.git ~/kovan-app
+mkdir -p ~/.local/bin
+printf '#!/bin/sh\nexec python3 &quot;$HOME/kovan-app/server/kovan-app&quot; &quot;$@&quot;\n' &gt; ~/.local/bin/kovan-app
+chmod +x ~/.local/bin/kovan-app
+</code></pre>
+<p><code>kovan-app --help</code> must answer. <code>command not found</code>? Then your terminal does not know the folder yet. Once: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>), then a new terminal window.</p>
+<h2 id="2-start-it">2. Start it <a class="here" href="#2-start-it" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan-app serve -L kovan              # with Tailscale
+kovan-app serve -L kovan --host lan   # without it: at home only
+</code></pre>
+<p>It says <code>kovan not found</code>? The KOVAN installer leaves your PATH alone. Tell your shell once where it put <code>kovan</code>, then open a new window: <code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>). Or name the program: <code>kovan-app serve -L kovan --kovan ~/.local/bin/kovan</code> (the installer printed the path at its end).</p>
+<p>Leave this window open. On a Mac, <code>caffeinate -is</code> in front keeps the computer awake: <code>caffeinate -is kovan-app serve -L kovan</code>. On an Ubuntu desktop switch Automatic Suspend off under Settings, Power. A computer that sleeps cannot answer the phone.</p>
+<p>On Ubuntu with its firewall switched on, the phone finds nothing until you let it in: <a href="troubleshooting.html#on-the-computer">one line</a>.</p>
+<h2 id="3-show-the-code">3. Show the code <a class="here" href="#3-show-the-code" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In a second window, and make it large: the code needs 61 columns and 35 rows, more than a new window has.</p>
+<pre><code class="language-sh">kovan-app pair
+</code></pre>
+<h2 id="4-scan-it">4. Scan it <a class="here" href="#4-scan-it" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Open Hive-Z on the iPhone, tap <strong>Scan pairing code</strong>, and allow the camera and the local network. Both screens show the same six digits. The computer asks whether this phone may read and type: answer <code>y</code>.</p>
+<p><strong>That is all.</strong> Your agents appear as bees. While the app is open, the queen calls when one of them needs you. Tap a bee to look into her terminal.</p>
+<p><strong>More than one computer?</strong> Pair each of them the same way, up to eight. One is open at a time: tap its name above the hive to change. What you write goes only to the computer whose name stands there. The first can also <a href="#a-second-computer-without-a-code">bring the phone to the others</a>.</p>
+<h2 id="after-a-restart-of-the-computer">After a restart of the computer <a class="here" href="#after-a-restart-of-the-computer" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Open a terminal and type the line of step 2. Paired phones stay paired. The hive is empty then: start the first agent from the phone, or type <code>kovan start</code> at the computer. An agent that ran before goes on with <code>claude --resume</code>.</p>
+<h2 id="allow-and-deny-on-the-phone">Allow and Deny on the phone <a class="here" href="#allow-and-deny-on-the-phone" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Claude Code can hand its questions to your phone. It needs one setting for that, and you add it yourself:</p>
+<pre><code class="language-sh">kovan-app hook --print claude
+</code></pre>
+<p>This prints a few lines and changes nothing. Put them into <code>~/.claude/settings.json</code> on the computer, beside what stands there. If the file has a <code>hooks</code> part already, add only the inner part, <code>PermissionRequest</code>. Sessions of Claude Code that you start after that show <strong>Allow</strong> and <strong>Deny</strong> on the phone. The question stands at the computer too, and the first answer counts.</p>
+<p>Without this setting you answer in the terminal, also from the phone.</p>
+<h2 id="speak-a-message">Speak a message <a class="here" href="#speak-a-message" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In the talk, tap the microphone beside the field and speak. The words come into the field while you speak; tap again to end, read them, and send them yourself. The phone understands them on its own, in the language of the app. It needs dictation switched on for that language: Settings of the phone, General, Keyboard. <a href="privacy.html">What becomes of your voice</a></p>
+<h2 id="pick-a-command-from-the-list">Pick a command from the list <a class="here" href="#pick-a-command-from-the-list" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In the talk, tap <code>/</code> beside the field, or type it. You see the commands that this agent knows: yours, those of the project and those of plugins. A tap puts one into the field, and you send it yourself. A command of a project came with the project, and some let the agent do things without asking you: read what it is before you send it.</p>
+<p>A command that was written a moment ago can be unknown to the agent for some seconds. Claude Code's own commands, such as <code>/compact</code>, are not in the list; type them as ever.</p>
+<h2 id="send-a-photo-or-a-file">Send a photo or a file <a class="here" href="#send-a-photo-or-a-file" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>In the talk with an agent, tap the paper clip beside the field, choose up to four photos, PDFs or text files, and write one sentence to go with them. The phone takes the place, the time and the camera out of a photo; a PDF goes as it is.</p>
+<p>A new task can take files along in the same way.</p>
+<p>The agent reads what you send. Send only files whose origin you know: a PDF, and even a picture that somebody sent you, can hold written orders for the agent. <a href="privacy.html">What stays on your computer</a></p>
+<h2 id="get-a-file-from-your-agent">Get a file from your agent <a class="here" href="#get-a-file-from-your-agent" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>An agent can put a PDF, a picture or a text file into its talk on your phone. Teach it once: run <code>kovan-app give --print claude</code> on the computer and add the lines that it prints to <code>~/.claude/CLAUDE.md</code>. A new session of Claude Code knows it then.</p>
+<p>After that, ask in the talk: &quot;Make a PDF of it and give it to me on the phone.&quot; The file comes as a card. A tap loads and shows it, and you choose whether to save or share it. The computer keeps its copy for seven days at most. <a href="privacy.html">What stays where</a></p>
+<h2 id="see-what-has-changed">See what has changed <a class="here" href="#see-what-has-changed" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>On the page of an agent, open the menu at the top and tap <strong>Changes in this folder</strong>. You see which files differ from the last commit in Git, and a tap shows the lines of one. You only read here: nothing is staged, taken back or committed from the phone.</p>
+<p>Three things to know. Git knows what has changed and not who did it, so not every change must be from this agent. What the agent has committed already is not in the list. And files that often hold a secret, such as <code>.env</code>, are named without their lines: look at them at the computer. This works for Claude Code in a folder that is kept with Git.</p>
+<h2 id="at-home-and-outside">At home and outside <a class="here" href="#at-home-and-outside" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>At home the phone talks to your computer directly, over your Wi-Fi. Outside it goes through <a href="https://tailscale.com">Tailscale</a>, your own private network: keep it on, on the phone and on the computer. Hive-Z changes from one to the other by itself, and you pair only once. For both ways, start the server with both addresses; <code>tailscale ip -4</code> shows the second one:</p>
+<pre><code class="language-sh">kovan-app serve -L kovan --host lan --host 100.64.0.10
+</code></pre>
+<p>You need no SSH, and there is no server of ours in between. The connection is encrypted from the phone to your computer on both ways. Tailscale helps the two find each other; when no direct way exists, its servers pass on data that they cannot read.</p>
+<h2 id="a-second-computer-without-a-code">A second computer without a code <a class="here" href="#a-second-computer-without-a-code" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The computer that your phone is paired with can bring the phone to another one of yours. You need not go there to scan a code.</p>
+<p>Three things have to be there first:</p>
+<ul>
+<li><code>kovan-app serve</code> runs on both computers, and the phone can reach both: in the same Wi-Fi, or over Tailscale.</li>
+<li>The first computer enters the second one by SSH without a password, with the account that runs <code>kovan-app</code> there. Try it on the first: <code>ssh -o BatchMode=yes studio true</code> must end without a word. In place of <code>studio</code> stands your own name from <code>~/.ssh/config</code>, or <code>you@192.168.0.20</code>.</li>
+<li>A file on the first computer names the second one. Have you made one for <code>kovan machines</code> already? Then use that. If not:</li>
+</ul>
+<pre><code class="language-sh">mkdir -p ~/.config/kovan-app
+cat &gt;&gt; ~/.config/kovan-app/machines.toml &lt;&lt;'END'
+
+[[machine]]
+name = &quot;studio&quot;
+ssh = &quot;studio&quot;
+input = true
+END
+chmod 600 ~/.config/kovan-app/machines.toml
+</code></pre>
+<p><code>name</code> is what the phone shows, <code>ssh</code> is what you type behind <code>ssh</code>. <code>input = true</code> says that you want to type there. Without it a computer is only there to be watched, and the phone is not offered it.</p>
+<p>For one more computer change both names and run these lines again: it is added below, and what stands there stays. A name may stand there only once.</p>
+<p>Now start the server of the first computer with this file. Add what you use in step 2, such as <code>--host lan</code>:</p>
+<pre><code class="language-sh">kovan-app serve -L kovan --machines ~/.config/kovan-app/machines.toml
+</code></pre>
+<p><strong>On the phone</strong> tap the name above the hive. Under &quot;Known to&quot; and the name of the first computer stands the other one. Tap it, then <strong>Add studio</strong>, and show your face or type the passcode of the phone. Nobody has to answer <code>y</code> at the second computer.</p>
+<p><strong>What you trust:</strong> the phone takes the second computer for yours because the first one says so. If you are not sure of the first, scan the code at the second one instead.</p>
+<p><strong>Take it back</strong>, on the second computer:</p>
+<pre><code class="language-sh">kovan-app devices                       # each phone, with its ID and who has brought it
+kovan-app revoke DEVICE_ID              # this one is out at once
+kovan-app revoke --introduced-by NAME   # or all that this computer has brought
+kovan-app introductions off             # and nobody brings one any more
+</code></pre>
+<p>A phone that you take off the first computer stays on the second until you take it off there too; <code>revoke</code> on the first tells you where. And <code>introductions off</code> is no wall: whoever can enter that computer by SSH can switch it on again.</p>
+<h2 id="take-it-off-again">Take it off again <a class="here" href="#take-it-off-again" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>On the phone: Settings, <strong>Unpair this phone</strong>.</li>
+<li>Did you add the setting for Allow and Deny? Take the <code>PermissionRequest</code> part with <code>kovan-app</code> out of <code>~/.claude/settings.json</code> first, or Claude Code calls a program that is gone.</li>
+<li>Close the window with <code>kovan-app serve</code>.</li>
+<li>Delete the folder <code>~/kovan-app</code> and the file <code>~/.local/bin/kovan-app</code>. The pairings, tasks and files stand in <code>~/.local/state/kovan-app</code>: delete that folder, too.</li>
+</ol>
+<p>Something else happened? <a href="troubleshooting.html">Troubleshooting</a> has the answer for each message.</p>
+<p>Later: keep the server running <a href="mac.html">on a Mac</a> or <a href="linux.html">on Linux</a> · <a href="pairing.html">how pairing protects you</a> · <a href="privacy.html">privacy</a></p>
+</article><div class="steps"><a class="next" href="pairing.html"><small>Next</small>Pairing</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/start.md">The text of this page on GitHub</a></p></main>
+<aside aria-label="On this page"><b>On this page</b><a class="h2" href="#let-your-agent-do-the-computers-part">Let your agent do the computer&#x27;s part</a><a class="h2" href="#1-get-the-small-server">1. Get the small server</a><a class="h2" href="#2-start-it">2. Start it</a><a class="h2" href="#3-show-the-code">3. Show the code</a><a class="h2" href="#4-scan-it">4. Scan it</a><a class="h2" href="#after-a-restart-of-the-computer">After a restart of the computer</a><a class="h2" href="#allow-and-deny-on-the-phone">Allow and Deny on the phone</a><a class="h2" href="#speak-a-message">Speak a message</a><a class="h2" href="#pick-a-command-from-the-list">Pick a command from the list</a><a class="h2" href="#send-a-photo-or-a-file">Send a photo or a file</a><a class="h2" href="#get-a-file-from-your-agent">Get a file from your agent</a><a class="h2" href="#see-what-has-changed">See what has changed</a><a class="h2" href="#at-home-and-outside">At home and outside</a><a class="h2" href="#a-second-computer-without-a-code">A second computer without a code</a><a class="h2" href="#take-it-off-again">Take it off again</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.2</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+</body>
+</html>

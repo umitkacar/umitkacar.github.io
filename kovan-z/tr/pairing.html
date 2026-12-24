@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Pairing a phone with your computer · Kovan-Z</title>
+<meta name="description" content="Telefonunuz ile bilgisayarınız birbirini nasıl tanır">
+<link rel="alternate" hreflang="en" href="../en/pairing.html">
+<link rel="icon" href="../look/logo.png">
+<link rel="stylesheet" href="../look/site.css">
+<script src="../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="index.html"><img src="../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back=""><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../en/pairing.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><h1 id="pairing-a-phone-with-your-computer">Pairing a phone with your computer</h1>
+<p>In a hurry? <a href="start.html">Start</a> has the four steps, <a href="troubleshooting.html">Troubleshooting</a> every message. This page explains how pairing works.</p>
+<p>Hive-Z, the phone app for KOVAN (Kovan-Z in Turkish), shows your KOVAN sessions, inbox and live terminals on an iPhone, and types into them when you allow it. Pairing takes about a minute and is done once per phone. A phone that was paired before typing came only watches: pair it once more to type.</p>
+<h2 id="before-you-start">Before you start <a class="here" href="#before-you-start" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>KOVAN is installed and has a session running on the computer, for example <code>kovan start --detach main</code>, which uses KOVAN's server named <code>kovan</code>.</li>
+<li>A clone of this repository, for example in <code>~/kovan-app</code>. The commands below run its launcher with the full path; there is no installed <code>kovan-app</code> command.</li>
+<li>Python 3.11 or later, built with OpenSSL (for example from Homebrew). macOS <code>/usr/bin/python3</code> is not enough, and the launcher says so.</li>
+<li>Best: the computer and the phone are both on your Tailscale network. Without Tailscale, both must be on the same private network, and you start the server with <code>--host</code> and the computer's LAN address.</li>
+</ul>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>
+<p><strong>On the computer, start the server</strong> and leave it running:</p>
+<pre><code class="language-sh">/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app serve -L kovan
+</code></pre>
+<p>It prints the address it serves and the certificate's SHA-256 fingerprint. <code>-L NAME</code> or <code>-S PATH</code> chooses which KOVAN server the phone may read; use the one that lists your sessions (<code>kovan -L kovan inbox --all --json</code> shows them). Without <code>-L</code> or <code>-S</code> the server reads tmux's default server, and the phone pairs but shows no sessions.</p>
+</li>
+<li>
+<p><strong>In a second terminal, show a pairing code:</strong></p>
+<pre><code class="language-sh">/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app pair
+</code></pre>
+<p>A QR code appears. It is valid once, for 5 minutes. It needs a window of about 61 by 32 characters; if it does not fit, enlarge the window or use <code>pair --png FILE</code> and open the image (keep it private). <code>pair</code> does not check that the server answers: the window from step 1 must still be open.</p>
+</li>
+<li>
+<p><strong>On the phone, open Hive-Z, tap Scan pairing code and scan the QR code.</strong> (A pairing link pasted into the app's text field works too.) The phone shows whose code it is, with the name and the address; tap <strong>Pair</strong>. Then it shows a 6-digit code, and the computer shows:</p>
+<pre><code>A phone asks to pair: &quot;&lt;phone name&gt;&quot;. Check that the phone shows 123 456.
+Allow &quot;&lt;phone name&gt;&quot; to read and type? [y/N]
+</code></pre>
+<p>If the digits on both screens match and the name is your phone, answer <code>y</code>. The app opens your sessions.</p>
+</li>
+</ol>
+<p>Nobody can pair by a QR code without that answer at the computer, and the matching digits show it is your phone that asks. A photo of the QR code alone is not enough.</p>
+<h2 id="when-another-computer-brings-the-phone">When another computer brings the phone <a class="here" href="#when-another-computer-brings-the-phone" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A computer that your phone is paired with can bring it to a second one: <a href="start.html#i̇kinci-bilgisayar-kod-okutmadan">how to do it</a>. Nobody answers <code>y</code> there. In its place stands that the first computer can run any command on the second already, since it enters it by SSH with your account, that you have written its name into a file, and that the phone asks for your face or passcode.</p>
+<p>The second computer gives out a code of its own for that, which works once, for 90 seconds, and only for a phone with a key. The phone then pairs with it directly and keeps its certificate, as always. It shows the beginning of the certificate's fingerprint, and <code>kovan-app devices</code> on the second computer shows the same signs: a help and no proof.</p>
+<p>What nothing stops: a first computer in wrong hands can name a computer of its own as the second. Whoever cannot be sure of the first scans the QR code.</p>
+<h2 id="managing-phones">Managing phones <a class="here" href="#managing-phones" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app devices            # paired phones: id, name, when paired, last seen
+/opt/homebrew/bin/python3 ~/kovan-app/server/kovan-app revoke DEVICE_ID   # that phone loses access at once
+</code></pre>
+<p>On the phone, Settings, then Unpair, forgets the computer and deletes what the phone needs to reach it.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong <a class="here" href="#when-something-goes-wrong" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Why</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="You see"><code>no Tailscale address found</code></td>
+<td data-label="Why">Tailscale is off on the computer.</td>
+<td data-label="Do">Start Tailscale, or add <code>--host lan</code> for your own network.</td>
+</tr>
+<tr>
+<td data-label="You see"><code>only a private IPv4 address ... is allowed</code></td>
+<td data-label="Why"><code>--host</code> named a public or wildcard address.</td>
+<td data-label="Do">Use the Tailscale or LAN address.</td>
+</tr>
+<tr>
+<td data-label="You see">The app says the code expired or was refused</td>
+<td data-label="Why">More than 5 minutes passed, someone answered <code>N</code>, or the code was already used.</td>
+<td data-label="Do">Run <code>pair</code> again.</td>
+</tr>
+<tr>
+<td data-label="You see">Paired, but no sessions</td>
+<td data-label="Why"><code>serve</code> reads another KOVAN server than your sessions.</td>
+<td data-label="Do">Restart <code>serve</code> with the <code>-L</code>/<code>-S</code> that lists them.</td>
+</tr>
+<tr>
+<td data-label="You see">The phone waits and never connects</td>
+<td data-label="Why"><code>serve</code> is not running; <code>pair</code> showed the address it saved last time.</td>
+<td data-label="Do">Start <code>serve</code>, then run <code>pair</code> again.</td>
+</tr>
+<tr>
+<td data-label="You see">&quot;Computer unreachable&quot; in the app</td>
+<td data-label="Why">The server stopped, the computer sleeps, or the phone left the network.</td>
+<td data-label="Do">Start <code>serve</code> again, or reconnect Tailscale. The app keeps the last data on screen under a banner with the time (phone clock) of the last good reading.</td>
+</tr>
+<tr>
+<td data-label="You see">The app refuses the computer's certificate</td>
+<td data-label="Why">The server's certificate was made again (its state folder was removed).</td>
+<td data-label="Do">Unpair on the phone and pair again. The app never accepts a changed certificate on its own.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-is-kept-where">What is kept where <a class="here" href="#what-is-kept-where" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>The computer</strong> keeps its certificate key and a list of paired phones in its state folder (mode 0700). For each phone it stores only a hash of the token.</li>
+<li><strong>The phone</strong> keeps its token in the iOS Keychain (readable only while unlocked, this device only, never synced). Screen data stays in memory only, and the app blurs its screen in the app switcher. One exception: the Flow screen remembers the last chosen project name in the app's preferences; unpairing does not clear it.</li>
+</ul>
+<p>The API behind the app is described in <a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/contract.md">contract.md</a>.</p>
+</article><div class="steps"><a class="prev" href="start.html"><small>Önceki</small>Başlangıç</a><a class="next" href="mac.html"><small>Sonraki</small>Mac&#x27;te</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/pairing.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#before-you-start">Before you start</a><a class="h2" href="#steps">Steps</a><a class="h2" href="#when-another-computer-brings-the-phone">When another computer brings the phone</a><a class="h2" href="#managing-phones">Managing phones</a><a class="h2" href="#when-something-goes-wrong">When something goes wrong</a><a class="h2" href="#what-is-kept-where">What is kept where</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.2</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

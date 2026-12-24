@@ -1,0 +1,41 @@
+// try.mjs BASE : what a person does on the pages, done in a browser without a window: search, copy, the map, a phone's menu.
+import { spawn } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+const base = process.argv[2], both = process.argv.includes("both");
+const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0", `--user-data-dir=${mkdtempSync(tmpdir() + "/try-")}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const door = await new Promise((ok) => { let t = ""; chrome.stderr.on("data", (d) => { t += d; const m = t.match(/ws:\/\/\S+/); if (m) ok(m[0]); }); });
+const port = new URL(door).port, page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === "page");
+const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok) => (ws.onopen = ok));
+let n = 0; const wait = new Map(), said = [];
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { wait.get(d.id)?.(d); wait.delete(d.id); } else if (d.method === "Log.entryAdded" || d.method === "Runtime.exceptionThrown") said.push(JSON.stringify(d.params).slice(0, 220)); };
+const call = (method, params = {}) => new Promise((ok) => { wait.set(++n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+const run = async (expression) => { const r = await call("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const go = async (p) => { await call("Page.navigate", { url: base + p }); for (let i = 0; i < 80; i++) { await sleep(100); if (await run(`document.readyState === "complete" && location.href.startsWith(${JSON.stringify(base + p)})`).catch(() => false)) return; } throw new Error("does not open: " + p); };
+const until = async (what) => { for (let i = 0; i < 60; i++) { if (await run(what)) return true; await sleep(100); } return false; };
+const search = async (words) => { await run(`(() => { const f = document.querySelector(".search input"); f.focus(); f.value = ${JSON.stringify(words)}; f.dispatchEvent(new Event("input", { bubbles: true })); })()`); await until(`!document.querySelector(".found").hidden`); return run(`[...document.querySelectorAll(".found a")].map((a) => a.getAttribute("href") + " | " + a.querySelector("b").textContent)`); };
+let bad = 0; const want = (name, ok, more = "") => { console.log(ok ? "GOOD " : "BAD  ", name, more); if (!ok) bad++; };
+await call("Page.enable"); await call("Runtime.enable"); await call("Log.enable");
+await call("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+await call("Browser.grantPermissions", { origin: new URL(base).origin, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+await go("tr/start.html");
+let hits = await search("izin ver"); want("search in Turkish, small letters", hits.some((h) => h.includes("İzin ver")), hits[0]);
+hits = await search("ESLESTIRME"); want("search without Turkish letters", hits.length > 0, hits[0]);
+hits = await search("zzzz"); want("nothing found is said", hits.length === 0 && await run(`document.querySelector(".found p")?.textContent.length > 5`));
+hits = await search("tailscale"); await run(`document.querySelector(".found a").click()`); await sleep(700); want("a hit opens its page", await run(`location.pathname.includes("/tr/") && !!document.querySelector("article h1")`), await run("location.pathname + location.hash"));
+await go("tr/start.html"); await call("Page.bringToFront");
+await run(`document.querySelectorAll(".copy")[1].click()`); await sleep(400);
+want("copy", await run(`navigator.clipboard.readText().then((t) => t.startsWith("git clone") && !t.endsWith("\\n"))`).catch(() => false), await run(`document.querySelectorAll(".copy")[1].textContent`));
+want("the link to the other language", await run(`document.querySelector(".lang").href.endsWith("/en/start.html")`));
+await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 667, deviceScaleFactor: 2, mobile: true }); await go("tr/troubleshooting.html");
+want("a phone: the menu is folded", await run(`!document.querySelector(".menu").open`)); want("a phone: nothing stands out to the side", await run(`document.documentElement.scrollWidth <= innerWidth`), await run("document.documentElement.scrollWidth + '/' + innerWidth"));
+if (both) {
+  await call("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }); await go("tr/kovan/map.html");
+  const all = await run(`document.querySelectorAll(".near > li:not([hidden])").length`);
+  await run(`document.querySelector('.map g').dispatchEvent(new MouseEvent("click", { bubbles: true }))`);
+  want("the map: a touch leaves one card", await run(`document.querySelectorAll(".near > li:not([hidden])").length`) === 1 && all > 1, "of " + all); want("the map: the rest goes pale", await run(`document.querySelectorAll(".map g.off").length > 0`));
+  await run(`document.querySelector(".map button").click()`); want("the map: all come back", await run(`document.querySelectorAll(".near > li:not([hidden])").length`) === all);
+  hits = await search("checkpoint"); want("search over both books", hits.some((h) => h.startsWith("../kovan/")), hits[0]);
+}
+want("no word of complaint from the browser", said.length === 0, said.slice(0, 2).join(" ")); chrome.kill(); process.exit(bad ? 1 : 0);

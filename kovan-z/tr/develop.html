@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Build and change the app · Kovan-Z</title>
+<meta name="description" content="Uygulama, kaynağından kendi telefonunuza">
+<link rel="alternate" hreflang="en" href="../en/develop.html">
+<link rel="icon" href="../look/logo.png">
+<link rel="stylesheet" href="../look/site.css">
+<script src="../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="index.html"><img src="../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back=""><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../en/develop.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><h1 id="build-and-change-the-app">Build and change the app</h1>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Folder"><code>server/</code></td>
+<td data-label="What"><code>kovan-app serve</code> and <code>kovan-app pair</code>: a small HTTPS server on the computer where KOVAN runs. Python 3.11 or later, no packages to install. It runs KOVAN and its terminal core with fixed arguments and serves the answers to paired phones.</td>
+</tr>
+<tr>
+<td data-label="Folder"><code>ios/KovanApp/</code></td>
+<td data-label="What">The SwiftUI app. An Xcode synchronized folder: files added there are built without editing the project.</td>
+</tr>
+<tr>
+<td data-label="Folder"><code>ios/KovanKit/</code></td>
+<td data-label="What">Data, pairing and rules, without a screen. Its tests run on a Mac.</td>
+</tr>
+<tr>
+<td data-label="Folder"><code>ios/KovanTerminal/</code></td>
+<td data-label="What">The live terminal. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/ios/KovanTerminal/README.md">Its own page</a></td>
+</tr>
+<tr>
+<td data-label="Folder"><code>android/</code></td>
+<td data-label="What">The Android app, today with the sample hive only. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/android/README.md">Its own page</a></td>
+</tr>
+<tr>
+<td data-label="Folder"><code>tests/</code></td>
+<td data-label="What">Tests of the server against a real KOVAN, of the texts in both languages, and of these pages.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="put-the-app-on-a-phone">Put the app on a phone <a class="here" href="#put-the-app-on-a-phone" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>You need a Mac with Xcode, an iPhone on a cable (paired, Developer Mode on) and your Apple team ID (10 characters, Xcode &gt; Settings &gt; Accounts).</p>
+<pre><code class="language-sh">KOVAN_IOS_TEAM=&quot;ABCDE12345&quot; scripts/install-ios.sh --launch
+</code></pre>
+<p>The script builds the app, signs it with your Apple Development identity and installs it. With more than one phone, add <code>--device</code> and a UDID from <code>xcrun devicectl list devices</code>. The repository carries no team.</p>
+<h2 id="test">Test <a class="here" href="#test" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">(cd ios/KovanKit &amp;&amp; swift test)
+(cd android &amp;&amp; ./gradlew testDebugUnitTest lintDebug)
+KOVAN_BIN=/absolute/path/to/kovan python3 -m unittest discover -s tests -t .
+</code></pre>
+<p>Tests that need KOVAN or Xcode are skipped by name where there is none.</p>
+<h2 id="change">Change <a class="here" href="#change" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Project settings live in <code>ios/project.yml</code>. After a change run <code>xcodegen generate --spec ios/project.yml</code> and commit the project too.</li>
+<li>A new text needs an English and a Turkish entry in <code>ios/KovanApp/Localizable.xcstrings</code>; a test fails without them.</li>
+<li>A new message for a person belongs in <a href="troubleshooting.html">troubleshooting</a>, in both languages.</li>
+</ul>
+</article><div class="steps"><a class="prev" href="privacy.html"><small>Önceki</small>Gizlilik</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/develop.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#put-the-app-on-a-phone">Put the app on a phone</a><a class="h2" href="#test">Test</a><a class="h2" href="#change">Change</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.2</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>

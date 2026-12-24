@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Sorun giderme · Kovan-Z</title>
+<meta name="description" content="Gördüğünüz iletiyi bulun, yanındakini yapın">
+<link rel="alternate" hreflang="en" href="../en/troubleshooting.html">
+<link rel="icon" href="../look/logo.png">
+<link rel="stylesheet" href="../look/site.css">
+<script src="../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="index.html"><img src="../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back=""><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../en/troubleshooting.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a></nav></details>
+<main id="text"><article><h1 id="sorun-giderme">Sorun giderme</h1>
+<p>Gördüğünüz iletiyi bulun, yanında yazanı yapın.</p>
+<p><strong>Önce üç hızlı kontrol.</strong> Çoğu sorunu çözer.</p>
+<ol>
+<li>Bilgisayar açık ve uyanık mı, <code>kovan-app serve</code> penceresi hâlâ duruyor mu?</li>
+<li>Telefon ve bilgisayar aynı Wi-Fi ağında mı ya da ikisinde de Tailscale açık mı?</li>
+<li>Yeniden okumak için kovanı aşağı çekip bırakın.</li>
+</ol>
+<h2 id="telefonda">Telefonda <a class="here" href="#telefonda" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Gördüğünüz</th>
+<th>Anlamı</th>
+<th>Yapmanız gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Gördüğünüz"><code>Bilgisayara ulaşılamıyor</code></td>
+<td data-label="Anlamı">Sunucu penceresi kapalı, bilgisayar uykuda ya da telefon ağdan çıkmış. Ekranda son okuma, saatiyle birlikte durur.</td>
+<td data-label="Yapmanız gereken">Yukarıdaki üç kontrol. Uygulama kendisi de yeniden dener.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Bilgisayar yanıt vermedi ya da bu koddaki bilgisayar değil.</code></td>
+<td data-label="Anlamı">Sunucu çalışmıyor ya da kod başka bir başlatmadan kalmış.</td>
+<td data-label="Yapmanız gereken">Sunucu penceresine bakın, <code>kovan-app pair</code> komutunu yeniden çalıştırıp yeni kodu okutun.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Eşleştirilmedi: bilgisayar reddetti, kodun süresi doldu ya da kodu başka bir telefon kullandı.</code></td>
+<td data-label="Anlamı">Kod bir kez ve 5 dakika geçerlidir.</td>
+<td data-label="Yapmanız gereken"><code>kovan-app pair</code> komutunu yeniden çalıştırın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Yerel ağ iznini verin, eşleştirme sürecek</code></td>
+<td data-label="Anlamı">iOS, uygulamanın bilgisayarınızla konuşup konuşamayacağını soruyor.</td>
+<td data-label="Yapmanız gereken">İzin verin. Hayır dediyseniz: Ayarlar, Gizlilik ve Güvenlik, Yerel Ağ bölümünde uygulamayı açın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Bu bilgisayarda KOVAN oturumu yok.</code></td>
+<td data-label="Anlamı">Sunucu, ajanlarınızın kullandığından başka bir KOVAN'ı okuyor.</td>
+<td data-label="Yapmanız gereken">Oturumlarınızın kullandığı adla başlatın; çoğu zaman <code>kovan-app serve -L kovan</code>. <code>kovan -L kovan inbox --all --json</code> onları göstermeli.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Canlı terminal için bilgisayarda daha yeni bir KOVAN gerekiyor.</code></td>
+<td data-label="Anlamı">Bilgisayardaki KOVAN ya da sunucu uygulamadan eski.</td>
+<td data-label="Yapmanız gereken">KOVAN'ı güncelleyin, <code>git -C ~/kovan-app pull</code> çalıştırın, sunucuyu yeniden başlatın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Yalnız izleme. Bilgisayardaki penceresinde birden çok panel var.</code></td>
+<td data-label="Anlamı">Bölünmüş pencerede bir tuş yanlış ajana gidebilir.</td>
+<td data-label="Yapmanız gereken">Ajana kendi penceresini verin ya da bilgisayarda yazın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Yanıtınızı bekliyor.</code> yazıyor, İzin ver ve Reddet yok</td>
+<td data-label="Anlamı">Claude Code sorularını henüz iletmiyor ya da bu oturum ayardan önce başlamış.</td>
+<td data-label="Yapmanız gereken"><a href="start.html#telefonda-i̇zin-ver-ve-reddet">Ayarı ekleyin</a> ve yeni bir oturum başlatın. O zamana dek terminalde yanıtlayın. Öteki ajanlarda bu düğmeler henüz yok.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Bu soru yalnız terminalde yanıtlanabilir.</code></td>
+<td data-label="Anlamı">Evet ya da hayır denecek bir soru değil: size bir plan gösteriyor ya da seçim soruyor.</td>
+<td data-label="Yapmanız gereken">Dokunup terminali açın, orada yanıtlayın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Telefonun klavye ayarlarında bu dil için dikteyi açın, sonra yeniden deneyin.</code></td>
+<td data-label="Anlamı">Telefon konuşmayı yazıya kendisi çevirir; bunun için o dilin telefonda olması gerekir.</td>
+<td data-label="Yapmanız gereken">Telefonun Ayarlar'ında Genel, Klavye: dikteyi açın ve dili seçin. Wi-Fi'da biraz bekleyip yeniden deneyin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Bu telefon bu dili kendi başına yazıya çeviremiyor; bu yüzden dinlemiyor.</code></td>
+<td data-label="Anlamı">Telefonunuzda ya da iOS sürümünde bu dil yok. Uygulama sesinizi başka bir yere göndermez.</td>
+<td data-label="Yapmanız gereken">Yazın ya da klavyenin kendi mikrofon tuşunu kullanın; onda Apple'ın kuralları geçerlidir.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>Aralarında SSH'nin parolasız çalışıp çalışmadığına bakın.</code></td>
+<td data-label="Anlamı">Birinci bilgisayar ikincisine giremedi ya da SSH bir şey sormak istedi.</td>
+<td data-label="Yapmanız gereken">Birinci bilgisayarda, dosyanızdaki adla <code>ssh -o BatchMode=yes studio true</code> yazın. Hiçbir şey yazmadan bitmeli. Ötekini henüz tanımıyorsa bir kez elle girin. Parolalı bir anahtar için sunucunun da tanıdığı bir SSH agent gerekir.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>ya da eski bir sürüm. Orada başlatın, sonra yeniden deneyin.</code></td>
+<td data-label="Anlamı">İkinci bilgisayarda bu hesapla <code>kovan-app serve</code> çalışmıyor ya da sürümü bunu henüz yapamıyor.</td>
+<td data-label="Yapmanız gereken">Orada başlatın. Yeni sürüm için orada <code>git -C ~/kovan-app pull</code> çalıştırın, sonra yeniden başlatın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>üzerinde bu yol kapatılmış. Bunun yerine kodunu okutun.</code></td>
+<td data-label="Anlamı">Orada <code>kovan-app introductions off</code> yazılmış.</td>
+<td data-label="Yapmanız gereken">Kodunu okutun ya da orada <code>kovan-app introductions on</code> yazın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz">Birinci bilgisayar ötekinin adını &quot;artık tanımıyor&quot;</td>
+<td data-label="Anlamı">Adı dosyadan çıkmış ya da <code>input = true</code> eksik.</td>
+<td data-label="Yapmanız gereken"><code>--machines</code> ile verdiğiniz dosyaya bakın, sonra kovanı aşağı çekin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz">Harfler küçük ya da satırlar kesik</td>
+<td data-label="Anlamı">Bilgisayardaki pencere telefondan geniş.</td>
+<td data-label="Yapmanız gereken">İki parmağınızla yakınlaştırın, sürükleyin ya da telefonu yan çevirin.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bilgisayarda">Bilgisayarda <a class="here" href="#bilgisayarda" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Gördüğünüz</th>
+<th>Anlamı</th>
+<th>Yapmanız gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Gördüğünüz"><code>command not found: kovan-app</code></td>
+<td data-label="Anlamı">Bu pencere kısa adı henüz bilmiyor.</td>
+<td data-label="Yapmanız gereken">Yeni bir terminal penceresi açın ya da <a href="start.html#1-küçük-sunucuyu-indirin">1. adımı</a> yineleyin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>kovan not found: pass --kovan /absolute/path/to/kovan</code></td>
+<td data-label="Anlamı">KOVAN'ın kurulumu PATH'inize dokunmaz; sunucu programı bulamıyor.</td>
+<td data-label="Yapmanız gereken"><code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (Ubuntu'da <code>~/.bashrc</code>), sonra yeni bir pencere. Ya da kurulumun yazdığı yolu <code>--kovan</code> ile verin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz">Telefonda <code>Bilgisayara ulaşılamıyor</code> yazıyor, sunucu çalışıyor ve Ubuntu'da <code>sudo ufw status</code> <code>active</code> diyor</td>
+<td data-label="Anlamı">Ubuntu'nun güvenlik duvarı hiçbir telefonu içeri almaz. Bilgisayarın kendisinde <code>curl</code> yine de çalışır.</td>
+<td data-label="Yapmanız gereken"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>; <code>192.168.0.0/24</code> yerine kendi ağınızı yazın (<code>ip -4 addr</code> çıktısında <code>inet</code> yanında yazar; <code>127.0.0.1</code> satırı değil). Geri almak için: <code>sudo ufw delete</code> ve aynı satırın devamı.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>needs Python 3.11+ built with OpenSSL</code></td>
+<td data-label="Anlamı">Bu, macOS ile gelen eski Python.</td>
+<td data-label="Yapmanız gereken"><code>brew install python</code>, sonra yeni bir terminal penceresi.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>no Tailscale address found</code></td>
+<td data-label="Anlamı">Tailscale kapalı.</td>
+<td data-label="Yapmanız gereken">Tailscale'i açın ya da kendi ağınız için <code>--host lan</code> ekleyin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>this window is too small for the code</code></td>
+<td data-label="Anlamı">Yeni açılan terminal penceresi çoğu zaman kod için kısa kalır; kamera yarım kodu okuyamaz.</td>
+<td data-label="Yapmanız gereken">Pencereyi büyütün, kod kendiliğinden çıkar. Ya da <code>kovan-app pair --png kod.png</code> yazıp resmi açın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>no server is running</code></td>
+<td data-label="Anlamı"><code>kovan-app serve</code> kapanmış.</td>
+<td data-label="Yapmanız gereken">Başka bir pencerede <code>kovan-app serve</code> başlatın, açık bırakın ve <code>kovan-app pair</code> komutunu yeniden çalıştırın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>only a private IPv4 address</code></td>
+<td data-label="Anlamı"><code>--host</code> ile verilen adrese bütün internet ulaşabilir.</td>
+<td data-label="Yapmanız gereken">Kendi ağınızdaki adresi yazın, örneğin <code>192.168.0.20</code>.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>is no address of this computer for the moment</code></td>
+<td data-label="Anlamı">Bilgisayar o ağdan çıkmış ya da Tailscale kapalı.</td>
+<td data-label="Yapmanız gereken">Bir şey yapmayın. Adres geri gelince kendiliğinden açılır. Eşleşmiş telefonlar eşleşmiş kalır. Bilgisayarın adresi kalıcı olarak değiştiyse ve Tailscale yoksa bir kez daha eşleştirin.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>runs already with this state folder</code></td>
+<td data-label="Anlamı"><code>serve</code> başka bir pencerede çalışıyor.</td>
+<td data-label="Yapmanız gereken">O pencereyi kullanın ya da orada Ctrl-C ile durdurun.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>names no computer that can be introduced</code></td>
+<td data-label="Anlamı"><code>--machines</code> ile verilen dosyada hem <code>ssh</code> hem <code>input = true</code> satırı olan bir bilgisayar yok.</td>
+<td data-label="Yapmanız gereken"><a href="start.html#i̇kinci-bilgisayar-kod-okutmadan">Çalışan en küçük dosyaya bakın</a>, sonra sunucuyu yeniden başlatın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>start `kovan-app serve` first</code></td>
+<td data-label="Anlamı"><code>pair</code> için sunucu gerekir.</td>
+<td data-label="Yapmanız gereken">Başka bir pencerede <code>kovan-app serve -L kovan</code> başlatın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz"><code>the pairing code expired</code></td>
+<td data-label="Anlamı">5 dakikadan çok geçmiş.</td>
+<td data-label="Yapmanız gereken"><code>kovan-app pair</code> komutunu yeniden çalıştırın.</td>
+</tr>
+<tr>
+<td data-label="Gördüğünüz">QR kod sığmıyor</td>
+<td data-label="Anlamı">Pencere küçük: yaklaşık 61 sütun ve 32 satır gerekir.</td>
+<td data-label="Yapmanız gereken">Pencereyi büyütün ya da <code>kovan-app pair --png code.png</code> çalıştırıp resmi açın. Sonra resmi silin.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="telefonum-kayboldu">Telefonum kayboldu <a class="here" href="#telefonum-kayboldu" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan-app devices            # telefonlarınız, her biri kimliğiyle
+kovan-app revoke DEVICE_ID   # bu telefonun erişimi hemen kesilir
+</code></pre>
+<p>Ajanlarınız çalışmayı sürdürür.</p>
+<h2 id="hiçbiri-uymuyor">Hiçbiri uymuyor <a class="here" href="#hiçbiri-uymuyor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Gördüğünüz iletiyi, iOS sürümünüzü ve <code>kovan --version</code> çıktısını yazıp <a href="https://github.com/umitkacar/kovan-z-app/issues">bir kayıt açın</a>. Adresleri, kodları ve özel bilgileri yazmayın.</p>
+</article><div class="steps"><a class="prev" href="linux.html"><small>Önceki</small>Linux&#x27;ta</a><a class="next" href="privacy.html"><small>Sonraki</small>Gizlilik</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/troubleshooting.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#telefonda">Telefonda</a><a class="h2" href="#bilgisayarda">Bilgisayarda</a><a class="h2" href="#telefonum-kayboldu">Telefonum kayboldu</a><a class="h2" href="#hiçbiri-uymuyor">Hiçbiri uymuyor</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.2</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>
