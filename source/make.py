@@ -269,6 +269,7 @@ def frame(book: Book, page: str, language: str, title: str, about: str, main: st
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <title>{e(title)} · {s['name'] if book.key == 'app' else 'KOVAN'}</title>
 <meta name="description" content="{e(about or title)}">
 <link rel="alternate" hreflang="{other}" href="{top}{other}/{file}">
