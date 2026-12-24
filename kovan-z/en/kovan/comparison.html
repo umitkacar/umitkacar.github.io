@@ -370,7 +370,7 @@
 <li>Its handoff is an explicit, recorded, acceptable and cancellable transfer, with a journal that survives the tmux server (<a href="../kovan/flow.html">flow</a>).</li>
 <li>It is scriptable end to end from a shell: JSON listing, timed waits, inbox, handoff and history.</li>
 </ul>
-<p>These are design differences, not measured leads. One matched trial has been run so far, <a href="#measured-side-by-side">bringing a layout back after a kill</a>: both tools restored everything and Herdr was faster. <strong>KOVAN does not lead any product in this table</strong>.</p>
+<p>These are design differences, not measured leads. Three things have been <a href="#measured-side-by-side">timed side by side with Herdr</a>: coming back after a kill, finding the agent that asks, and going to another computer. KOVAN is ahead in none of them. <strong>KOVAN does not lead any product in this table</strong>.</p>
 <p><strong>Where KOVAN trails</strong></p>
 <ul>
 <li><strong>Mobile client.</strong> The check is met, and others are ahead all the same: Orca and T3 Code ship store apps, Herdr has a phone app, cmux has an iOS beta. <a href="https://github.com/umitkacar/kovan-z-app">Hive-Z / Kovan-Z</a> can be built from its source and is in no store yet. There is no Android package.</li>
@@ -381,6 +381,9 @@
 <li><strong>Platforms and field evidence.</strong> KOVAN's machine desk was tried between Linux computers and between a Mac and a Linux computer, also with a server that ended while somebody typed (<a href="../kovan/backlog.html#evidence-against-the-checks">evidence</a>). A Linux computer that restarted eight times under an open desk came back by itself. A cable that is pulled, a Mac that restarts and more than one Mac are untested. The integrated browser is Linux only.</li>
 </ul>
 <h3 id="measured-side-by-side">Measured side by side <a class="here" href="#measured-side-by-side" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>KOVAN claims no lead in any of the three.</strong> The first trial is whole. Of the other two, two batches of the three that we promised are in. The third cannot change that word, since a lead has to be there in every batch.</p>
+<p>All of it: Herdr 0.9.5 as released, Ubuntu 24.04 in throwaway guests, stand-ins in place of real agents, keys sent by a program. The stand-ins write no title into their terminal, as real agents do. Not measured: Orca and the other products, macOS, a line with a delay, a link that is lost.</p>
+<h4 id="coming-back-after-a-kill">Coming back after a kill</h4>
 <p>The server is killed while 12 windows with 30 panes are open. The clock runs from the first command to a shell that answers in the restored layout. Each tool was killed 90 times.</p>
 <div class="table"><table>
 <thead>
@@ -410,6 +413,85 @@
 </tbody>
 </table></div>
 <p>Herdr was ahead in time and in commands. Its time may even be too high: the program that watched left three questions of Herdr about the terminal unanswered, which a real terminal answers at once. Measured in an Ubuntu 24.04 guest. A program sent the commands, so the time that a person needs to type them is not in it. Newer KOVAN versions offer the last layout <a href="../kovan/workspace-recovery.html#after-a-crash">with one question</a>; that way has not been measured yet.</p>
+<h4 id="finding-the-agent-that-asks">Finding the agent that asks</h4>
+<p>Twenty agents are open and one of them asks for a decision, a hundred times. The clock runs until the screen shows which one it is. The table shows the first batch.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">95 of 100 within</th>
+<th style="text-align:right">Not shown within 4 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="">Herdr 0.9.5, list sorted by attention</td>
+<td style="text-align:right" data-label="Median">0.16 s</td>
+<td style="text-align:right" data-label="95 of 100 within">0.31 s</td>
+<td style="text-align:right" data-label="Not shown within 4 s">0</td>
+</tr>
+<tr>
+<td data-label="">KOVAN 0.9.0-alpha.8</td>
+<td style="text-align:right" data-label="Median">0.17 s</td>
+<td style="text-align:right" data-label="95 of 100 within">0.33 s</td>
+<td style="text-align:right" data-label="Not shown within 4 s">0</td>
+</tr>
+<tr>
+<td data-label="">Herdr 0.9.5, as it comes</td>
+<td style="text-align:right" data-label="Median">0.26 s</td>
+<td style="text-align:right" data-label="95 of 100 within">over 4 s</td>
+<td style="text-align:right" data-label="Not shown within 4 s">40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Too close for a lead either way, when Herdr's list is sorted by attention. As it comes, its list had room for 11 of the 20 agents at this window size; that something asked, it showed within 0.30 s in 95 of 100. KOVAN met the bar that we had <a href="../kovan/competition.html#how-to-measure-a-lead">set for it</a>, half a second for 95 of 100. The second batch said the same: 0.34 s for KOVAN and 0.31 s for Herdr sorted by attention, for 95 of 100. As it comes, Herdr did not show 55 of 100.</p>
+<p>Against KOVAN: its list stood still once for 1.8 seconds, in a warm-up question, and showed an agent as asking that had its answer already; the question behind it took 0.64 s, over our bar. A trial with a slowed disk showed the same standstill while the layout was being saved; 0.9.0-alpha.9 no longer waits for that. And KOVAN called the ten quiet Codex stand-ins UNKNOWN where Herdr says idle. The screens of this trial come from KOVAN's own repository, which favours KOVAN.</p>
+<h4 id="going-to-another-computer">Going to another computer</h4>
+<p>From a pane on this computer to one on another and back, a hundred switches in each batch. The clock runs from the first key to an answer from the pane. Each field: the median, and the time within which 95 of 100 were done.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">There, first batch</th>
+<th style="text-align:right">There, second batch</th>
+<th style="text-align:right">Back, first batch</th>
+<th style="text-align:right">Back, second batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="">Herdr 0.9.5, click</td>
+<td style="text-align:right" data-label="There, first batch">0.03 s, 0.05 s</td>
+<td style="text-align:right" data-label="There, second batch">0.04 s, 1.15 s</td>
+<td style="text-align:right" data-label="Back, first batch">0.03 s, 0.06 s</td>
+<td style="text-align:right" data-label="Back, second batch">0.04 s, 1.19 s</td>
+</tr>
+<tr>
+<td data-label="">Herdr 0.9.5, keys</td>
+<td style="text-align:right" data-label="There, first batch">0.18 s, 0.19 s</td>
+<td style="text-align:right" data-label="There, second batch">0.19 s, 0.94 s</td>
+<td style="text-align:right" data-label="Back, first batch">0.18 s, 0.19 s</td>
+<td style="text-align:right" data-label="Back, second batch">0.19 s, 0.67 s</td>
+</tr>
+<tr>
+<td data-label="">KOVAN 0.9.0-alpha.8, click</td>
+<td style="text-align:right" data-label="There, first batch">0.40 s, 0.44 s</td>
+<td style="text-align:right" data-label="There, second batch">0.44 s, 0.53 s</td>
+<td style="text-align:right" data-label="Back, first batch">0.04 s, 0.04 s</td>
+<td style="text-align:right" data-label="Back, second batch">0.04 s, 0.05 s</td>
+</tr>
+<tr>
+<td data-label="">KOVAN 0.9.0-alpha.8, keys</td>
+<td style="text-align:right" data-label="There, first batch">0.52 s, 0.92 s</td>
+<td style="text-align:right" data-label="There, second batch">0.50 s, 0.57 s</td>
+<td style="text-align:right" data-label="Back, first batch">0.14 s, 0.15 s</td>
+<td style="text-align:right" data-label="Back, second batch">0.13 s, 0.14 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Herdr is quicker as a rule on the way there. In the second batch it had slow spells and at times made one wait for a second or more; we do not know why. KOVAN is steadier, slower on the way there and a little quicker on the way back by keys.</p>
+<p>KOVAN met its own bar, one second for 95 of 100, by keys only just on the way there. It loses its time there, where it opens a new SSH connection for each switch; keeping one open is not built yet. Neither lost anything: in the 832 switches of both batches nothing went to a wrong computer and no half-typed line changed.</p>
 <h2 id="roadmap-to-lead">Roadmap to lead <a class="here" href="#roadmap-to-lead" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>All twenty checks are met, and that only ties Orca and T3 Code. To lead, KOVAN needs deeper versions of the thin ones, and a published timing win under the <a href="../kovan/competition.html#how-to-measure-a-lead">matched trial protocol</a>.</p>
 <ol>
@@ -419,7 +501,7 @@
 <li><strong>Prebuilt packages.</strong> Built: since 0.9.0-alpha.6 a release has signed archives for Linux (x86-64) and macOS (Apple Silicon), a disk image and an Ubuntu package, each with the bundled tmux, and a signed list of checksums. What is left: one package manager that fetches KOVAN by its name. The formula for Homebrew is attached to each release; its tap is not there yet.</li>
 <li><strong>Multi-machine management.</strong> Move from inventory and switching to running and supervising delegated work on another machine from the same rail, with macOS hosts, host restart and a dropped link tested. Those three were tried on 23 December: a Mac as the target, a link that is cut, and eight real restarts of a host under one open rail. What somebody types after a cut and before another terminal is chosen is lost. What is left: supervising delegated work from the rail.</li>
 <li><strong>Pull request creation and comments.</strong> Built as <a href="../kovan/cli.html#open-a-pull-request"><code>kovan review --open</code></a> and <a href="../kovan/cli.html#comments-for-the-agent-that-opened-it"><code>--comments</code></a>, and used once on a real repository: the request was opened, and a review woke the agent that waited for it.</li>
-<li><strong>Measured lead.</strong> Run the matched trials for attention latency, machine switching and recovery against at least one full-coverage peer, and publish counts, medians, p95 and failures.</li>
+<li><strong>Measured lead.</strong> Attention, machine switching and recovery have been <a href="#measured-side-by-side">timed against Herdr</a>, and KOVAN leads in none. What is left: a connection to another computer that stays open, the one-question recovery on the clock, and the same trials against a full-coverage peer.</li>
 </ol>
 <h2 id="verification-boundaries">Verification boundaries <a class="here" href="#verification-boundaries" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>KOVAN was exercised on Linux with private tmux sessions; competitors were scored from documentation and source, not by running them for this snapshot. Earlier binary checks of Herdr 0.9.5, cmux TUI, Orca 1.4.309 and T3 Code 0.1.16 are described in the <a href="../kovan/competition.html">desktop comparison</a>. We did not test a physical phone, macOS desktop or other projects' test suites. Documentation can describe features newer than any released binary.</p>
@@ -427,6 +509,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/master-guide.html"><small>Before</small>KOVAN master guide</a><a class="next" href="../kovan/competition.html"><small>Next</small>Desktop comparison</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/comparison.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#method">Method</a><a class="h2" href="#evidence-matrix">Evidence matrix</a><a class="h3" href="#changes-since-the-14-december-snapshot-kovan-07">Changes since the 14 December snapshot (KOVAN 0.7)</a><a class="h2" href="#sources-and-scope">Sources and scope</a><a class="h3" href="#kovan-09--20">KOVAN 0.9 · 20</a><a class="h3" href="#tmux--9">tmux · 9</a><a class="h3" href="#herdr--17">Herdr · 17</a><a class="h3" href="#orca--20">Orca · 20</a><a class="h3" href="#cmux--19">cmux · 19</a><a class="h3" href="#t3-code--20">T3 Code · 20</a><a class="h3" href="#ruflo--19">Ruflo · 19</a><a class="h2" href="#where-kovan-leads-and-where-it-trails">Where KOVAN leads and where it trails</a><a class="h3" href="#measured-side-by-side">Measured side by side</a><a class="h2" href="#roadmap-to-lead">Roadmap to lead</a><a class="h2" href="#verification-boundaries">Verification boundaries</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

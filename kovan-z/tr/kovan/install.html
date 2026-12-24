@@ -76,7 +76,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 </code></pre>
 <p>Sorduğunda Enter'a basın.</p>
 <h2 id="tek-komutla-kurun">Tek komutla kurun <a class="here" href="#tek-komutla-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Kurulum betiği <a href="https://github.com/umitkacar/kovan-z/commit/c71c50a4e3e8048b2f27176f97af55dcaca899b6">0.9.0-alpha.8 sürümünü, c71c50a4</a> indirir, arşivin SHA-256 değerini denetler ve <code>~/.local</code> altına kurar. Derleme araçları gerekir. Betik depodan indirilip çalıştırıldığı için isterseniz önce <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">kendisini</a> okuyun. Kabuk ayarlarınızı değiştirmez ve ilgisiz bir kurulumun üstüne yazmaz.</p>
+<p>Kurulum betiği <a href="https://github.com/umitkacar/kovan-z/commit/802b4fec48e156c25094ff74d7e460621f41ab31">0.9.0-alpha.9 sürümünü, 802b4fec</a> indirir, arşivin SHA-256 değerini denetler ve <code>~/.local</code> altına kurar. Derleme araçları gerekir. Betik depodan indirilip çalıştırıldığı için isterseniz önce <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">kendisini</a> okuyun. Kabuk ayarlarınızı değiştirmez ve ilgisiz bir kurulumun üstüne yazmaz.</p>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/umitkacar/kovan-z/main/install.sh | sh
 </code></pre>
 <p>Betik indirmeden önce araçları denetler, eksik olanın adını söyler. Kurduktan sonra programı <code>doctor --smoke</code> ile dener. Son satırı <code>Verified installation:</code> ve <code>kovan</code>'ın yoludur (kuruldu ve doğrulandı demektir). Yeni bir hesapta bu yol <code>~/.local/bin/kovan</code> olur. Varsayılan yerde daha önceki bir kurulum duruyorsa betik <code>~/.local/kovan-&lt;sürüm&gt;/bin/kovan</code> klasörünü seçer; eski komutunuz, izinleriniz ve kabuk ayarlarınız olduğu gibi kalır. Başka bir yer seçmek için borunun sağındaki <code>sh</code>'ye <code>KOVAN_PREFIX</code> verin. Sağlama değeri tutmazsa ya da açıkça verdiğiniz klasörde çakışan dosyalar varsa betik durur.</p>
@@ -94,7 +94,7 @@ bash Install.command
 &quot;$HOME/.local/bin/kovan&quot; demo
 </code></pre>
 <p><a href="https://github.com/umitkacar/kovan-z/blob/main/Install.command">Kurulum betiği</a> paketteki tmux kaynağını denetler, kilitli Rust bağımlılıklarını indirir, ikisini birlikte derler ve <code>~/.local</code> altına kurar. Cargo ya da rustc bulunamazsa betik <code>$CARGO_HOME/bin</code> klasörüne (varsayılanı <code>~/.cargo/bin</code>) de bakar; bu yalnız kurulum süresince geçerlidir. macOS'ta kaynaktan derleme Homebrew'un durağan libevent arşivini kullanır; hazır paket çalışırken sistemin kitaplıklarını kullanır. Önbellek doluysa ağsız kurmak için: <code>CARGO_NET_OFFLINE=true bash Install.command</code>. Hiçbir kabuk dosyası değiştirilmez.</p>
-<p>Başka bir sürümü bozmadan kurmak için yeni bir mutlak klasör verin, örneğin <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. 0.9.0-alpha.8 kurulum betiği yarıda kalmış bir kopyalamayı sürdürebilir: aynı komutu yeniden çalıştırın. Hedefteki bir dosyanın bütün baytları oraya ait dosyanın başıyla aynıysa betik onu tamamlar; farklı her dosyayı, boş olanı da, geri çevirir. Hangi kopyayı çalıştırdığınızı <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> gösterir.</p>
+<p>Başka bir sürümü bozmadan kurmak için yeni bir mutlak klasör verin, örneğin <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. 0.9.0-alpha.9 kurulum betiği yarıda kalmış bir kopyalamayı sürdürebilir: aynı komutu yeniden çalıştırın. Hedefteki bir dosyanın bütün baytları oraya ait dosyanın başıyla aynıysa betik onu tamamlar; farklı her dosyayı, boş olanı da, geri çevirir. Hangi kopyayı çalıştırdığınızı <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> gösterir.</p>
 <h2 id="i̇mzayı-denetleyin">İmzayı denetleyin <a class="here" href="#i̇mzayı-denetleyin" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Bir sürümün dosyalarının listesi <code>SHA256SUMS</code>, sahibinin bu listeye attığı imza <code>SHA256SUMS.sig</code> dosyasındadır. İkisi birlikte, dosyaların sahibinin yayımladıkları olduğunu gösterir. Anahtarı indirdiğiniz yerden değil, bu depodan alın. <code>ssh-keygen</code> macOS'ta hazır gelir; Ubuntu'da <code>openssh-client</code> paketiyle gelir.</p>
 <p>Anahtarın parmak izi <code>SHA256:Dbc3BOto8JBui3lET8jj9AwXvwK+PLCUwjLO1ZLzh+o</code>. İndirdiğiniz dosyaların bulunduğu klasörde:</p>
@@ -105,8 +105,8 @@ ssh-keygen -Y verify -f kovan-signers -I kovan-release -n kovan-release -s SHA25
 <p>Beklenen: <code>Good &quot;kovan-release&quot; signature</code> ve indirdiğiniz her dosyanın arkasında <code>OK</code>. Başka bir şey görürseniz kurmayın. Listede kendi satırı olmayan dosya sürümün parçası değildir. Dosya adlarındaki sürüme de bakın: eski bir sürümün imzası da geçerlidir.</p>
 <p>Bir sürümün <code>install.sh</code> dosyası kurmadan önce aynı denetimi yapar. Kendine kefil olamaz; bu depodan almadıysanız önce onu burada denetleyin. <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">Kaynaktan kurulum betiği</a> sabitlenmiş bir sürümden derler ve imzayı kullanmaz.</p>
 <h2 id="hazır-bir-arşivi-kurun">Hazır bir arşivi kurun <a class="here" href="#hazır-bir-arşivi-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>İşletim sistemi, işlemci ve çalışma kitaplıkları uymalı. Mac paketi, macOS 26 ya da daha yenisi yüklü Apple Silicon içindir. Arşivi ve ona ait SHA-256 dosyasını birlikte tutun; sağlama değerini güvendiğiniz bir kaynakla karşılaştırın. Sağlama değeri bozulmayı yakalar, yayımlayanı doğrulamaz.</p>
-<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.8-$(uname -s)-$(uname -m)&quot;
+<p>İşletim sistemi, işlemci ve çalışma kitaplıkları uymalı. Mac paketi Apple Silicon içindir. 0.9.0-alpha.9'dan beri macOS 14 ya da daha yenisi için derlenir ve yalnız 26'da denendi; 0.9.0-alpha.8 macOS 26 ister. Arşivi ve ona ait SHA-256 dosyasını birlikte tutun; sağlama değerini güvendiğiniz bir kaynakla karşılaştırın. Sağlama değeri bozulmayı yakalar, yayımlayanı doğrulamaz.</p>
+<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.9-$(uname -s)-$(uname -m)&quot;
 shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
   tar -xzf &quot;$name.tar.gz&quot; &amp;&amp;
   bash &quot;$name/Install.command&quot;
@@ -116,7 +116,7 @@ shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
 <p>Linux'ta <code>sha256sum -c</code> de olur. Arşivin kurulum betiği kurmadan önce platformu ve dosyaların sağlama değerlerini denetler. Derleyici, Rust, Cargo ya da ağ gerekmez. Programlar sistemin kitaplıklarına dinamik olarak bağlanır. macOS'ta Apple Silicon arşivini kullanın. Ubuntu'da arşivin derlendiği sisteme uyan çalışma paketlerini kurun ya da bağımlılıkları kendiliğinden çözen Debian paketini kullanın. Kurmadan çalıştırmak için açılan klasörü bir arada tutun ve <code>&quot;$name/release/kovan&quot; demo</code> kullanın.</p>
 <h2 id="yerel-bir-ubuntu-paketini-kurun">Yerel bir Ubuntu paketini kurun <a class="here" href="#yerel-bir-ubuntu-paketini-kurun" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Ubuntu 24.04'teki amd64 alfa derlemesi için paket klasöründe şu komutları çalıştırın. Başka derlemelerde gerçek dosya adlarını kullanın.</p>
-<pre><code class="language-sh">file=kovan_0.9.0-alpha.8-1_amd64.deb
+<pre><code class="language-sh">file=kovan_0.9.0-alpha.9-1_amd64.deb
 sha256sum -c &quot;$file.sha256&quot; &amp;&amp;
   sudo apt install &quot;./$file&quot;
 /usr/bin/kovan --version
@@ -232,6 +232,6 @@ make check-deb
 </article><div class="steps"><a class="next" href="../kovan/from-zero.html"><small>Sonraki</small>Sıfırdan kurulum</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/install.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bilgisayarı-hazırlayın-bir-kez">Bilgisayarı hazırlayın (bir kez)</a><a class="h2" href="#tek-komutla-kurun">Tek komutla kurun</a><a class="h2" href="#kaynak-kopyasından-kurun">Kaynak kopyasından kurun</a><a class="h2" href="#i̇mzayı-denetleyin">İmzayı denetleyin</a><a class="h2" href="#hazır-bir-arşivi-kurun">Hazır bir arşivi kurun</a><a class="h2" href="#yerel-bir-ubuntu-paketini-kurun">Yerel bir Ubuntu paketini kurun</a><a class="h2" href="#eski-bir-sürümden-güncelleyin">Eski bir sürümden güncelleyin</a><a class="h3" href="#ubuntu-paketi-ile-kendi-kopyanız-yan-yanaysa">Ubuntu paketi ile kendi kopyanız yan yanaysa</a><a class="h2" href="#kovanı-kaldırın">KOVAN&#x27;ı kaldırın</a><a class="h2" href="#paketleri-derleyin-ve-doğrulayın">Paketleri derleyin ve doğrulayın</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

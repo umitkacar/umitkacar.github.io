@@ -60,6 +60,10 @@
 <td data-label="Opened by"><code>kovan review</code></td>
 </tr>
 <tr>
+<td data-label="Screen"><a href="#settings">Settings</a></td>
+<td data-label="Opened by"><strong>,</strong> in Home, or <code>kovan settings --screen</code></td>
+</tr>
+<tr>
 <td data-label="Screen"><a href="#demo-examples">Demo examples</a></td>
 <td data-label="Opened by"><code>kovan demo</code></td>
 </tr>
@@ -134,6 +138,10 @@
 <tr>
 <td data-label="Key"><strong>d</strong></td>
 <td data-label="Action">Start the offline demo</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>,</strong></td>
+<td data-label="Action">Open the <a href="#settings">settings</a></td>
 </tr>
 <tr>
 <td data-label="Key"><strong>s</strong></td>
@@ -337,6 +345,10 @@
 </tr>
 <tr>
 <td data-label="Key"><strong>n</strong></td>
+<td data-label="Action">Toggle Needs You: BLOCKED, DONE, DOWN and unread rows, and what cannot be read, such as a computer that is away. <strong>Esc</strong> shows all again</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>N</strong> (large)</td>
 <td data-label="Action">New agent beside the selected pane, in its folder: choose with the arrows, <strong>Enter</strong> starts it, any other key goes back. Only in <code>desk --interactive</code></td>
 </tr>
 <tr>
@@ -482,6 +494,34 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="settings">Settings <a class="here" href="#settings" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Opened with <strong>,</strong> in Home. The <a href="../kovan/cli.html#settings">command</a> does the same.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Key"><strong>↑ ↓</strong> · <strong>j k</strong> · click a row</td>
+<td data-label="Action">Select a switch</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Enter</strong> · click the selected row</td>
+<td data-label="Action">Forbid it at once, or ask whether to allow it</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>y</strong></td>
+<td data-label="Action">Answer the question with yes. Any other key leaves it forbidden</td>
+</tr>
+<tr>
+<td data-label="Key"><strong>Esc</strong> · <strong>q</strong></td>
+<td data-label="Action">Back to Home. Opened with <code>--screen</code>, it ends</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="demo-examples">Demo examples <a class="here" href="#demo-examples" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>These keys work inside the example panes started by <code>kovan demo</code>. The sidebar beside them uses the <a href="#sidebar">sidebar keys</a>.</p>
 <div class="table"><table>
@@ -522,7 +562,7 @@
 </tr>
 <tr>
 <td data-label="Key"><strong>Ctrl-b c</strong></td>
-<td data-label="Action">New window. Run <code>kovan open</code> in it for a sidebar</td>
+<td data-label="Action">New window, with a sidebar of its own. A <a href="../kovan/settings.html">setting</a> switches that off</td>
 </tr>
 <tr>
 <td data-label="Key"><strong>Ctrl-b ←</strong></td>
@@ -542,8 +582,8 @@
 <h2 id="text-size">Text size <a class="here" href="#text-size" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Text zoom belongs to your terminal. In GNOME Terminal use <strong>Ctrl + plus</strong>, <strong>Ctrl + minus</strong> and <strong>Ctrl + 0</strong>. On a local GNOME Terminal under X11 with <code>gdbus</code>, <code>xprop</code> and <code>xdotool</code> installed, KOVAN screens also show <strong>[−] Reset [+]</strong> buttons and accept <strong>+</strong>, <strong>-</strong> and <strong>=</strong>. On Wayland, over SSH or in other terminals, the sidebar and the desk rail answer these keys with a reminder of the native shortcuts, and Home ignores them.</p>
 </article><div class="steps"><a class="prev" href="../kovan/terminal-guide.html"><small>Before</small>Terminal guide</a><a class="next" href="../kovan/desk.html"><small>Next</small>The desk</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/keyboard.md">The text of this page on GitHub</a></p></main>
-<aside aria-label="On this page"><b>On this page</b><a class="h2" href="#home">Home</a><a class="h3" href="#list">List</a><a class="h3" href="#preview">Preview</a><a class="h3" href="#search-and-ssh-prompt">Search and SSH prompt</a><a class="h2" href="#sidebar">Sidebar</a><a class="h2" href="#desk-rail">Desk rail</a><a class="h2" href="#task-board">Task board</a><a class="h2" href="#flow-desk">Flow desk</a><a class="h2" href="#review-viewer">Review viewer</a><a class="h2" href="#demo-examples">Demo examples</a><a class="h2" href="#managed-session">Managed session</a><a class="h2" href="#without-a-mouse">Without a mouse</a><a class="h2" href="#without-colours">Without colours</a><a class="h2" href="#text-size">Text size</a></aside>
+<aside aria-label="On this page"><b>On this page</b><a class="h2" href="#home">Home</a><a class="h3" href="#list">List</a><a class="h3" href="#preview">Preview</a><a class="h3" href="#search-and-ssh-prompt">Search and SSH prompt</a><a class="h2" href="#sidebar">Sidebar</a><a class="h2" href="#desk-rail">Desk rail</a><a class="h2" href="#task-board">Task board</a><a class="h2" href="#flow-desk">Flow desk</a><a class="h2" href="#review-viewer">Review viewer</a><a class="h2" href="#settings">Settings</a><a class="h2" href="#demo-examples">Demo examples</a><a class="h2" href="#managed-session">Managed session</a><a class="h2" href="#without-a-mouse">Without a mouse</a><a class="h2" href="#without-colours">Without colours</a><a class="h2" href="#text-size">Text size</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

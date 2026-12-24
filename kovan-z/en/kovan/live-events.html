@@ -169,7 +169,12 @@ kovan hook --print codex
 <td data-label="state_reason">the screen's</td>
 </tr>
 <tr>
-<td data-label="Case">Claude counted a sub-agent at its last <code>Stop</code>, or counted commands and something still runs below the agent</td>
+<td data-label="Case">Claude counted a sub-agent at its last <code>Stop</code>, or a task without a process. A shell beside it changes nothing</td>
+<td data-label="State"><code>working</code>, <code>work_mode</code> <code>waiting</code></td>
+<td data-label="state_reason"><code>hook_helpers_work</code></td>
+</tr>
+<tr>
+<td data-label="Case">Claude counted commands only, and something still runs below the agent</td>
 <td data-label="State"><code>working</code>, <code>work_mode</code> <code>background</code></td>
 <td data-label="state_reason"><code>hook_background_work</code></td>
 </tr>
@@ -231,6 +236,6 @@ kovan hook --print codex
 </article><div class="steps"><a class="prev" href="../kovan/workspace-recovery.html"><small>Before</small>Start a task and recover a workspace</a><a class="next" href="../kovan/troubleshooting.html"><small>Next</small>Troubleshooting</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/live-events.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#switch-it-on">Switch it on</a><a class="h2" href="#the-record">The record</a><a class="h2" href="#what-the-events-mean">What the events mean</a><a class="h2" href="#screen-and-hook-together">Screen and hook together</a><a class="h2" href="#is-it-stuck">Is it stuck?</a><a class="h2" href="#what-the-agent-did-until-now">What the agent did until now</a><a class="h2" href="#limits">Limits</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

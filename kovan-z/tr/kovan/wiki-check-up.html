@@ -58,6 +58,10 @@ kovan doctor --smoke
 <pre><code class="language-sh">KOVAN_LANGUAGE=tr kovan
 </code></pre>
 <p><code>kovan doctor</code> şimdilik yalnızca İngilizce yanıtlar. JSON, durumların adları ve başka programlara giden her şey iki dilde de aynıdır. Biri dili değiştirince betikleriniz bozulmaz.</p>
+<h2 id="kovan-neler-yapabilir">KOVAN neler yapabilir? <a class="here" href="#kovan-neler-yapabilir" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-sh">kovan settings
+</code></pre>
+<p>İki anahtar var; siz değiştirene kadar ikisi de yasak (<code>forbidden</code>). Her birine kimin karar verdiği de yazar. Bunlar, bir ajana kendi klasörünü ve dalını açabilecek sonraki bir sürüm için; bu sürüm bunu henüz yapmıyor. Bilgisayarın sahibi anahtarları kilitleyebilir. Bir depodaki hiçbir şey onları açamaz. <a href="../kovan/cli.html#ayarlar">Ayarlar</a></p>
 <h2 id="bende-hangisi-var">Bende hangisi var? <a class="here" href="#bende-hangisi-var" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>kovan --version</code> sürümü yazar; yayımlanmış bir sürümde hangi commit'ten derlendiğini de. Yeni sürüm eskisinin yanına kurulur ve açık oturumlar sürer. <a href="../kovan/install.html">Güncelleme</a></p>
 <h2 id="neyi-yapmaz">Neyi yapmaz? <a class="here" href="#neyi-yapmaz" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -81,11 +85,11 @@ kovan doctor --smoke
 <tbody>
 <tr>
 <td data-label=""><strong>Komutlar</strong></td>
-<td data-label=""><a href="../kovan/cli.html"><code>kovan doctor</code></a></td>
+<td data-label=""><a href="../kovan/cli.html"><code>kovan doctor</code></a> · <a href="../kovan/cli.html#ayarlar"><code>kovan settings</code></a></td>
 </tr>
 <tr>
 <td data-label=""><strong>Ayarlar</strong></td>
-<td data-label=""><a href="../kovan/settings.html"><code>KOVAN_LANGUAGE</code></a> · <a href="../kovan/settings.html"><code>KOVAN_PREFIX</code></a> · <a href="../kovan/settings.html"><code>KOVAN_ARCHIVE_DIR</code></a></td>
+<td data-label=""><a href="../kovan/settings.html"><code>KOVAN_LANGUAGE</code></a> · <a href="../kovan/settings.html"><code>KOVAN_PREFIX</code></a> · <a href="../kovan/settings.html"><code>KOVAN_ARCHIVE_DIR</code></a> · <a href="../kovan/settings.html"><code>KOVAN_WORKTREES</code></a> · <a href="../kovan/settings.html"><code>KOVAN_LINKS</code></a></td>
 </tr>
 <tr>
 <td data-label=""><strong>Daha derine</strong></td>
@@ -93,18 +97,18 @@ kovan doctor --smoke
 </tr>
 <tr>
 <td data-label=""><strong>Kodda</strong></td>
-<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/doctor.rs"><code>src/doctor.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/i18n.rs"><code>src/i18n.rs</code></a></td>
+<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/doctor.rs"><code>src/doctor.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/i18n.rs"><code>src/i18n.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/settings.rs"><code>src/mux/settings.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/settings/screen.rs"><code>src/mux/settings/screen.rs</code></a></td>
 </tr>
 <tr>
 <td data-label=""><strong>Kanıtlayan testler</strong></td>
-<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/doctor.sh"><code>doctor.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/doctor-path.sh"><code>doctor-path.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/install.sh"><code>install.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/smoke.sh"><code>smoke.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/subcommand_help.rs"><code>subcommand_help.rs</code></a></td>
+<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/settings.sh"><code>settings.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/settings_screen.sh"><code>settings_screen.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/doctor.sh"><code>doctor.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/doctor-path.sh"><code>doctor-path.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/install.sh"><code>install.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/smoke.sh"><code>smoke.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/subcommand_help.rs"><code>subcommand_help.rs</code></a></td>
 </tr>
 </tbody>
 </table></div>
 <p><a href="../kovan/wiki.html">KOVAN haritası</a></p>
 </article><div class="steps"><a class="prev" href="../kovan/wiki-review.html"><small>Önceki</small>İnceleme</a><a class="next" href="../kovan/cli.html"><small>Sonraki</small>Komut başvurusu</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/wiki/check-up.md">Bu sayfanın metni GitHub'da</a></p></main>
-<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#deneyin">Deneyin</a><a class="h2" href="#türkçe-ve-i̇ngilizce">Türkçe ve İngilizce</a><a class="h2" href="#bende-hangisi-var">Bende hangisi var?</a><a class="h2" href="#neyi-yapmaz">Neyi yapmaz?</a><a class="h2" href="#i̇lgili-sayfalar">İlgili sayfalar</a></aside>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#deneyin">Deneyin</a><a class="h2" href="#türkçe-ve-i̇ngilizce">Türkçe ve İngilizce</a><a class="h2" href="#kovan-neler-yapabilir">KOVAN neler yapabilir?</a><a class="h2" href="#bende-hangisi-var">Bende hangisi var?</a><a class="h2" href="#neyi-yapmaz">Neyi yapmaz?</a><a class="h2" href="#i̇lgili-sayfalar">İlgili sayfalar</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.8</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.8</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>
