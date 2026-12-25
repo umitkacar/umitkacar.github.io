@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>The phone app</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Begin</span></summary><a href="../kovan/install.html"><span>Install KOVAN</span></a><a href="../kovan/from-zero.html"><span>From zero</span></a><a href="../kovan/getting-started.html"><span>Getting started</span></a><a href="../kovan/examples.html"><span>Three ways to try KOVAN</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Every day</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal guide</span></a><a href="../kovan/keyboard.html"><span>Keyboard reference</span></a><a href="../kovan/desk.html"><span>The desk</span></a><a href="../kovan/machines.html"><span>Live machine desk</span></a><a href="../kovan/flow.html"><span>Follow a task from request to review</span></a><a href="../kovan/workflows.html"><span>Workflows</span></a><a href="../kovan/workspace-recovery.html"><span>Start a task and recover a workspace</span></a><a href="../kovan/live-events.html"><span>Live events of Claude Code and Codex</span></a><a href="../kovan/troubleshooting.html"><span>Troubleshooting</span></a><a href="../kovan/iterm2.html"><span>iTerm2 front end</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Ideas</span></summary><a href="../kovan/wiki.html"><span>Map of KOVAN</span></a><a href="../kovan/wiki-server.html"><span>Server and session</span></a><a href="../kovan/wiki-sidebar.html"><span>Sidebar</span></a><a href="../kovan/wiki-agent-state.html"><span>Agent state</span></a><a href="../kovan/wiki-live-events.html"><span>Live events</span></a><a href="../kovan/wiki-question.html"><span>The question of an agent</span></a><a href="../kovan/wiki-snapshot.html"><span>Snapshot</span></a><a href="../kovan/wiki-attention.html"><span>Attention</span></a><a href="../kovan/wiki-desk.html"><span>Desk</span></a><a href="../kovan/wiki-machines.html"><span>Machines</span></a><a href="../kovan/wiki-launch.html"><span>Launch</span></a><a href="../kovan/wiki-board.html"><span>Task board</span></a><a href="../kovan/wiki-handoff.html"><span>Handoff</span></a><a href="../kovan/wiki-flow.html"><span>Flow</span></a><a href="../kovan/wiki-checkpoint.html" aria-current=page><span>Checkpoint and recovery</span></a><a href="../kovan/wiki-review.html"><span>Review</span></a><a href="../kovan/wiki-check-up.html"><span>Check-up and language</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Reference</span></summary><a href="../kovan/cli.html"><span>CLI reference</span></a><a href="../kovan/settings.html"><span>Settings</span></a><a href="../kovan/json-api.html"><span>JSON interfaces for automation</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>For those who build KOVAN</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Map</span></a></nav></details>
-<main id="text"><article><h1 id="checkpoint-and-recovery">Checkpoint and recovery</h1>
+<main id="text"><article><h1 id="checkpoint-and-recovery">Checkpoint and recovery</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#see-it">See it</a><a class="h2" href="#after-a-crash">After a crash</a><a class="h2" href="#what-comes-back">What comes back</a><a class="h2" href="#good-to-know">Good to know</a><a class="h2" href="#near-it">Near it</a></nav></details>
 <p><strong>Your layout saves itself, and you can bring it back when the server is lost.</strong> Windows, panes, folders, titles and lanes come back. What ran in them does not.</p>
 <h2 id="see-it">See it <a class="here" href="#see-it" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Are my sessions saved, and if not, why?</p>
@@ -45,29 +45,29 @@ review: NOT SAVED: more than 64 windows, last change written 3 h ago
 </code></pre>
 <p>The second name is yours, and no session may have it yet.</p>
 <h2 id="what-comes-back">What comes back <a class="here" href="#what-comes-back" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>Comes back</th>
-<th>Is gone</th>
+<tr role="row">
+<th role="columnheader" scope="col">Comes back</th>
+<th role="columnheader" scope="col">Is gone</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="Comes back">Windows and how they are divided</td>
-<td data-label="Is gone">Programs that were running</td>
+<tr role="row">
+<td role="cell" data-label="Comes back">Windows and how they are divided</td>
+<td role="cell" data-label="Is gone">Programs that were running</td>
 </tr>
-<tr>
-<td data-label="Comes back">The folder of each pane, or the nearest one above it that is left</td>
-<td data-label="Is gone">What stood on the screen</td>
+<tr role="row">
+<td role="cell" data-label="Comes back">The folder of each pane, or the nearest one above it that is left</td>
+<td role="cell" data-label="Is gone">What stood on the screen</td>
 </tr>
-<tr>
-<td data-label="Comes back">Task titles and lanes</td>
-<td data-label="Is gone">Unsaved text in an editor</td>
+<tr role="row">
+<td role="cell" data-label="Comes back">Task titles and lanes</td>
+<td role="cell" data-label="Is gone">Unsaved text in an editor</td>
 </tr>
-<tr>
-<td data-label="Comes back">Your own shell in each pane</td>
-<td data-label="Is gone">The agent itself</td>
+<tr role="row">
+<td role="cell" data-label="Comes back">Your own shell in each pane</td>
+<td role="cell" data-label="Is gone">The agent itself</td>
 </tr>
 </tbody>
 </table></div>
@@ -86,37 +86,37 @@ review: NOT SAVED: more than 64 windows, last change written 3 h ago
 <li>It keeps: <a href="../kovan/wiki-server.html">Server and session</a>. The tmux server that owns your terminals. They live on when the window closes.</li>
 <li>It keeps: <a href="../kovan/wiki-board.html">Task board</a>. A title and a lane for each pane, apart from what its agent does right now.</li>
 </ul>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th></th>
-<th></th>
+<tr role="row">
+<th role="columnheader" scope="col"></th>
+<th role="columnheader" scope="col"></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label=""><strong>Commands</strong></td>
-<td data-label=""><a href="../kovan/cli.html"><code>kovan save-workspace</code></a> · <a href="../kovan/cli.html"><code>kovan recover-workspace</code></a> · <a href="../kovan/cli.html"><code>kovan checkpoints</code></a> · <a href="../kovan/cli.html"><code>kovan kept</code></a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>Commands</strong></td>
+<td role="cell" data-label=""><a href="../kovan/cli.html"><code>kovan save-workspace</code></a> · <a href="../kovan/cli.html"><code>kovan recover-workspace</code></a> · <a href="../kovan/cli.html"><code>kovan checkpoints</code></a> · <a href="../kovan/cli.html"><code>kovan kept</code></a></td>
 </tr>
-<tr>
-<td data-label=""><strong>Settings</strong></td>
-<td data-label=""><a href="../kovan/settings.html"><code>KOVAN_CHECKPOINTS</code></a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>Settings</strong></td>
+<td role="cell" data-label=""><a href="../kovan/settings.html"><code>KOVAN_CHECKPOINTS</code></a></td>
 </tr>
-<tr>
-<td data-label=""><strong>Pane options</strong></td>
-<td data-label=""><a href="../kovan/settings.html#pane-options"><code>@kovan-unsaved</code></a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>Pane options</strong></td>
+<td role="cell" data-label=""><a href="../kovan/settings.html#pane-options"><code>@kovan-unsaved</code></a></td>
 </tr>
-<tr>
-<td data-label=""><strong>Go deeper</strong></td>
-<td data-label=""><a href="../kovan/workspace-recovery.html">Start a task and recover a workspace</a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>Go deeper</strong></td>
+<td role="cell" data-label=""><a href="../kovan/workspace-recovery.html">Start a task and recover a workspace</a></td>
 </tr>
-<tr>
-<td data-label=""><strong>In the code</strong></td>
-<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace.rs"><code>src/mux/workspace.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/agents.rs"><code>src/mux/workspace/agents.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/data.rs"><code>src/mux/workspace/data.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/last.rs"><code>src/mux/workspace/last.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/made.rs"><code>src/mux/workspace/made.rs</code></a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>In the code</strong></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace.rs"><code>src/mux/workspace.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/agents.rs"><code>src/mux/workspace/agents.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/data.rs"><code>src/mux/workspace/data.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/last.rs"><code>src/mux/workspace/last.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/made.rs"><code>src/mux/workspace/made.rs</code></a></td>
 </tr>
-<tr>
-<td data-label=""><strong>Proved by</strong></td>
-<td data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/last_layout.py"><code>last_layout.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/auto_checkpoint.sh"><code>auto_checkpoint.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/workspace.sh"><code>workspace.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/checkpoints.rs"><code>checkpoints.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/cut_save.sh"><code>cut_save.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/resume_offer.sh"><code>resume_offer.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept.sh"><code>kept.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/unsaved.sh"><code>unsaved.sh</code></a></td>
+<tr role="row">
+<td role="cell" data-label=""><strong>Proved by</strong></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/last_layout.py"><code>last_layout.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/auto_checkpoint.sh"><code>auto_checkpoint.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/workspace.sh"><code>workspace.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/checkpoints.rs"><code>checkpoints.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/cut_save.sh"><code>cut_save.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/resume_offer.sh"><code>resume_offer.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept.sh"><code>kept.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/unsaved.sh"><code>unsaved.sh</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -124,6 +124,6 @@ review: NOT SAVED: more than 64 windows, last change written 3 h ago
 </article><div class="steps"><a class="prev" href="../kovan/wiki-flow.html"><small>Before</small>Flow</a><a class="next" href="../kovan/wiki-review.html"><small>Next</small>Review</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/checkpoint.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#see-it">See it</a><a class="h2" href="#after-a-crash">After a crash</a><a class="h2" href="#what-comes-back">What comes back</a><a class="h2" href="#good-to-know">Good to know</a><a class="h2" href="#near-it">Near it</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

@@ -23,38 +23,38 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="uygulamayı-kendiniz-derleyin-ve-değiştirin">Uygulamayı kendiniz derleyin ve değiştirin</h1>
-<div class="table"><table>
+<main id="text"><article><h1 id="uygulamayı-kendiniz-derleyin-ve-değiştirin">Uygulamayı kendiniz derleyin ve değiştirin</h1><details class="local"><summary>Bu sayfada</summary><nav aria-label="Bu sayfada"><a class="h2" href="#uygulamayı-telefona-yükleyin">Uygulamayı telefona yükleyin</a><a class="h2" href="#test-edin">Test edin</a><a class="h2" href="#değiştirin">Değiştirin</a></nav></details>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>Klasör</th>
-<th>Ne var?</th>
+<tr role="row">
+<th role="columnheader" scope="col">Klasör</th>
+<th role="columnheader" scope="col">Ne var?</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="Klasör"><code>server/</code></td>
-<td data-label="Ne var?"><code>kovan-app serve</code> ve <code>kovan-app pair</code>: KOVAN'ın çalıştığı bilgisayardaki küçük HTTPS sunucusu. Python 3.11 ya da sonrası yeter, kurulacak paket yoktur. KOVAN'ı ve terminal çekirdeğini sabit komutlarla çalıştırır, yanıtları eşleşmiş telefonlara verir.</td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>server/</code></td>
+<td role="cell" data-label="Ne var?"><code>kovan-app serve</code> ve <code>kovan-app pair</code>: KOVAN'ın çalıştığı bilgisayardaki küçük HTTPS sunucusu. Python 3.11 ya da sonrası yeter, kurulacak paket yoktur. KOVAN'ı ve terminal çekirdeğini sabit komutlarla çalıştırır, yanıtları eşleşmiş telefonlara verir.</td>
 </tr>
-<tr>
-<td data-label="Klasör"><code>ios/KovanApp/</code></td>
-<td data-label="Ne var?">SwiftUI uygulaması. Xcode ile eşlenen bir klasördür: buraya eklenen dosyalar, projeyi düzenlemeden derlenir.</td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>ios/KovanApp/</code></td>
+<td role="cell" data-label="Ne var?">SwiftUI uygulaması. Xcode ile eşlenen bir klasördür: buraya eklenen dosyalar, projeyi düzenlemeden derlenir.</td>
 </tr>
-<tr>
-<td data-label="Klasör"><code>ios/KovanKit/</code></td>
-<td data-label="Ne var?">Veri, eşleştirme ve kurallar; ekran içermez. Testleri Mac'te çalışır.</td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>ios/KovanKit/</code></td>
+<td role="cell" data-label="Ne var?">Veri, eşleştirme ve kurallar; ekran içermez. Testleri Mac'te çalışır.</td>
 </tr>
-<tr>
-<td data-label="Klasör"><code>ios/KovanTerminal/</code></td>
-<td data-label="Ne var?">Canlı terminal. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/ios/KovanTerminal/README.md">Kendi sayfası (İngilizce)</a></td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>ios/KovanTerminal/</code></td>
+<td role="cell" data-label="Ne var?">Canlı terminal. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/ios/KovanTerminal/README.md">Kendi sayfası (İngilizce)</a></td>
 </tr>
-<tr>
-<td data-label="Klasör"><code>android/</code></td>
-<td data-label="Ne var?">Android uygulaması. Yapılıyor, henüz bir paketi yok. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/android/README.md">Kendi sayfası (İngilizce)</a></td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>android/</code></td>
+<td role="cell" data-label="Ne var?">Android uygulaması. Yapılıyor, henüz bir paketi yok. <a href="https://github.com/umitkacar/kovan-z-app/blob/main/android/README.md">Kendi sayfası (İngilizce)</a></td>
 </tr>
-<tr>
-<td data-label="Klasör"><code>tests/</code></td>
-<td data-label="Ne var?">Sunucunun gerçek bir KOVAN ile, metinlerin iki dilde ve bu sayfaların testleri.</td>
+<tr role="row">
+<td role="cell" data-label="Klasör"><code>tests/</code></td>
+<td role="cell" data-label="Ne var?">Sunucunun gerçek bir KOVAN ile, metinlerin iki dilde ve bu sayfaların testleri.</td>
 </tr>
 </tbody>
 </table></div>
@@ -79,6 +79,6 @@ KOVAN_BIN=/absolute/path/to/kovan python3 -m unittest discover -s tests -t .
 </article><div class="steps"><a class="prev" href="privacy.html"><small>Önceki</small>Gizlilik</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/develop.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#uygulamayı-telefona-yükleyin">Uygulamayı telefona yükleyin</a><a class="h2" href="#test-edin">Test edin</a><a class="h2" href="#değiştirin">Değiştirin</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

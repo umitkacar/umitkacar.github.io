@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="sunucuyu-linuxta-açık-tutma">Sunucuyu Linux'ta açık tutma</h1>
+<main id="text"><article><h1 id="sunucuyu-linuxta-açık-tutma">Sunucuyu Linux'ta açık tutma</h1><details class="local"><summary>Bu sayfada</summary><nav aria-label="Bu sayfada"><a class="h2" href="#açın">Açın</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#telefon-onu-bulamıyorsa">Telefon onu bulamıyorsa</a><a class="h2" href="#bilgisayarı-buluyor-ama-ajan-başlamıyorsa">Bilgisayarı buluyor ama ajan başlamıyorsa</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></nav></details>
 <p>İlk kez mi buradasınız? <a href="start.html">Başlangıç</a> sayfasından başlayın. Orada sunucu, açık kalan bir pencerede çalışır. Bu sayfa, telefona o pencere olmadan, yeniden başladıktan sonra da yanıt verecek bir bilgisayar içindir. Ubuntu 24.04'te denendi.</p>
 <h2 id="açın">Açın <a class="here" href="#açın" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Önce üç şey hazır olmalı: <a href="start.html">Başlangıç</a> sayfasındaki gibi <code>kovan</code> ve <code>~/kovan-app</code>, bir de elle bir kez başlattığınız sunucu; böylece satırınızı bilirsiniz.</p>
@@ -51,33 +51,33 @@ END
 </code></pre>
 <p><code>KillMode=process</code> satırına dokunmayın. Telefondan başlattığınız bir ajan bu sunucunun altında çalışıyor olabilir; o satır olmazsa sunucuyla birlikte kapanır.</p>
 <h2 id="göz-kulak-olun">Göz kulak olun <a class="here" href="#göz-kulak-olun" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>İş</th>
-<th>Komut</th>
+<tr role="row">
+<th role="columnheader" scope="col">İş</th>
+<th role="columnheader" scope="col">Komut</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="İş">Çalışıyor mu?</td>
-<td data-label="Komut"><code>systemctl --user status kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Çalışıyor mu?</td>
+<td role="cell" data-label="Komut"><code>systemctl --user status kovan-app</code></td>
 </tr>
-<tr>
-<td data-label="İş">Ne yazdı?</td>
-<td data-label="Komut"><code>journalctl --user -u kovan-app -n 20</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Ne yazdı?</td>
+<td role="cell" data-label="Komut"><code>journalctl --user -u kovan-app -n 20</code></td>
 </tr>
-<tr>
-<td data-label="İş">Güncellemeden ya da dosyayı değiştirdikten sonra yeniden başlatma</td>
-<td data-label="Komut"><code>systemctl --user daemon-reload</code>, ardından <code>systemctl --user restart kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Güncellemeden ya da dosyayı değiştirdikten sonra yeniden başlatma</td>
+<td role="cell" data-label="Komut"><code>systemctl --user daemon-reload</code>, ardından <code>systemctl --user restart kovan-app</code></td>
 </tr>
-<tr>
-<td data-label="İş">Telefon eşleştirme</td>
-<td data-label="Komut"><a href="start.html#3-kodu-gösterin">Başlangıç</a> sayfasındaki gibi, büyük bir pencerede <code>kovan-app pair</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Telefon eşleştirme</td>
+<td role="cell" data-label="Komut"><a href="start.html#3-kodu-gösterin">Başlangıç</a> sayfasındaki gibi, büyük bir pencerede <code>kovan-app pair</code></td>
 </tr>
-<tr>
-<td data-label="İş">Bilgisayar yeniden başlayana kadar durdurma</td>
-<td data-label="Komut"><code>systemctl --user stop kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Bilgisayar yeniden başlayana kadar durdurma</td>
+<td role="cell" data-label="Komut"><code>systemctl --user stop kovan-app</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -102,6 +102,6 @@ loginctl disable-linger
 </article><div class="steps"><a class="prev" href="mac.html"><small>Önceki</small>Mac&#x27;te</a><a class="next" href="troubleshooting.html"><small>Sonraki</small>Sorun giderme</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/run-on-linux.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#açın">Açın</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#telefon-onu-bulamıyorsa">Telefon onu bulamıyorsa</a><a class="h2" href="#bilgisayarı-buluyor-ama-ajan-başlamıyorsa">Bilgisayarı buluyor ama ajan başlamıyorsa</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

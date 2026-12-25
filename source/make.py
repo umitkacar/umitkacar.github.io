@@ -223,7 +223,8 @@ def render(book: Book, page: str, language: str, back: str):
             for tag in re.findall(r"</?([A-Za-z][\w-]*)", raw):
                 if tag.lower() not in ALLOWED: faults.append(f"{book.key}: {page} has <{tag}>")
     body = md.renderer.render(tokens, md.options, {})
-    body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+    # On a phone the rows become cards; the roles keep them a table for whoever hears the page.
+    body = body.replace("<table>", '<div class="table"><table role="table">').replace("</table>", "</table></div>").replace("<tr>", '<tr role="row">').replace("<td", '<td role="cell"').replace("<th>", '<th role="columnheader" scope="col">')
     body = re.sub(r'<h([23]) id="([^"]+)">(.*?)</h\1>', r'<h\1 id="\2">\3 <a class="here" href="#\2" aria-hidden="true" tabindex="-1">#</a></h\1>', body)
     return title, body, heads, sections, path, own
 
@@ -334,8 +335,10 @@ def main() -> None:
                 title, body, heads, sections, path, own = render(book, page, language, back)
                 note = "" if own else f'<p class="note">{s["english"] if book.pages[page]["group"] == "project" and "english" in s else s["missing"]}</p>'
                 step = "".join(f'<a class="{c}" href="{back}{book.web(order[k])}"><small>{s[c]}</small>{e(book.pages[order[k]]["title"][language])}</a>' for c, k in (("prev", n - 1), ("next", n + 1)) if 0 <= k < len(order))
-                article = f'<article{"" if own else " lang=en"}>{note}{body}</article><div class="steps">{step}</div><p class="small"><a href="{book.repo}/blob/main/{path}">{s["source"]}</a></p>'
                 toc = "".join(f'<a class="{tag}" href="#{a}">{e(w)}</a>' for tag, a, w in heads)
+                if len(heads) > 1:   # on a narrow window the places of the page fold up below its title
+                    body = body.replace("</h1>", f'</h1><details class="local"><summary>{s["here"]}</summary><nav aria-label="{s["here"]}">{toc}</nav></details>', 1)
+                article = f'<article{"" if own else " lang=en"}>{note}{body}</article><div class="steps">{step}</div><p class="small"><a href="{book.repo}/blob/main/{path}">{s["source"]}</a></p>'
                 put(book.web(page), frame(book, page, language, title, book.pages[page]["line"][language], article, f'<aside aria-label="{s["here"]}"><b>{s["here"]}</b>{toc}</aside>' if len(heads) > 1 else ""))
                 index += [[book.web(page), book.pages[page]["title"][language], a, h, re.sub(r"\s+", " ", w).strip()] for a, h, w in sections]
                 count += 1

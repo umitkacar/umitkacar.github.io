@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="start-your-agents-on-your-iphone">Start: your agents on your iPhone</h1>
+<main id="text"><article><h1 id="start-your-agents-on-your-iphone">Start: your agents on your iPhone</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#let-your-agent-do-the-computers-part">Let your agent do the computer&#x27;s part</a><a class="h2" href="#1-get-the-small-server">1. Get the small server</a><a class="h2" href="#2-start-it">2. Start it</a><a class="h2" href="#3-show-the-code">3. Show the code</a><a class="h2" href="#4-scan-it">4. Scan it</a><a class="h2" href="#after-a-restart-of-the-computer">After a restart of the computer</a><a class="h2" href="#allow-and-deny-on-the-phone">Allow and Deny on the phone</a><a class="h2" href="#write-to-an-agent-that-is-working">Write to an agent that is working</a><a class="h2" href="#speak-a-message">Speak a message</a><a class="h2" href="#pick-a-command-from-the-list">Pick a command from the list</a><a class="h2" href="#send-a-photo-or-a-file">Send a photo or a file</a><a class="h2" href="#get-a-file-from-your-agent">Get a file from your agent</a><a class="h2" href="#see-what-has-changed">See what has changed</a><a class="h2" href="#which-agents-have-finished">Which agents have finished</a><a class="h2" href="#at-home-and-outside">At home and outside</a><a class="h2" href="#a-second-computer-without-a-code">A second computer without a code</a><a class="h2" href="#take-it-off-again">Take it off again</a></nav></details>
 <p>About ten minutes, once. After that, opening the app is enough.</p>
 <blockquote>
 <p><strong>For now you need a Mac with Xcode.</strong> Only from there does the app come onto the iPhone today, by cable: <a href="develop.html#put-the-app-on-a-phone">how</a>, and it takes some minutes more. With a Linux computer alone you can set up the computer's side, and the phone waits until the app is in the App Store.</p>
@@ -145,29 +145,29 @@ chmod 600 ~/.config/kovan-app/machines.toml
 <p><strong>On the phone</strong> tap the name above the hive. Under &quot;Known to&quot; and the name of the first computer stands the other one. Tap it, then <strong>Add studio</strong>, and show your face or type the passcode of the phone. Nobody has to answer <code>y</code> at the second computer.</p>
 <p><strong>What you trust:</strong> the phone takes the second computer for yours because the first one says so. If you are not sure of the first, scan the code at the second one instead.</p>
 <p><strong>Take it back</strong>, on the second computer:</p>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>Type</th>
-<th>What it does</th>
+<tr role="row">
+<th role="columnheader" scope="col">Type</th>
+<th role="columnheader" scope="col">What it does</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="Type"><code>kovan-app devices</code></td>
-<td data-label="What it does">shows each phone, with its ID and who has brought it</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app devices</code></td>
+<td role="cell" data-label="What it does">shows each phone, with its ID and who has brought it</td>
 </tr>
-<tr>
-<td data-label="Type"><code>kovan-app revoke DEVICE_ID</code></td>
-<td data-label="What it does">this one is out at once</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app revoke DEVICE_ID</code></td>
+<td role="cell" data-label="What it does">this one is out at once</td>
 </tr>
-<tr>
-<td data-label="Type"><code>kovan-app revoke --introduced-by NAME</code></td>
-<td data-label="What it does">all that this computer has brought are out</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app revoke --introduced-by NAME</code></td>
+<td role="cell" data-label="What it does">all that this computer has brought are out</td>
 </tr>
-<tr>
-<td data-label="Type"><code>kovan-app introductions off</code></td>
-<td data-label="What it does">nobody brings one any more</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app introductions off</code></td>
+<td role="cell" data-label="What it does">nobody brings one any more</td>
 </tr>
 </tbody>
 </table></div>
@@ -184,6 +184,6 @@ chmod 600 ~/.config/kovan-app/machines.toml
 </article><div class="steps"><a class="next" href="pairing.html"><small>Next</small>Pairing</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/start.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#let-your-agent-do-the-computers-part">Let your agent do the computer&#x27;s part</a><a class="h2" href="#1-get-the-small-server">1. Get the small server</a><a class="h2" href="#2-start-it">2. Start it</a><a class="h2" href="#3-show-the-code">3. Show the code</a><a class="h2" href="#4-scan-it">4. Scan it</a><a class="h2" href="#after-a-restart-of-the-computer">After a restart of the computer</a><a class="h2" href="#allow-and-deny-on-the-phone">Allow and Deny on the phone</a><a class="h2" href="#write-to-an-agent-that-is-working">Write to an agent that is working</a><a class="h2" href="#speak-a-message">Speak a message</a><a class="h2" href="#pick-a-command-from-the-list">Pick a command from the list</a><a class="h2" href="#send-a-photo-or-a-file">Send a photo or a file</a><a class="h2" href="#get-a-file-from-your-agent">Get a file from your agent</a><a class="h2" href="#see-what-has-changed">See what has changed</a><a class="h2" href="#which-agents-have-finished">Which agents have finished</a><a class="h2" href="#at-home-and-outside">At home and outside</a><a class="h2" href="#a-second-computer-without-a-code">A second computer without a code</a><a class="h2" href="#take-it-off-again">Take it off again</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

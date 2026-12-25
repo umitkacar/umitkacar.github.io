@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><b>Telefon uygulaması</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlangıç</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Eşleştirme</span></a><a href="mac.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Mac&#x27;te</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Linux&#x27;ta</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Sorun giderme</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Gizlilik</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Kendiniz derleyin</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="sunucuyu-macte-açık-tutma">Sunucuyu Mac'te açık tutma</h1>
+<main id="text"><article><h1 id="sunucuyu-macte-açık-tutma">Sunucuyu Mac'te açık tutma</h1><details class="local"><summary>Bu sayfada</summary><nav aria-label="Bu sayfada"><a class="h2" href="#bir-kez">Bir kez</a><a class="h2" href="#başlatın">Başlatın</a><a class="h2" href="#telefonu-eşleştirin">Telefonu eşleştirin</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#i̇sterseniz-oturum-açılınca-başlasın">İsterseniz: oturum açılınca başlasın</a></nav></details>
 <p>İlk kez mi buradasınız? <a href="start.html">Başlangıç</a> sayfasından başlayın. Bu sayfada her günün ayrıntıları var.</p>
 <p>Telefon kullanılırken Mac'te <code>kovan-app serve</code> çalışmalıdır. Bu sayfa komutları verir. Buradaki hiçbir şey açılış öğesi ya da arka plan hizmeti kurmaz: onu, açık tuttuğunuz bir terminal penceresinde siz başlatırsınız.</p>
 <h2 id="bir-kez">Bir kez <a class="here" href="#bir-kez" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -59,49 +59,49 @@
 <p><code>pair</code>, sunucunun yanıt verip vermediğini denetlemez. Başlattığınız pencere açık kalsın; sunucu durduysa önce onu yeniden başlatın, sonra yeni bir kod için <code>pair</code> komutunu yeniden çalıştırın.</p>
 <p>QR kodu Kovan-Z ile okutun. Telefon isteyince pencere telefonun adını ve 6 rakamı gösterir: yalnızca telefonda aynı rakamlar varsa <code>y</code> yazın. Kod 5 dakika ve tek telefon için geçerlidir. O pencerede Ctrl-C, telefon okutmuş olsun olmasın, kodu hemen kapatır. Pencerenin son satırında bu kodla eşleşen telefonun kimliği yazar (<code>revoke</code> bu kimliği ister).</p>
 <h2 id="göz-kulak-olun">Göz kulak olun <a class="here" href="#göz-kulak-olun" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>İş</th>
-<th>Komut</th>
+<tr role="row">
+<th role="columnheader" scope="col">İş</th>
+<th role="columnheader" scope="col">Komut</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="İş">Eşleşen telefonları listeleme</td>
-<td data-label="Komut"><code>kovan-app devices</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Eşleşen telefonları listeleme</td>
+<td role="cell" data-label="Komut"><code>kovan-app devices</code></td>
 </tr>
-<tr>
-<td data-label="İş">Bir telefonun eşleştirmesini kaldırma (sonraki isteği reddedilir)</td>
-<td data-label="Komut"><code>kovan-app revoke DEVICE_ID</code></td>
+<tr role="row">
+<td role="cell" data-label="İş">Bir telefonun eşleştirmesini kaldırma (sonraki isteği reddedilir)</td>
+<td role="cell" data-label="Komut"><code>kovan-app revoke DEVICE_ID</code></td>
 </tr>
-<tr>
-<td data-label="İş">Claude Code için telefonda İzin ver ve Reddet</td>
-<td data-label="Komut"><code>kovan-app hook --print claude</code> bir ayar yazar; onu <code>~/.claude/settings.json</code> dosyasına, oradakilerin yanına siz ekleyin ve yeni bir oturum başlatın</td>
+<tr role="row">
+<td role="cell" data-label="İş">Claude Code için telefonda İzin ver ve Reddet</td>
+<td role="cell" data-label="Komut"><code>kovan-app hook --print claude</code> bir ayar yazar; onu <code>~/.claude/settings.json</code> dosyasına, oradakilerin yanına siz ekleyin ve yeni bir oturum başlatın</td>
 </tr>
-<tr>
-<td data-label="İş">Mac yeniden başladıktan sonra</td>
-<td data-label="Komut">KOVAN oturumunu başlatın, sonra yukarıdaki komutu yeniden çalıştırın; telefonlar eşleşmiş kalır</td>
+<tr role="row">
+<td role="cell" data-label="İş">Mac yeniden başladıktan sonra</td>
+<td role="cell" data-label="Komut">KOVAN oturumunu başlatın, sonra yukarıdaki komutu yeniden çalıştırın; telefonlar eşleşmiş kalır</td>
 </tr>
-<tr>
-<td data-label="İş">Telefon eşleşti ama oturum göstermiyor</td>
-<td data-label="Komut"><code>serve</code>, oturumlarınızdan başka bir sunucuyu okuyor: durdurun ve onları listeleyen <code>-L</code>/<code>-S</code> ile başlatın</td>
+<tr role="row">
+<td role="cell" data-label="İş">Telefon eşleşti ama oturum göstermiyor</td>
+<td role="cell" data-label="Komut"><code>serve</code>, oturumlarınızdan başka bir sunucuyu okuyor: durdurun ve onları listeleyen <code>-L</code>/<code>-S</code> ile başlatın</td>
 </tr>
-<tr>
-<td data-label="İş">Telefon sunucuya ulaşılamadığını söylüyor</td>
-<td data-label="Komut">Pencere hâlâ açık mı, Mac uyanık mı, Tailscale iki yanda da açık mı? Ağınızın kuralları telefona <code>serve</code> kapısını açıyor mu? Başka bir bilgisayardan <code>curl -k https://ADRES:8765/v1/health</code>, sunucu o adresten gerçekten ulaşılabiliyorsa <code>401</code> yanıtını verir; zaman aşımı ulaşılamadığını gösterir.</td>
+<tr role="row">
+<td role="cell" data-label="İş">Telefon sunucuya ulaşılamadığını söylüyor</td>
+<td role="cell" data-label="Komut">Pencere hâlâ açık mı, Mac uyanık mı, Tailscale iki yanda da açık mı? Ağınızın kuralları telefona <code>serve</code> kapısını açıyor mu? Başka bir bilgisayardan <code>curl -k https://ADRES:8765/v1/health</code>, sunucu o adresten gerçekten ulaşılabiliyorsa <code>401</code> yanıtını verir; zaman aşımı ulaşılamadığını gösterir.</td>
 </tr>
-<tr>
-<td data-label="İş"><code>serve</code>, &quot;is no address of this computer for the moment&quot; diyor</td>
-<td data-label="Komut">Mac o ağdan ayrıldı ya da Tailscale kapalı. Adres geri gelince kapı kendiliğinden açılır; öteki adres çalışmayı sürdürür</td>
+<tr role="row">
+<td role="cell" data-label="İş"><code>serve</code>, &quot;is no address of this computer for the moment&quot; diyor</td>
+<td role="cell" data-label="Komut">Mac o ağdan ayrıldı ya da Tailscale kapalı. Adres geri gelince kapı kendiliğinden açılır; öteki adres çalışmayı sürdürür</td>
 </tr>
-<tr>
-<td data-label="İş"><code>serve</code>, &quot;another network gives this computer&quot; diye bir adres yazıyor</td>
-<td data-label="Komut">Yabancı bir ağdasınız ve kapı orada bilerek kapalı. O ağda da telefonlara yanıt vermek için <code>serve</code>'i yeniden başlatın</td>
+<tr role="row">
+<td role="cell" data-label="İş"><code>serve</code>, &quot;another network gives this computer&quot; diye bir adres yazıyor</td>
+<td role="cell" data-label="Komut">Yabancı bir ağdasınız ve kapı orada bilerek kapalı. O ağda da telefonlara yanıt vermek için <code>serve</code>'i yeniden başlatın</td>
 </tr>
-<tr>
-<td data-label="İş">Telefon sertifikanın değiştiğini söylüyor</td>
-<td data-label="Komut">Durum klasörü değişti: telefonu yeniden eşleştirin</td>
+<tr role="row">
+<td role="cell" data-label="İş">Telefon sertifikanın değiştiğini söylüyor</td>
+<td role="cell" data-label="Komut">Durum klasörü değişti: telefonu yeniden eşleştirin</td>
 </tr>
 </tbody>
 </table></div>
@@ -110,6 +110,6 @@
 </article><div class="steps"><a class="prev" href="pairing.html"><small>Önceki</small>Eşleştirme</a><a class="next" href="linux.html"><small>Sonraki</small>Linux&#x27;ta</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/run-on-mac.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-kez">Bir kez</a><a class="h2" href="#başlatın">Başlatın</a><a class="h2" href="#telefonu-eşleştirin">Telefonu eşleştirin</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#i̇sterseniz-oturum-açılınca-başlasın">İsterseniz: oturum açılınca başlasın</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

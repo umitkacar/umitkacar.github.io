@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="keep-the-server-running-on-linux">Keep the server running on Linux</h1>
+<main id="text"><article><h1 id="keep-the-server-running-on-linux">Keep the server running on Linux</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#switch-it-on">Switch it on</a><a class="h2" href="#look-after-it">Look after it</a><a class="h2" href="#when-the-phone-does-not-find-it">When the phone does not find it</a><a class="h2" href="#when-it-finds-the-computer-and-no-agent-starts">When it finds the computer and no agent starts</a><a class="h2" href="#take-it-off-again">Take it off again</a></nav></details>
 <p>First time here? Begin with <a href="start.html">Start</a>. There the server runs in a window that stays open. This page is for a computer that shall answer the phone without that window, also after a restart. Tried on Ubuntu 24.04.</p>
 <h2 id="switch-it-on">Switch it on <a class="here" href="#switch-it-on" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Three things have to be there first: <code>kovan</code> and <code>~/kovan-app</code> as in <a href="start.html">Start</a>, and the server that you have started by hand once, so that you know its line.</p>
@@ -52,33 +52,33 @@ END
 <p>Written like this, the server begins without anything of an agent. When an agent starts <code>serve</code> by hand all the same, it forgets what belongs to the session of that agent, so no agent that a phone starts gets it. Your own settings and your sign-in stay.</p>
 <p>Leave <code>KillMode=process</code> where it is. An agent that you start from the phone can be a child of this server, and without that line she would end with it.</p>
 <h2 id="look-after-it">Look after it <a class="here" href="#look-after-it" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>Task</th>
-<th>Command</th>
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">Command</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="Task">Does it run?</td>
-<td data-label="Command"><code>systemctl --user status kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="Task">Does it run?</td>
+<td role="cell" data-label="Command"><code>systemctl --user status kovan-app</code></td>
 </tr>
-<tr>
-<td data-label="Task">What did it say?</td>
-<td data-label="Command"><code>journalctl --user -u kovan-app -n 20</code></td>
+<tr role="row">
+<td role="cell" data-label="Task">What did it say?</td>
+<td role="cell" data-label="Command"><code>journalctl --user -u kovan-app -n 20</code></td>
 </tr>
-<tr>
-<td data-label="Task">Start it again, after an update or a change of the file</td>
-<td data-label="Command"><code>systemctl --user daemon-reload</code>, then <code>systemctl --user restart kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="Task">Start it again, after an update or a change of the file</td>
+<td role="cell" data-label="Command"><code>systemctl --user daemon-reload</code>, then <code>systemctl --user restart kovan-app</code></td>
 </tr>
-<tr>
-<td data-label="Task">Pair a phone</td>
-<td data-label="Command"><code>kovan-app pair</code> in a large window, as in <a href="start.html#3-show-the-code">Start</a></td>
+<tr role="row">
+<td role="cell" data-label="Task">Pair a phone</td>
+<td role="cell" data-label="Command"><code>kovan-app pair</code> in a large window, as in <a href="start.html#3-show-the-code">Start</a></td>
 </tr>
-<tr>
-<td data-label="Task">Stop it until the next start of the computer</td>
-<td data-label="Command"><code>systemctl --user stop kovan-app</code></td>
+<tr role="row">
+<td role="cell" data-label="Task">Stop it until the next start of the computer</td>
+<td role="cell" data-label="Command"><code>systemctl --user stop kovan-app</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -103,6 +103,6 @@ loginctl disable-linger
 </article><div class="steps"><a class="prev" href="mac.html"><small>Before</small>On a Mac</a><a class="next" href="troubleshooting.html"><small>Next</small>Troubleshooting</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/run-on-linux.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#switch-it-on">Switch it on</a><a class="h2" href="#look-after-it">Look after it</a><a class="h2" href="#when-the-phone-does-not-find-it">When the phone does not find it</a><a class="h2" href="#when-it-finds-the-computer-and-no-agent-starts">When it finds the computer and no agent starts</a><a class="h2" href="#take-it-off-again">Take it off again</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

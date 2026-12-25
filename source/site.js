@@ -11,18 +11,24 @@
     button.type = "button"; button.className = "copy"; button.textContent = tr ? "Kopyala" : "Copy";
     button.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(block.querySelector("code").textContent.replace(/\n$/, "")); button.textContent = tr ? "Kopyalandı" : "Copied"; }
-      catch { getSelection().selectAllChildren(block.querySelector("code")); }
+      catch { getSelection().selectAllChildren(block.querySelector("code")); button.textContent = tr ? "Seçildi, şimdi kopyalayın" : "Selected, now copy it"; }
       setTimeout(() => { button.textContent = tr ? "Kopyala" : "Copy"; }, 1600);
     });
     const around = document.createElement("div"); around.className = "code"; block.replaceWith(around); around.append(block, button);
   }
 
-  const places = [...document.querySelectorAll("aside a")];
-  if (places.length && "IntersectionObserver" in window) {
-    const seen = new IntersectionObserver((entries) => {
-      for (const one of entries) if (one.isIntersecting) for (const a of places) a.classList.toggle("now", a.hash === "#" + CSS.escape(one.target.id) || decodeURIComponent(a.hash.slice(1)) === one.target.id);
-    }, { rootMargin: "-15% 0px -70% 0px" });
-    document.querySelectorAll("article h2, article h3").forEach((h) => seen.observe(h));
+  // The heading that was passed last is the place, whichever way one scrolls.
+  const places = [...document.querySelectorAll("aside a")], heads = [...document.querySelectorAll("article h2, article h3")];
+  if (places.length) {
+    let due = false;
+    const place = () => {
+      due = false;
+      const line = document.querySelector("header").getBoundingClientRect().bottom + 90, end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const now = end ? heads.at(-1) : heads.filter((h) => h.getBoundingClientRect().top <= line).at(-1);
+      for (const a of places) { const on = !!now && decodeURIComponent(a.hash.slice(1)) === now.id; a.classList.toggle("now", on); on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"); }
+    };
+    const soon = () => { if (!due) { due = true; requestAnimationFrame(place); } };
+    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon); place();
   }
 
   const map = document.querySelector(".map");
@@ -46,7 +52,8 @@
   const flat = (t) => t.toLocaleLowerCase(tr ? "tr" : "en").replaceAll("ı", "i").normalize("NFD").replace(/\p{M}/gu, "");
   let index = null, asked = false;
   // The words of all pages come only when somebody searches.
-  const fetchWords = () => { if (asked) return; asked = true; const s = document.createElement("script"); s.src = field.dataset.back + "words.js"; s.onload = look; document.head.append(s); };
+  const fetchWords = () => { if (asked) return; asked = true; const s = document.createElement("script"); s.src = field.dataset.back + "words.js"; s.onload = () => { if (document.activeElement === field) look(); };
+    s.onerror = () => { asked = false; s.remove(); const p = document.createElement("p"); p.textContent = tr ? "Arama yüklenemedi. Yeniden yazmayı deneyin." : "Search could not be loaded. Type again to try once more."; found.replaceChildren(p); found.hidden = false; }; document.head.append(s); };
   const look = () => {
     if (!window.WORDS) { fetchWords(); return; }
     index ??= window.WORDS.map(([page, title, at, head, text]) => ({ page, title, at, head, text, h: flat(head), t: flat(text) }));
@@ -65,9 +72,11 @@
       a.append(i, b, s); found.append(a);
     }
   };
-  field.addEventListener("input", look); field.addEventListener("focus", look);
+  let back = false; // the field gets the focus back from a closed list: that opens nothing
+  field.addEventListener("input", look); field.addEventListener("focus", () => { if (!back) look(); });
+  field.closest(".search").addEventListener("focusout", (f) => { if (f.relatedTarget && !f.currentTarget.contains(f.relatedTarget)) found.hidden = true; });
   field.addEventListener("keydown", (k) => { if (k.key === "Escape") { found.hidden = true; field.blur(); } if (k.key === "Enter" || k.key === "ArrowDown") { const a = found.querySelector("a"); if (a) { k.preventDefault(); k.key === "Enter" ? a.click() : a.focus(); } } });
-  found.addEventListener("keydown", (k) => { const a = [...found.querySelectorAll("a")], n = a.indexOf(document.activeElement); if (k.key === "ArrowDown") { k.preventDefault(); a[Math.min(n + 1, a.length - 1)].focus(); } if (k.key === "ArrowUp") { k.preventDefault(); n > 0 ? a[n - 1].focus() : field.focus(); } if (k.key === "Escape") { found.hidden = true; field.focus(); } });
+  found.addEventListener("keydown", (k) => { const a = [...found.querySelectorAll("a")], n = a.indexOf(document.activeElement); if (k.key === "ArrowDown") { k.preventDefault(); a[Math.min(n + 1, a.length - 1)].focus(); } if (k.key === "ArrowUp") { k.preventDefault(); n > 0 ? a[n - 1].focus() : field.focus(); } if (k.key === "Escape") { found.hidden = true; back = true; field.focus(); back = false; } });
   found.addEventListener("click", () => { found.hidden = true; });
   document.addEventListener("click", (c) => { if (!c.target.closest(".search")) found.hidden = true; });
   document.addEventListener("keydown", (k) => { if (k.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { k.preventDefault(); field.focus(); } });

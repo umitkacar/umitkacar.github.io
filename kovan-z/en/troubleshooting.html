@@ -23,7 +23,7 @@
 </header>
 <div class="all">
 <details class="menu" open><summary>Contents</summary><nav aria-label="Contents"><b>The phone app</b><a href="start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Start</span></a><a href="pairing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg><span>Pairing</span></a><a href="mac.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>On a Mac</span></a><a href="linux.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>On Linux</span></a><a href="troubleshooting.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Troubleshooting</span></a><a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.500 7 10 4-1.500 7-5.500 7-10V6zM9 12l2 2 4-4"/></svg><span>Privacy</span></a><a href="develop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>Build it yourself</span></a><a class="book" href="kovan/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>KOVAN</span></a></nav></details>
-<main id="text"><article><h1 id="troubleshooting">Troubleshooting</h1>
+<main id="text"><article><h1 id="troubleshooting">Troubleshooting</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#on-the-phone">On the phone</a><a class="h2" href="#on-the-computer">On the computer</a><a class="h2" href="#my-phone-is-lost">My phone is lost</a><a class="h2" href="#nothing-here-fits">Nothing here fits</a></nav></details>
 <p>Find what you see, do what stands beside it.</p>
 <p><strong>First, three quick looks.</strong> They solve most of it.</p>
 <ol>
@@ -32,200 +32,200 @@
 <li>Pull the hive down to read again.</li>
 </ol>
 <h2 id="on-the-phone">On the phone <a class="here" href="#on-the-phone" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>You see</th>
-<th>What it means</th>
-<th>What to do</th>
+<tr role="row">
+<th role="columnheader" scope="col">You see</th>
+<th role="columnheader" scope="col">What it means</th>
+<th role="columnheader" scope="col">What to do</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="You see"><code>Computer unreachable</code></td>
-<td data-label="What it means">The server window is closed, the computer sleeps, or the phone left the network. What you see is the last reading, with its time.</td>
-<td data-label="What to do">The three quick looks above. The app also tries again by itself.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Computer unreachable</code></td>
+<td role="cell" data-label="What it means">The server window is closed, the computer sleeps, or the phone left the network. What you see is the last reading, with its time.</td>
+<td role="cell" data-label="What to do">The three quick looks above. The app also tries again by itself.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>The computer did not answer, or it is not the one from this code.</code></td>
-<td data-label="What it means">The server is not running, or the code is from another start.</td>
-<td data-label="What to do">Look at the server window, run <code>kovan-app pair</code> again and scan the new code.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>The computer did not answer, or it is not the one from this code.</code></td>
+<td role="cell" data-label="What it means">The server is not running, or the code is from another start.</td>
+<td role="cell" data-label="What to do">Look at the server window, run <code>kovan-app pair</code> again and scan the new code.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Not paired: the computer said no, the code expired, or another phone used it.</code></td>
-<td data-label="What it means">A code works once, for 5 minutes.</td>
-<td data-label="What to do">Run <code>kovan-app pair</code> again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Not paired: the computer said no, the code expired, or another phone used it.</code></td>
+<td role="cell" data-label="What it means">A code works once, for 5 minutes.</td>
+<td role="cell" data-label="What to do">Run <code>kovan-app pair</code> again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Allow local network access, then pairing continues</code></td>
-<td data-label="What it means">iOS is asking whether the app may talk to your computer.</td>
-<td data-label="What to do">Tap Allow. If you tapped no: Settings, Privacy &amp; Security, Local Network, and turn the app on.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Allow local network access, then pairing continues</code></td>
+<td role="cell" data-label="What it means">iOS is asking whether the app may talk to your computer.</td>
+<td role="cell" data-label="What to do">Tap Allow. If you tapped no: Settings, Privacy &amp; Security, Local Network, and turn the app on.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>No KOVAN sessions on this computer.</code></td>
-<td data-label="What it means">The server reads another KOVAN than your agents use.</td>
-<td data-label="What to do">Start it with the name your sessions use, usually <code>kovan-app serve -L kovan</code>. <code>kovan -L kovan inbox --all --json</code> must show them.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>No KOVAN sessions on this computer.</code></td>
+<td role="cell" data-label="What it means">The server reads another KOVAN than your agents use.</td>
+<td role="cell" data-label="What to do">Start it with the name your sessions use, usually <code>kovan-app serve -L kovan</code>. <code>kovan -L kovan inbox --all --json</code> must show them.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>The live terminal needs a newer KOVAN on the computer.</code></td>
-<td data-label="What it means">The computer's KOVAN or the server is older than the app.</td>
-<td data-label="What to do">Update KOVAN, run <code>git -C ~/kovan-app pull</code>, and start the server again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>The live terminal needs a newer KOVAN on the computer.</code></td>
+<td role="cell" data-label="What it means">The computer's KOVAN or the server is older than the app.</td>
+<td role="cell" data-label="What to do">Update KOVAN, run <code>git -C ~/kovan-app pull</code>, and start the server again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Watching only. Her window on the computer has more than one pane.</code></td>
-<td data-label="What it means">In a split window a key could reach the wrong agent.</td>
-<td data-label="What to do">Give the agent a window of her own, or look and write at the computer.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Watching only. Her window on the computer has more than one pane.</code></td>
+<td role="cell" data-label="What it means">In a split window a key could reach the wrong agent.</td>
+<td role="cell" data-label="What to do">Give the agent a window of her own, or look and write at the computer.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>She waits for your answer.</code> and no Allow or Deny</td>
-<td data-label="What it means">Claude Code does not hand its questions over yet, or this session is older than the setting.</td>
-<td data-label="What to do"><a href="start.html#allow-and-deny-on-the-phone">Add the setting</a> and start a new session. Until then answer in the terminal. Other agents have no such buttons yet.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>She waits for your answer.</code> and no Allow or Deny</td>
+<td role="cell" data-label="What it means">Claude Code does not hand its questions over yet, or this session is older than the setting.</td>
+<td role="cell" data-label="What to do"><a href="start.html#allow-and-deny-on-the-phone">Add the setting</a> and start a new session. Until then answer in the terminal. Other agents have no such buttons yet.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>This question can only be answered in the terminal.</code></td>
-<td data-label="What it means">It is not a yes or no: she shows a plan, or asks you to choose.</td>
-<td data-label="What to do">Tap to open the terminal and answer there.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>This question can only be answered in the terminal.</code></td>
+<td role="cell" data-label="What it means">It is not a yes or no: she shows a plan, or asks you to choose.</td>
+<td role="cell" data-label="What to do">Tap to open the terminal and answer there.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Turn on dictation for this language in the keyboard settings of the phone, then try again.</code></td>
-<td data-label="What it means">The phone turns speech into text by itself, and has to have the language for it.</td>
-<td data-label="What to do">Settings of the phone, General, Keyboard: switch dictation on and choose the language. Wait a moment on Wi-Fi, then try again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Turn on dictation for this language in the keyboard settings of the phone, then try again.</code></td>
+<td role="cell" data-label="What it means">The phone turns speech into text by itself, and has to have the language for it.</td>
+<td role="cell" data-label="What to do">Settings of the phone, General, Keyboard: switch dictation on and choose the language. Wait a moment on Wi-Fi, then try again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>This phone cannot turn this language into text by itself, so it does not listen.</code></td>
-<td data-label="What it means">Your phone or its iOS has no such language of its own. The app does not send your voice anywhere else.</td>
-<td data-label="What to do">Write, or use the microphone key of the keyboard, under Apple's own rules.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>This phone cannot turn this language into text by itself, so it does not listen.</code></td>
+<td role="cell" data-label="What it means">Your phone or its iOS has no such language of its own. The app does not send your voice anywhere else.</td>
+<td role="cell" data-label="What to do">Write, or use the microphone key of the keyboard, under Apple's own rules.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Look whether SSH works between them without a password.</code></td>
-<td data-label="What it means">The first computer did not get into the second one, or SSH wanted to ask something.</td>
-<td data-label="What to do">On the first computer, type <code>ssh -o BatchMode=yes studio true</code> with the name from your file. It must end without a word. Enter it once by hand if it does not know the other one yet. A key with a passphrase needs an SSH agent that the server knows, too.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Look whether SSH works between them without a password.</code></td>
+<td role="cell" data-label="What it means">The first computer did not get into the second one, or SSH wanted to ask something.</td>
+<td role="cell" data-label="What to do">On the first computer, type <code>ssh -o BatchMode=yes studio true</code> with the name from your file. It must end without a word. Enter it once by hand if it does not know the other one yet. A key with a passphrase needs an SSH agent that the server knows, too.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>or it is an older one. Start it there, then try again.</code></td>
-<td data-label="What it means">On the second computer no <code>kovan-app serve</code> runs with this account, or its version cannot do this yet.</td>
-<td data-label="What to do">Start it there. For a newer version: <code>git -C ~/kovan-app pull</code> there, then start it again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>or it is an older one. Start it there, then try again.</code></td>
+<td role="cell" data-label="What it means">On the second computer no <code>kovan-app serve</code> runs with this account, or its version cannot do this yet.</td>
+<td role="cell" data-label="What to do">Start it there. For a newer version: <code>git -C ~/kovan-app pull</code> there, then start it again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>Introductions are switched off on</code> and a name</td>
-<td data-label="What it means">Somebody has typed <code>kovan-app introductions off</code> there.</td>
-<td data-label="What to do">Scan its code, or type <code>kovan-app introductions on</code> there.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>Introductions are switched off on</code> and a name</td>
+<td role="cell" data-label="What it means">Somebody has typed <code>kovan-app introductions off</code> there.</td>
+<td role="cell" data-label="What to do">Scan its code, or type <code>kovan-app introductions on</code> there.</td>
 </tr>
-<tr>
-<td data-label="You see">The first computer &quot;does not know&quot; the other one &quot;any more&quot;</td>
-<td data-label="What it means">Its name has gone out of the file, or <code>input = true</code> is missing.</td>
-<td data-label="What to do">Look into the file that stands behind <code>--machines</code>, then pull the hive down.</td>
+<tr role="row">
+<td role="cell" data-label="You see">The first computer &quot;does not know&quot; the other one &quot;any more&quot;</td>
+<td role="cell" data-label="What it means">Its name has gone out of the file, or <code>input = true</code> is missing.</td>
+<td role="cell" data-label="What to do">Look into the file that stands behind <code>--machines</code>, then pull the hive down.</td>
 </tr>
-<tr>
-<td data-label="You see">Letters too small, or lines cut off</td>
-<td data-label="What it means">The window on the computer is wider than the phone.</td>
-<td data-label="What to do">Spread two fingers, drag, or turn the phone on its side.</td>
+<tr role="row">
+<td role="cell" data-label="You see">Letters too small, or lines cut off</td>
+<td role="cell" data-label="What it means">The window on the computer is wider than the phone.</td>
+<td role="cell" data-label="What to do">Spread two fingers, drag, or turn the phone on its side.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="on-the-computer">On the computer <a class="here" href="#on-the-computer" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>You see</th>
-<th>What it means</th>
-<th>What to do</th>
+<tr role="row">
+<th role="columnheader" scope="col">You see</th>
+<th role="columnheader" scope="col">What it means</th>
+<th role="columnheader" scope="col">What to do</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="You see"><code>command not found: kovan-app</code></td>
-<td data-label="What it means">This window does not know the short name yet.</td>
-<td data-label="What to do">Open a new terminal window, or do <a href="start.html#1-get-the-small-server">step 1</a> again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>command not found: kovan-app</code></td>
+<td role="cell" data-label="What it means">This window does not know the short name yet.</td>
+<td role="cell" data-label="What to do">Open a new terminal window, or do <a href="start.html#1-get-the-small-server">step 1</a> again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>kovan not found: pass --kovan /absolute/path/to/kovan</code></td>
-<td data-label="What it means">The KOVAN installer leaves your PATH alone, so the server does not find it.</td>
-<td data-label="What to do"><code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>), then a new window. Or add <code>--kovan</code> with the path the installer printed.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>kovan not found: pass --kovan /absolute/path/to/kovan</code></td>
+<td role="cell" data-label="What it means">The KOVAN installer leaves your PATH alone, so the server does not find it.</td>
+<td role="cell" data-label="What to do"><code>echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc</code> (on Ubuntu <code>~/.bashrc</code>), then a new window. Or add <code>--kovan</code> with the path the installer printed.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>This computer's firewall is on.</code></td>
-<td data-label="What it means">The firewall of Ubuntu lets no phone in until you allow it. The phone says <code>Computer unreachable</code>, or that the computer did not answer; <code>curl</code> on the computer itself works all the same. An older server says nothing about it: look with <code>sudo ufw status</code>.</td>
-<td data-label="What to do"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>, with your own network in place of <code>192.168.0.0/24</code> (what stands behind <code>inet</code> in <code>ip -4 addr</code>, but not the line with <code>127.0.0.1</code>), and with the port that the server names. To take it back: <code>sudo ufw delete</code> and the rest of the same line. Another firewall, such as <code>firewalld</code> on Fedora, stops a phone in the same way, and <code>kovan-app</code> does not see it.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>This computer's firewall is on.</code></td>
+<td role="cell" data-label="What it means">The firewall of Ubuntu lets no phone in until you allow it. The phone says <code>Computer unreachable</code>, or that the computer did not answer; <code>curl</code> on the computer itself works all the same. An older server says nothing about it: look with <code>sudo ufw status</code>.</td>
+<td role="cell" data-label="What to do"><code>sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp</code>, with your own network in place of <code>192.168.0.0/24</code> (what stands behind <code>inet</code> in <code>ip -4 addr</code>, but not the line with <code>127.0.0.1</code>), and with the port that the server names. To take it back: <code>sudo ufw delete</code> and the rest of the same line. Another firewall, such as <code>firewalld</code> on Fedora, stops a phone in the same way, and <code>kovan-app</code> does not see it.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>needs Python 3.11+ built with OpenSSL</code></td>
-<td data-label="What it means">This is the old Python that comes with macOS.</td>
-<td data-label="What to do"><code>brew install python</code>, then a new terminal window.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>needs Python 3.11+ built with OpenSSL</code></td>
+<td role="cell" data-label="What it means">This is the old Python that comes with macOS.</td>
+<td role="cell" data-label="What to do"><code>brew install python</code>, then a new terminal window.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>port ... cannot be opened</code></td>
-<td data-label="What it means">Another program has this port, or another <code>kovan-app serve</code> runs with a folder of its own.</td>
-<td data-label="What to do">Use the one that runs, or take another port: add <code>--port 8766</code>, and pair again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>port ... cannot be opened</code></td>
+<td role="cell" data-label="What it means">Another program has this port, or another <code>kovan-app serve</code> runs with a folder of its own.</td>
+<td role="cell" data-label="What to do">Use the one that runs, or take another port: add <code>--port 8766</code>, and pair again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>no Tailscale address found</code></td>
-<td data-label="What it means">Tailscale is off.</td>
-<td data-label="What to do">Start Tailscale, or add <code>--host lan</code> for your own network.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>no Tailscale address found</code></td>
+<td role="cell" data-label="What it means">Tailscale is off.</td>
+<td role="cell" data-label="What to do">Start Tailscale, or add <code>--host lan</code> for your own network.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>this window is too small for the code</code></td>
-<td data-label="What it means">A new terminal window is often lower than the code, and a camera reads nothing of a half.</td>
-<td data-label="What to do">Make the window larger: the code appears by itself. Or <code>kovan-app pair --png code.png</code>, and open the picture.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>this window is too small for the code</code></td>
+<td role="cell" data-label="What it means">A new terminal window is often lower than the code, and a camera reads nothing of a half.</td>
+<td role="cell" data-label="What to do">Make the window larger: the code appears by itself. Or <code>kovan-app pair --png code.png</code>, and open the picture.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>no server is running</code></td>
-<td data-label="What it means"><code>kovan-app serve</code> has ended.</td>
-<td data-label="What to do">Start <code>kovan-app serve</code> in another window, leave it open, and run <code>kovan-app pair</code> again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>no server is running</code></td>
+<td role="cell" data-label="What it means"><code>kovan-app serve</code> has ended.</td>
+<td role="cell" data-label="What to do">Start <code>kovan-app serve</code> in another window, leave it open, and run <code>kovan-app pair</code> again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>only a private IPv4 address</code></td>
-<td data-label="What it means"><code>--host</code> names an address that the whole internet could reach.</td>
-<td data-label="What to do">Use the address in your own network, such as <code>192.168.0.20</code>.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>only a private IPv4 address</code></td>
+<td role="cell" data-label="What it means"><code>--host</code> names an address that the whole internet could reach.</td>
+<td role="cell" data-label="What to do">Use the address in your own network, such as <code>192.168.0.20</code>.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>is no address of this computer for the moment</code></td>
-<td data-label="What it means">The computer has left that network, or Tailscale is off.</td>
-<td data-label="What to do">Nothing. The address opens again by itself when it is back. Phones that are paired stay paired. If the computer has a new address for good and there is no Tailscale, pair once more.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>is no address of this computer for the moment</code></td>
+<td role="cell" data-label="What it means">The computer has left that network, or Tailscale is off.</td>
+<td role="cell" data-label="What to do">Nothing. The address opens again by itself when it is back. Phones that are paired stay paired. If the computer has a new address for good and there is no Tailscale, pair once more.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>runs already with this state folder</code></td>
-<td data-label="What it means"><code>serve</code> runs in another window.</td>
-<td data-label="What to do">Use that one, or stop it there with Ctrl-C.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>runs already with this state folder</code></td>
+<td role="cell" data-label="What it means"><code>serve</code> runs in another window.</td>
+<td role="cell" data-label="What to do">Use that one, or stop it there with Ctrl-C.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>names no computer that can be introduced</code></td>
-<td data-label="What it means">The file behind <code>--machines</code> has no computer with both <code>ssh</code> and <code>input = true</code>.</td>
-<td data-label="What to do"><a href="start.html#a-second-computer-without-a-code">Look at the smallest file that works</a>, then start the server again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>names no computer that can be introduced</code></td>
+<td role="cell" data-label="What it means">The file behind <code>--machines</code> has no computer with both <code>ssh</code> and <code>input = true</code>.</td>
+<td role="cell" data-label="What to do"><a href="start.html#a-second-computer-without-a-code">Look at the smallest file that works</a>, then start the server again.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>start `kovan-app serve` first</code></td>
-<td data-label="What it means"><code>pair</code> needs the server.</td>
-<td data-label="What to do">Start <code>kovan-app serve -L kovan</code> in another window.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>start `kovan-app serve` first</code></td>
+<td role="cell" data-label="What it means"><code>pair</code> needs the server.</td>
+<td role="cell" data-label="What to do">Start <code>kovan-app serve -L kovan</code> in another window.</td>
 </tr>
-<tr>
-<td data-label="You see"><code>the pairing code expired</code></td>
-<td data-label="What it means">More than 5 minutes have passed.</td>
-<td data-label="What to do">Run <code>kovan-app pair</code> again.</td>
+<tr role="row">
+<td role="cell" data-label="You see"><code>the pairing code expired</code></td>
+<td role="cell" data-label="What it means">More than 5 minutes have passed.</td>
+<td role="cell" data-label="What to do">Run <code>kovan-app pair</code> again.</td>
 </tr>
-<tr>
-<td data-label="You see">The QR code does not fit</td>
-<td data-label="What it means">The window is too small. The program says how large it has to be.</td>
-<td data-label="What to do">Enlarge the window, or run <code>kovan-app pair --png code.png</code> and open the picture. Delete it afterwards.</td>
+<tr role="row">
+<td role="cell" data-label="You see">The QR code does not fit</td>
+<td role="cell" data-label="What it means">The window is too small. The program says how large it has to be.</td>
+<td role="cell" data-label="What to do">Enlarge the window, or run <code>kovan-app pair --png code.png</code> and open the picture. Delete it afterwards.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="my-phone-is-lost">My phone is lost <a class="here" href="#my-phone-is-lost" aria-hidden="true" tabindex="-1">#</a></h2>
-<div class="table"><table>
+<div class="table"><table role="table">
 <thead>
-<tr>
-<th>Type</th>
-<th>What it does</th>
+<tr role="row">
+<th role="columnheader" scope="col">Type</th>
+<th role="columnheader" scope="col">What it does</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td data-label="Type"><code>kovan-app devices</code></td>
-<td data-label="What it does">shows your phones, each with its ID</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app devices</code></td>
+<td role="cell" data-label="What it does">shows your phones, each with its ID</td>
 </tr>
-<tr>
-<td data-label="Type"><code>kovan-app revoke DEVICE_ID</code></td>
-<td data-label="What it does">this one is out at once</td>
+<tr role="row">
+<td role="cell" data-label="Type"><code>kovan-app revoke DEVICE_ID</code></td>
+<td role="cell" data-label="What it does">this one is out at once</td>
 </tr>
 </tbody>
 </table></div>
@@ -235,6 +235,6 @@
 </article><div class="steps"><a class="prev" href="linux.html"><small>Before</small>On Linux</a><a class="next" href="privacy.html"><small>Next</small>Privacy</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#on-the-phone">On the phone</a><a class="h2" href="#on-the-computer">On the computer</a><a class="h2" href="#my-phone-is-lost">My phone is lost</a><a class="h2" href="#nothing-here-fits">Nothing here fits</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.9</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>
