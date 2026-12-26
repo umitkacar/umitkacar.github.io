@@ -41,6 +41,7 @@
 </code></pre>
 <ul>
 <li><code>caffeinate -is</code>, sunucu çalışırken Mac'in uyumasını önler (uyuyan bir Mac telefona yanıt veremez). Pencereyi kapatmak ya da Ctrl-C ikisini de durdurur.</li>
+<li>Bunu bir ajana değil, kendi terminalinizden başlatın. Yine de bir ajan başlattıysa <code>serve</code>, o ajanın oturumuna ait olduğunu bildiği ayarları unutur; böylece telefondan başlatılan ajanlara geçmezler. Benzeyen ama tanımadığı bir ayar kalır ve <code>serve</code> açılırken adını yazar. Kendi ayarlarınız ve oturum açma bilginiz kalır.</li>
 <li><code>-L kovan</code>, yukarıda <code>kovan start</code> komutunun kullandığı sunucudur. Telefon tam olarak <code>serve</code>'in adını verdiği sunucuyu görür: oturumlarınızı listeleyen <code>kovan</code> komutlarındaki <code>-L AD</code> ya da <code>-S /tam/yol/soket</code> değerinin aynısını kullanın. İkisi de yoksa <code>serve</code> tmux'un varsayılan sunucusunu okur; telefon eşleşir ama oturum göstermez.</li>
 <li>Eşleştirmeden önce bu sunucunun beklediğiniz oturumları listelediğine bakın: <code>kovan -L kovan inbox --all --json</code>.</li>
 <li><code>kovan</code>, <code>PATH</code> içinde değilse <code>--kovan /tam/yol/kovan</code> ekleyin.</li>
@@ -110,6 +111,6 @@
 </article><div class="steps"><a class="prev" href="pairing.html"><small>Önceki</small>Eşleştirme</a><a class="next" href="linux.html"><small>Sonraki</small>Linux&#x27;ta</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/run-on-mac.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-kez">Bir kez</a><a class="h2" href="#başlatın">Başlatın</a><a class="h2" href="#telefonu-eşleştirin">Telefonu eşleştirin</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#i̇sterseniz-oturum-açılınca-başlasın">İsterseniz: oturum açılınca başlasın</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

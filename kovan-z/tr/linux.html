@@ -49,6 +49,7 @@ END
 <p>Artık oturumunuz açık olduğu sürece çalışır. Kimse oturum açmamışken de çalışsın mı, örneğin ekranı olmayan bir bilgisayarda? O zaman bir kez:</p>
 <pre><code class="language-sh">loginctl enable-linger
 </code></pre>
+<p>Böyle yazıldığında sunucu, bir ajandan hiçbir şey almadan başlar. Yine de bir ajan <code>serve</code>'ü elle başlattıysa sunucu, o ajanın oturumuna ait olduğunu bildiği ayarları unutur; benzeyen ama tanımadığı bir ayar kalır ve açılırken adını yazar.</p>
 <p><code>KillMode=process</code> satırına dokunmayın. Telefondan başlattığınız bir ajan bu sunucunun altında çalışıyor olabilir; o satır olmazsa sunucuyla birlikte kapanır.</p>
 <h2 id="göz-kulak-olun">Göz kulak olun <a class="here" href="#göz-kulak-olun" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table role="table">
@@ -102,6 +103,6 @@ loginctl disable-linger
 </article><div class="steps"><a class="prev" href="mac.html"><small>Önceki</small>Mac&#x27;te</a><a class="next" href="troubleshooting.html"><small>Sonraki</small>Sorun giderme</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/tr/run-on-linux.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#açın">Açın</a><a class="h2" href="#göz-kulak-olun">Göz kulak olun</a><a class="h2" href="#telefon-onu-bulamıyorsa">Telefon onu bulamıyorsa</a><a class="h2" href="#bilgisayarı-buluyor-ama-ajan-başlamıyorsa">Bilgisayarı buluyor ama ajan başlamıyorsa</a><a class="h2" href="#kaldırmak-isterseniz">Kaldırmak isterseniz</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

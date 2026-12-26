@@ -81,19 +81,23 @@ chmod +x ~/.local/bin/kovan-app
 <p>Open Hive-Z on the iPhone, tap <strong>Scan pairing code</strong>, and allow the camera and the local network. Both screens show the same six digits. The computer asks whether this phone may read and type: answer <code>y</code>.</p>
 <p><strong>That is all.</strong> Your agents appear as bees. While the app is open, the queen calls when one of them needs you. Tap a bee to look into her terminal.</p>
 <p><strong>More than one computer?</strong> Pair each of them the same way, up to eight. One is open at a time: tap its name above the hive to change. What you write goes only to the computer whose name stands there. The first can also <a href="#a-second-computer-without-a-code">bring the phone to the others</a>.</p>
+<p><strong>A computer where you only look.</strong> KOVAN can be set up so that nobody types from outside. The app says so beside the agent. You can read there and answer her questions, and not write.</p>
 <h2 id="after-a-restart-of-the-computer">After a restart of the computer <a class="here" href="#after-a-restart-of-the-computer" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Open a terminal and type the line of step 2. Paired phones stay paired. The hive is empty then: start the first agent from the phone, or type <code>kovan start</code> at the computer. KOVAN asks there whether it shall bring your windows back: <kbd>Enter</kbd> does it, without the agents in them, and beside each one stands the line that lets her go on, such as <code>claude --continue</code>.</p>
 <h2 id="allow-and-deny-on-the-phone">Allow and Deny on the phone <a class="here" href="#allow-and-deny-on-the-phone" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Claude Code can hand its questions to your phone. It needs one setting for that, and you add it yourself:</p>
 <pre><code class="language-sh">kovan-app hook --print claude
 </code></pre>
-<p>This prints a few lines and changes nothing. Put them into <code>~/.claude/settings.json</code> on the computer, beside what stands there. If the file has a <code>hooks</code> part already, add only the inner part, <code>PermissionRequest</code>. Sessions of Claude Code that you start after that show <strong>Allow</strong> and <strong>Deny</strong> on the phone. The question stands at the computer too, and the first answer counts.</p>
+<p>This prints a few lines and changes nothing. Put them into <code>~/.claude/settings.json</code> on the computer, beside what stands there. If the file has a <code>hooks</code> part already, add only the inner part, <code>PermissionRequest</code>. Sessions of Claude Code that you start after that show <strong>Allow</strong> and <strong>Deny</strong> on the phone. The question stands at the computer too, and the first answer counts. That of a helper agent waits on the phone first, and comes onto the computer's screen when somebody uses the window of her agent there.</p>
 <p>Without this setting you answer in the terminal, also from the phone.</p>
 <h2 id="write-to-an-agent-that-is-working">Write to an agent that is working <a class="here" href="#write-to-an-agent-that-is-working" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Write as ever. While she works, your message stands in the talk with <strong>Goes when she is ready</strong>, and it goes by itself when she has finished. It waits on your phone and not on the computer, so keep this talk open until then. If you leave the talk before, nothing is lost: the words lie in the text field when you come back, and you send them again.</p>
+<p>Write as ever. While she works, your computer keeps the message and gives it to her when she is ready, for two hours at most. The page says until when. You can lock the phone or close the app. If she has said something new since you wrote, she is told at what time you wrote it.</p>
+<p>What could not be given to her comes back and says why. It stands in her talk, or in the <strong>Inbox</strong> under <strong>Came back</strong>, and nothing is sent again by itself.</p>
+<p>If the page says <strong>Keep this talk open until then</strong>, the message waits on your phone and goes only while the talk is open. The computer's <code>kovan-app</code> is older, or it keeps as many messages for this agent as it can, which is five.</p>
+<p>When the connection breaks while you send, the app asks the computer what became of the message. It does not send it a second time by itself. If no answer comes, it says that the message may have arrived. Look at the terminal then, before you send it again.</p>
 <ul>
-<li><strong>Take back</strong> puts the words into the text field.</li>
-<li><strong>Send now</strong> does not wait. She breaks off her sentence and reads your message; a command that runs goes on in the background. You see this button with Claude Code, when the computer knows its version.</li>
+<li><strong>Take back</strong> puts the words into the text field, as soon as the computer has let go of the message.</li>
+<li><strong>Send now</strong> does not wait. She breaks off her sentence and reads your message; a command that runs goes on in the background. You see this button with Claude Code, when the computer knows its version. If it is missing after an update of Claude Code, type <code>kovan-app check --try</code> on the computer. It tries the key on an agent of its own, without your account and without the net. That takes about five minutes, ten at most.</li>
 </ul>
 <p>While an agent asks you something, no message goes to her. Answer her first.</p>
 <h2 id="speak-a-message">Speak a message <a class="here" href="#speak-a-message" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -115,7 +119,7 @@ chmod +x ~/.local/bin/kovan-app
 <p>The <strong>Inbox</strong> shows first who waits for you, and below, under <strong>News</strong>, who is done. An agent that you have opened leaves the news. You can also swipe her row to the left and tap <strong>Seen</strong>, or tap <strong>All seen</strong> beside the head. She comes back when she has finished something new, also when the app was closed meanwhile. Whoever waits for you stays until you have answered.</p>
 <p>This works for Claude Code and Codex; another agent stays in the news until she works again. Each phone remembers by itself what you have seen there.</p>
 <h2 id="at-home-and-outside">At home and outside <a class="here" href="#at-home-and-outside" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>At home the phone talks to your computer directly, over your Wi-Fi. Outside it goes through <a href="https://tailscale.com">Tailscale</a>, your own private network: keep it on, on the phone and on the computer. Hive-Z changes from one to the other by itself, and you pair only once. For both ways, start the server with both addresses; <code>tailscale ip -4</code> shows the second one:</p>
+<p>At home the phone talks to your computer directly, over your Wi-Fi. Outside it goes through <a href="https://tailscale.com">Tailscale</a>, your own private network: keep it on, on the phone and on the computer. Hive-Z changes from one to the other by itself, and you pair only once. For both ways, end the server that runs (<kbd>Ctrl</kbd>+<kbd>C</kbd> in its window; your agents go on) and start it with both addresses; <code>tailscale ip -4</code> shows the second one:</p>
 <pre><code class="language-sh">kovan-app serve -L kovan --host lan --host 100.64.0.10
 </code></pre>
 <p>You need no SSH, and there is no server of ours in between. The connection is encrypted from the phone to your computer on both ways. Tailscale helps the two find each other; when no direct way exists, its servers pass on data that they cannot read.</p>
@@ -139,10 +143,10 @@ chmod 600 ~/.config/kovan-app/machines.toml
 </code></pre>
 <p><code>name</code> is what the phone shows, <code>ssh</code> is what you type behind <code>ssh</code>. <code>input = true</code> says that you want to type there. Without it a computer is only there to be watched, and the phone is not offered it.</p>
 <p>For one more computer change both names and run these lines again: it is added below, and what stands there stays. A name may stand there only once.</p>
-<p>Now start the server of the first computer with this file. Add what you use in step 2, such as <code>--host lan</code>:</p>
+<p>Now end the server that runs on the first computer (<kbd>Ctrl</kbd>+<kbd>C</kbd> in its window; your agents go on) and start it with this file. Add what you use in step 2, such as <code>--host lan</code>:</p>
 <pre><code class="language-sh">kovan-app serve -L kovan --machines ~/.config/kovan-app/machines.toml
 </code></pre>
-<p><strong>On the phone</strong> tap the name above the hive. Under &quot;Known to&quot; and the name of the first computer stands the other one. Tap it, then <strong>Add studio</strong>, and show your face or type the passcode of the phone. Nobody has to answer <code>y</code> at the second computer.</p>
+<p><strong>On the phone</strong> open <strong>Settings</strong>, <strong>Computers</strong>. (When you have two already, a tap on the name above the hive leads there as well.) Under &quot;Known to&quot; and the name of the first computer stands the other one. Tap it, then <strong>Add studio</strong>, and show your face or type the passcode of the phone. Nobody has to answer <code>y</code> at the second computer.</p>
 <p><strong>What you trust:</strong> the phone takes the second computer for yours because the first one says so. If you are not sure of the first, scan the code at the second one instead.</p>
 <p><strong>Take it back</strong>, on the second computer:</p>
 <div class="table"><table role="table">
@@ -174,16 +178,16 @@ chmod 600 ~/.config/kovan-app/machines.toml
 <p>A phone that you take off the first computer stays on the second until you take it off there too; <code>revoke</code> on the first tells you where. And <code>introductions off</code> is no wall: whoever can enter that computer by SSH can switch it on again.</p>
 <h2 id="take-it-off-again">Take it off again <a class="here" href="#take-it-off-again" aria-hidden="true" tabindex="-1">#</a></h2>
 <ol>
-<li>On the phone: Settings, <strong>Unpair this phone</strong>.</li>
-<li>Did you add the setting for Allow and Deny? Take the <code>PermissionRequest</code> part with <code>kovan-app</code> out of <code>~/.claude/settings.json</code> first, or Claude Code calls a program that is gone.</li>
+<li>On the phone: Settings, <strong>Connection details</strong>, <strong>Unpair this phone</strong>.</li>
+<li>Did you add the setting for Allow and Deny? Take the <code>PermissionRequest</code> part with <code>kovan-app</code> out of <code>~/.claude/settings.json</code> first, or Claude Code calls a program that is gone. Did you add the lines of <code>kovan-app give --print claude</code> to <code>~/.claude/CLAUDE.md</code>? Take them out as well.</li>
 <li>Close the window with <code>kovan-app serve</code>.</li>
-<li>Delete the folder <code>~/kovan-app</code> and the file <code>~/.local/bin/kovan-app</code>. The pairings, tasks and files stand in <code>~/.local/state/kovan-app</code>: delete that folder, too.</li>
+<li>Delete the folder <code>~/kovan-app</code> and the file <code>~/.local/bin/kovan-app</code>. The pairings, tasks and files stand in <code>~/.local/state/kovan-app</code>: delete that folder, too. Did you start <code>serve</code> with <code>--state-dir</code>, or do you use <code>XDG_STATE_HOME</code>? Then they stand there.</li>
 </ol>
 <p>Something else happened? <a href="troubleshooting.html">Troubleshooting</a> has the answer for each message.</p>
 <p>Later: keep the server running <a href="mac.html">on a Mac</a> or <a href="linux.html">on Linux</a> · <a href="pairing.html">how pairing protects you</a> · <a href="privacy.html">privacy</a></p>
 </article><div class="steps"><a class="next" href="pairing.html"><small>Next</small>Pairing</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z-app/blob/main/docs/start.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#let-your-agent-do-the-computers-part">Let your agent do the computer&#x27;s part</a><a class="h2" href="#1-get-the-small-server">1. Get the small server</a><a class="h2" href="#2-start-it">2. Start it</a><a class="h2" href="#3-show-the-code">3. Show the code</a><a class="h2" href="#4-scan-it">4. Scan it</a><a class="h2" href="#after-a-restart-of-the-computer">After a restart of the computer</a><a class="h2" href="#allow-and-deny-on-the-phone">Allow and Deny on the phone</a><a class="h2" href="#write-to-an-agent-that-is-working">Write to an agent that is working</a><a class="h2" href="#speak-a-message">Speak a message</a><a class="h2" href="#pick-a-command-from-the-list">Pick a command from the list</a><a class="h2" href="#send-a-photo-or-a-file">Send a photo or a file</a><a class="h2" href="#get-a-file-from-your-agent">Get a file from your agent</a><a class="h2" href="#see-what-has-changed">See what has changed</a><a class="h2" href="#which-agents-have-finished">Which agents have finished</a><a class="h2" href="#at-home-and-outside">At home and outside</a><a class="h2" href="#a-second-computer-without-a-code">A second computer without a code</a><a class="h2" href="#take-it-off-again">Take it off again</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 0.5.10</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.9</a> · <a href="privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>
