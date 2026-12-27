@@ -27,7 +27,7 @@
 <h1 id="otomasyon-için-json-arayüzleri">Otomasyon için JSON arayüzleri</h1><details class="local"><summary>Bu sayfada</summary><nav aria-label="Bu sayfada"><a class="h2" href="#kurulumun-hazır-olması">Kurulumun hazır olması</a><a class="h2" href="#ortak-kurallar">Ortak kurallar</a><a class="h2" href="#sürümler">Sürümler</a><a class="h2" href="#list">list</a><a class="h2" href="#snapshot">snapshot</a><a class="h2" href="#timeline">timeline</a><a class="h2" href="#question">question</a><a class="h2" href="#preview">preview</a><a class="h2" href="#home---groups-file---json">home --groups FILE --json</a><a class="h2" href="#classify">classify</a><a class="h3" href="#öndeki-ve-arka-plandaki-iş">Öndeki ve arka plandaki iş</a><a class="h2" href="#inbox---json">inbox --json</a><a class="h2" href="#wait---json">wait --json</a><a class="h2" href="#devir-kaydı">Devir kaydı</a><a class="h2" href="#makineler">Makineler</a><a class="h3" href="#pin">Pin</a><a class="h3" href="#machines-file---json">machines FILE --json</a><a class="h3" href="#machines-file---config---json">machines FILE --config --json</a><a class="h3" href="#transfer">transfer</a><a class="h3" href="#roster---json">roster --json</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#kovanın-yazdığı-dosyalar">KOVAN&#x27;ın yazdığı dosyalar</a><a class="h2" href="#review---json">review --json</a><a class="h3" href="#review---pr-number---comments---json">review --pr NUMBER --comments --json</a></nav></details>
 <h2 id="kurulumun-hazır-olması">Kurulumun hazır olması <a class="here" href="#kurulumun-hazır-olması" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>kovan doctor --json</code> ve <code>kovan check-up --json</code>; <code>schema</code> (1), <code>version</code>, <code>os</code>, <code>arch</code>, <code>ready</code> ve <code>checks</code> bildirir. Öğelerde <code>id</code>, <code>status</code> (pass, info, optional, fail), <code>message</code> ve <code>fix</code> bulunur. Başarısızlık 1 kodunu döndürür, JSON belgesi yine yazılır. İsteğe bağlı <code>--smoke</code>, ayrı bir tmux oturumuyla yapılan denetimi ekler. <a href="../kovan/cli.html#kurulum-denetimi">Kurulum denetimi</a></p>
-<p>Bu sayfa KOVAN 0.9.0-alpha.12 sürümünün makine tarafından okunabilen çıktılarını alan alan açıklar. Alanlar <code>src/</code> içindeki kodun ürettiği biçimde gösterilmiştir. Komutların yazımı ve çıkış kodları için <a href="../kovan/cli.html">cli.md</a> sayfasına bakın.</p>
+<p>Bu sayfa KOVAN 0.9.0-alpha.13 sürümünün makine tarafından okunabilen çıktılarını alan alan açıklar. Alanlar <code>src/</code> içindeki kodun ürettiği biçimde gösterilmiştir. Komutların yazımı ve çıkış kodları için <a href="../kovan/cli.html">cli.md</a> sayfasına bakın.</p>
 <h2 id="ortak-kurallar">Ortak kurallar <a class="here" href="#ortak-kurallar" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>Komut başına tek belge.</strong> Her komut tek bir JSON değeri ve ardından satır sonu yazar. Ayrıksı olanlar, satır başına bir JSON nesnesi yazan <code>flow watch</code> ve <code>flow serve</code> komutlarıdır (JSON Lines).</li>
@@ -81,7 +81,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>0.9.0-alpha.12 bir ön sürümdür. Aşağıdaki alanlar ileride değişebilir. Alpha.2 ile <code>list</code> çıktısına etkinlik alanları, gelen kutusundaki devirlere <code>age_ms</code> ve <code>needs_review</code>, kadro satırlarına <code>registered</code>, Flow çalışanlarına <code>server</code> eklendi. Çıktıyı okuyan programlar bilmedikleri alanları yok saymalıdır. KOVAN bilgisayarlar arasında daha katı kurallar uygular. Makineler dosyasında, önerilerde, alındılarda ve PIN’lerde bilinmeyen alanları reddeder. Bu yüzden her uçta aynı KOVAN sürümünü çalıştırın.</p>
+<p>0.9.0-alpha.13 bir ön sürümdür. Aşağıdaki alanlar ileride değişebilir. Alpha.2 ile <code>list</code> çıktısına etkinlik alanları, gelen kutusundaki devirlere <code>age_ms</code> ve <code>needs_review</code>, kadro satırlarına <code>registered</code>, Flow çalışanlarına <code>server</code> eklendi. Çıktıyı okuyan programlar bilmedikleri alanları yok saymalıdır. KOVAN bilgisayarlar arasında daha katı kurallar uygular. Makineler dosyasında, önerilerde, alındılarda ve PIN’lerde bilinmeyen alanları reddeder. Bu yüzden her uçta aynı KOVAN sürümünü çalıştırın.</p>
 <h2 id="list"><code>list</code> <a class="here" href="#list" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>kovan [-L|-S] [-t SESSION] list</code>, oturumun kenar çubuğu dışındaki her paneli için bir nesne içeren <strong>Pane</strong> dizisi yazar.</p>
 <div class="table"><table role="table">
@@ -228,7 +228,7 @@
 </table></div>
 <p><code>N</code> satırdan satıra büyüyen bir tam sayıdır ve nesnede <code>request</code> olarak geri gelir. Yeniden sormadan önce cevabı bekleyin. Yeni bir satır eskisini geçersiz kılar: eskisi cevap almaz. Bir durumun yaşını, satırı yazdığınız andan başlayarak sayın. Program; girdisi kapanınca, 60 saniye boyunca satır gelmeyince ve KOVAN güncellenince biter. İlk sunucunun yerini başka bir sunucu aldıysa çıkış kodu 3, satır yanlışsa ya da bir okuma başarısız olursa 1'dir. O zaman yeniden başlatın.</p>
 <p>Linux'ta ve macOS'ta <code>snapshot --views</code> ayrıca <code>views</code> döndürür: <code>{word_hash, created_s, pin}</code> dizisi. Her başlatma için 32–64 küçük harfli onaltılık karakterden yeni, rastgele bir dizi üretin ve <code>--view WORD</code> olarak <code>machine-join PIN --interactive</code> komutuna ya da onun yönetici biçimine, <code>--own-window</code> olsun olmasın, ekleyin. Bu söz aynı zamanda bir taahhüttür: görünüm, klavyeye giden yolun tamamında, onunla birlikte biten bir terminalin ilk programıdır. O zaman kendi görünümü hemen çıkar ve yolda bir yapıştırma olup olmadığını sormaz (<a href="../kovan/cli.html#bağımsız-klavye-görünümü">bağımsız klavye görünümü</a>). <strong>ASCII metnin</strong>, satır sonu olmadan, küçük harfli SHA-256 değerini karşılaştırın. Kayıt zamanı Unix saniyesidir. Eksik, belirsiz, eski ya da eşleşmeyen bağlantıları atın. İki komut için de aynı hesabı ve aynı yerel durum klasörünü kullanın.</p>
-<p><code>own_view</code>, bu sistemde <code>machine-join</code> komutunun bağımsız görünüm için desteklediği seçenekleri ve komutları listeler. Örneğin <code>[&quot;--own-window&quot;,&quot;--follow-pane&quot;,&quot;--fit&quot;,&quot;--sight&quot;,&quot;--present&quot;,&quot;--last&quot;,&quot;--answer&quot;,&quot;--beside&quot;,&quot;--past&quot;,&quot;--links&quot;,&quot;--escape&quot;,&quot;find&quot;,&quot;name&quot;]</code>. Bağımsız görünüm desteklenmiyorsa liste boştur. Başında tire olmayan sözcükler birer komut adıdır. <code>find</code>, <a href="../kovan/cli.html#find"><code>kovan find</code></a> komutunun, <code>name</code> ise <a href="../kovan/cli.html#name"><code>kovan name</code></a> komutunun kullanılabildiğini gösterir. <code>limited</code> alanı bulunan bir belgede <code>find</code>, <code>kovan find --operator</code> anlamına gelir. Eski KOVAN sürümlerinde <code>own_view</code> alanı yoktur ve yalnızca <code>--own-window</code> desteklenir. <code>--last</code> kullanan program, görünüm SSH üzerinden başlatılsa bile kapandıktan sonra terminali başka hiçbir programın okumayacağını bildirir. <a href="../kovan/cli.html#bağımsız-klavye-görünümü">Bağımsız klavye görünümü</a></p>
+<p><code>own_view</code>, bu sistemde <code>machine-join</code> komutunun bağımsız görünüm için desteklediği seçenekleri ve komutları listeler. Örneğin <code>[&quot;--own-window&quot;,&quot;--follow-pane&quot;,&quot;--fit&quot;,&quot;--sight&quot;,&quot;--present&quot;,&quot;--last&quot;,&quot;--answer&quot;,&quot;--beside&quot;,&quot;--past&quot;,&quot;--links&quot;,&quot;--escape&quot;,&quot;find&quot;,&quot;name&quot;,&quot;name-input&quot;,&quot;begin&quot;]</code>. Bağımsız görünüm desteklenmiyorsa liste boştur. Başında tire olmayan sözcükler desteklenen özellikleri belirtir. <code>find</code>, <a href="../kovan/cli.html#find"><code>kovan find</code></a> komutunun, <code>name</code> ise <a href="../kovan/cli.html#name"><code>kovan name</code></a> komutunun kullanılabildiğini gösterir. <code>name-input</code>, <code>kovan name</code> komutunun <code>--input</code> seçeneğini desteklediğini, <code>begin</code> ise <a href="../kovan/cli.html#i̇ç-komutlar"><code>machine-begin</code></a> komutunun kullanılabildiğini gösterir. <code>limited</code> alanı bulunan bir belgede <code>find</code>, <code>kovan find --operator</code> anlamına gelir. Eski KOVAN sürümlerinde <code>own_view</code> alanı yoktur ve yalnızca <code>--own-window</code> desteklenir. <code>--last</code> kullanan program, görünüm SSH üzerinden başlatılsa bile kapandıktan sonra terminali başka hiçbir programın okumayacağını bildirir. <a href="../kovan/cli.html#bağımsız-klavye-görünümü">Bağımsız klavye görünümü</a></p>
 <p>İki örnekten biri defteri okuyamazsa <code>views</code> üyesinin tamamı bulunmaz, paneller yine gelir. Bu durumda klavye girdisini reddedin. Durdurulmuş bir görünüm sözünü korur ama sürene kadar listede yer almaz. Yeniden bağlandıktan sonra bir sözü asla yeniden kullanmayın.</p>
 <p>Paylaşılan bir görünüm, pencere değişikliklerinde gerçek istemcisini izler. Bağımsız bir görünüm aynı paneli ve aynı ön süreci gerektirir. Kayıtlar iki örnekte de bulunmalıdır. Başka yere gidip dönme yine kaçabilir. Eşleşme yalnızca bir bağıntı ipucudur. Bilgisayarın kimliğini ve yönetici iznini ayrıca denetleyin, girdiden önce canlı hedefe yeniden bakın. Söz, süreç bilgilerinde görünür ve kabuk geçmişinde yer alabilir; asla parola ya da başka bir gizli bilgi kullanmayın. KOVAN yalnızca özet değerini ve sayısal bağlantı verisini, açılışa özgü bir parmak iziyle özel <code>views-v1.json</code> defterinde saklar. Bir yerel durum klasörünü en çok 256 etkin kayıt paylaşır. Sonraki bir kayıt ölüleri temizler. Anlık görüntü okumak o klasörü oluşturmaz ve değiştirmez. Linux'ta sürecin başlangıcı kanıtlanamıyorsa kayıt yapılmaz.</p>
 <p>Her panel, panele özel ayarlar içinde olmak üzere tmux'un geçerli <code>synchronize-panes</code> seçeneğini doğru/yanlış olarak <code>synchronized</code> alanında bildirir. İki örnek arasında değer değişirse satır ve istemci bağlantıları düşer. Tek bir ajanı hedefleyen terminal; bu işaret doğruysa, eski bir üreticide yoksa ya da eskiyse girdiyi tutmalıdır. Taze bir &quot;yanlış&quot; bile sonraki bir tuşun yalnızca o ajana ulaşacağını garanti etmez.</p>
@@ -315,7 +315,7 @@
 <tr role="row">
 <td role="cell" data-label="Panel alanı"><code>program</code></td>
 <td role="cell" data-label="Tür">metin, isteğe bağlı</td>
-<td role="cell" data-label="Anlamı">Yalnızca <code>--names</code> ile: öndeki programın adı, örneğin <code>bash</code> ya da <code>less</code>; yanındaki sözler olmadan. Adı programın kendisi seçer, bu yüzden hiçbir şeyi kanıtlamaz: ajan <code>agent</code> alanındadır. <code>down</code> olan panelde yoktur. Daha eski bir KOVAN'da bu alan yoktur.</td>
+<td role="cell" data-label="Anlamı">Yalnızca <code>--names</code> ile: öndeki programın adı, örneğin <code>bash</code> ya da <code>less</code>; yanındaki sözler olmadan. Adı programın kendisi seçer, bu yüzden hiçbir şeyi kanıtlamaz: ajan <code>agent</code> alanındadır. <code>down</code> olan panelde ve okunurken öne başka bir program geçen yanıtta yoktur. Daha eski bir KOVAN'da bu alan yoktur.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Panel alanı"><code>team</code></td>
@@ -352,8 +352,31 @@
 <td role="cell" data-label="Tür">metin</td>
 <td role="cell" data-label="Anlamı">Yalnızca <code>state: working</code> ile: <code>list</code> içindeki gibi <code>background</code> ya da <code>waiting</code>.</td>
 </tr>
+<tr role="row">
+<td role="cell" data-label="Panel alanı"><code>job_count</code></td>
+<td role="cell" data-label="Tür">tam sayı, isteğe bağlı</td>
+<td role="cell" data-label="Anlamı">Claude Code’un <code>Stop</code> kancasının bildirdiği arka plan görevlerinin sayısıdır. İzleyiciler de sayılır. Yalnızca pozitif değerler gösterilir. Alan yoksa sayı bilinmiyor demektir. Sıfır varsaymayın.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Panel alanı"><code>job_scope</code></td>
+<td role="cell" data-label="Tür">metin, isteğe bağlı</td>
+<td role="cell" data-label="Anlamı">Bu ajanın bildirdiği görev listesi için <code>tasks</code> değerini alır.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Panel alanı"><code>job_source</code></td>
+<td role="cell" data-label="Tür">metin, isteğe bağlı</td>
+<td role="cell" data-label="Anlamı">Değeri <code>hook</code> olur.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Panel alanı"><code>job_observed_ms</code></td>
+<td role="cell" data-label="Tür">tam sayı, isteğe bağlı</td>
+<td role="cell" data-label="Anlamı">Kancanın olayı kaydettiği anı Unix milisaniyesiyle gösterir. Kaydı yeniden okumak bu zamanı yenilemez.</td>
+</tr>
 </tbody>
 </table></div>
+<p>Bu dört alan birlikte görünür. Örneğin boşta olan bir ajanın iki izleyicisi çalışabilir. Bu durumda <code>state</code> değeri <code>idle</code> kalır ve <code>job_count</code> değeri 2 olur. Yanıt bekleyen bir soru yine önceliklidir. Görev sayısı girdi gönderme yetkisi vermez.</p>
+<p>Altı saniye geçince sayıyı kullanmayı bırakın. Alan kaybolursa ya da <code>pin</code> veya <code>process</code> değişirse bu süreyi beklemeyin. Yeni bir tur başladığında sayı geçerliliğini yitirir. Birden fazla oturumda görünen aynı paneli bir kez sayın.</p>
+<p>Görev sayısı bilinmese bile ekranda arka planda iş olduğu görülebilir. Yalnızca başlık değiştiğinde bile durum satırı aynı kalırken <code>printed_ms</code> ilerler. Bu yüzden KOVAN burada ekrandaki sayıları kullanmaz. Codex’in <code>Stop</code> kancası görev listesi göndermez. Panel bildirimi ve <code>list</code> komutunun kullandığı etkinlik dosyası da bu sürece ait görev sayısını doğrulayamaz.</p>
 <p>Bir öznenin anahtarı <code>pin</code> ile <code>process</code> alanlarının ikisidir. <code>process</code> null ise durumu bir okumadan ötekine taşımayın.</p>
 <p>Kimlikler ekranlardan önce ve sonra okunur. Farklı çıkan panel dışarıda bırakılır; böylece bir durum, okunmadığı bir sürece asla bağlanmaz. <code>--names</code> yoksa belge bir insanın ya da programın metnini içermez. Görev başlığı, bildirim metni, ekran satırı ya da bir komutun sözleri hiçbir zaman bulunmaz. Başarısızlıkta komut 1 ile biter ve JSON yazmaz: eski okumayı tutun ve yaşının büyümesine izin verin.</p>
 <h2 id="timeline"><code>timeline</code> <a class="here" href="#timeline" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -972,6 +995,11 @@
 <td role="cell" data-label="Anlamı">Dosyada yoksa <code>false</code>. Bu istemcinin istemesine izin verirler. Kararı uç verir.</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Alan"><code>start</code></td>
+<td role="cell" data-label="Tür">doğru/yanlış, isteğe bağlı</td>
+<td role="cell" data-label="Anlamı">Yalnızca <code>true</code> ise yazılır: bir pencere orada <a href="../kovan/cli.html#i̇ç-komutlar"><code>machine-begin</code></a> ile kabuk açabilir.</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Alan"><code>keep</code></td>
 <td role="cell" data-label="Tür">doğru/yanlış, isteğe bağlı</td>
 <td role="cell" data-label="Anlamı">Yalnızca <code>ssh</code> ile ve dosyada varsa: masanın tek bir bağlantıyı açık tutup tutmayacağı.</td>
@@ -1268,6 +1296,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/settings.html"><small>Önceki</small>Ayarlar</a><a class="next" href="../kovan/architecture.html"><small>Sonraki</small>Architecture</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/json-api.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#kurulumun-hazır-olması">Kurulumun hazır olması</a><a class="h2" href="#ortak-kurallar">Ortak kurallar</a><a class="h2" href="#sürümler">Sürümler</a><a class="h2" href="#list">list</a><a class="h2" href="#snapshot">snapshot</a><a class="h2" href="#timeline">timeline</a><a class="h2" href="#question">question</a><a class="h2" href="#preview">preview</a><a class="h2" href="#home---groups-file---json">home --groups FILE --json</a><a class="h2" href="#classify">classify</a><a class="h3" href="#öndeki-ve-arka-plandaki-iş">Öndeki ve arka plandaki iş</a><a class="h2" href="#inbox---json">inbox --json</a><a class="h2" href="#wait---json">wait --json</a><a class="h2" href="#devir-kaydı">Devir kaydı</a><a class="h2" href="#makineler">Makineler</a><a class="h3" href="#pin">Pin</a><a class="h3" href="#machines-file---json">machines FILE --json</a><a class="h3" href="#machines-file---config---json">machines FILE --config --json</a><a class="h3" href="#transfer">transfer</a><a class="h3" href="#roster---json">roster --json</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#kovanın-yazdığı-dosyalar">KOVAN&#x27;ın yazdığı dosyalar</a><a class="h2" href="#review---json">review --json</a><a class="h3" href="#review---pr-number---comments---json">review --pr NUMBER --comments --json</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.13</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

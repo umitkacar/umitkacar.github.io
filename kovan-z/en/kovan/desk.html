@@ -105,7 +105,7 @@ kovan -S /path/to/socket desk
 kovan -L kovan desk --interactive --groups teams.toml
 </code></pre>
 <p>Keep the options in this order.</p>
-<p>The interactive desk starts a temporary tmux server. Its source client requests <code>ignore-size</code>. A first or last client can still affect the window size. Closing the desk leaves the source session running.</p>
+<p>The interactive desk uses a temporary tmux server. Its pane view leaves the source size and selection alone. In whole-window mode the client requests <code>ignore-size</code>. A first or last client can still affect the window size. Closing the desk leaves the source session running.</p>
 <p>The terminal's window title names the pane on the right, for example <code>KOVAN • Desk — studio / api-tests</code>, and changes when you switch. The part before the dash stays the same: <code>KOVAN • Desk</code>, or the value of the environment variable <code>KOVAN_DESK_TITLE</code>. This applies to <code>--interactive</code> and <code>--operator</code>.</p>
 <p>The desk replaces a title set by its launcher. If your launcher looks for an open desk by window title, for example <code>wmctrl -a 'KOVAN • Teams'</code>, start the desk with <code>KOVAN_DESK_TITLE='KOVAN • Teams'</code> so the window keeps that name. Without it the window is renamed <code>KOVAN • Desk — …</code> and the launcher no longer finds it. Details and an example are under <a href="../kovan/cli.html#desk">window title</a>.</p>
 <div class="table"><table role="table">
@@ -124,15 +124,18 @@ kovan -L kovan desk --interactive --groups teams.toml
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mode"><code>kovan desk --interactive</code></td>
-<td role="cell" data-label="Right side">Normal client</td>
-<td role="cell" data-label="Typing on the right">Goes to the pane</td>
+<td role="cell" data-label="Right side">Selected pane by default</td>
+<td role="cell" data-label="Typing on the right">Goes to that pane</td>
 </tr>
 </tbody>
 </table></div>
 <p><code>--interactive</code> is refused with <code>Managed desks are read-only. Use the authorized input client.</code> when an <a href="../kovan/cli.html#activity-and-the-read-only-desk">activity feed</a> manages the source socket.</p>
 <h2 id="use-the-desk">Use the desk <a class="here" href="#use-the-desk" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="why-are-there-two-lists">Why are there two lists? <a class="here" href="#why-are-there-two-lists" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>With <code>kovan desk --interactive</code>, the list on the far left belongs to the desk. It covers the server. The right side shows a shared tmux window. If that window has a sidebar, you also see the list for its session.</p>
+<p>By default, <code>kovan desk --interactive</code> shows one list on the left and just the chosen pane on the right. The shared window keeps its sidebar for everyone else. The right side omits the source status bar and stays on your pane when someone else changes the selection. It needs tmux 3.7 or newer and <code>synchronize-panes</code> off. If the first view is unsafe, KOVAN explains why and returns to your terminal.</p>
+<p><strong>Check the prompt before typing.</strong> The desk follows the pane. When an agent exits, the shell behind it can run the next line you meant for the agent.</p>
+<p>A small desk crops the pane to keep the cursor visible. When the top or left edge is out of view, KOVAN stops forwarding mouse reports to the program. You can still click the rail. See <a href="../kovan/cli.html#independent-keyboard-view">Independent keyboard view</a> for history keys, mouse support, and how the view filters links and clipboard requests.</p>
+<p>To see other splits, press <strong>F9</strong>, select a row and press <strong>w</strong>. The whole window opens, including its sidebar if it has one. Press <strong>F9</strong> then <strong>w</strong> again to return to one pane. The operator desk always uses a whole window.</p>
 <p>Press <strong>F9</strong> to give the left list the keyboard. It keeps the keys until you press <strong>F10</strong> to return to the terminal or open a row with <strong>Enter</strong> or a click. Before typing, check which pane is active on the right.</p>
 <p>To stop new windows in the <code>garden</code> session on server <code>two</code> from opening a sidebar, use KOVAN's own tmux client:</p>
 <pre><code class="language-sh">~/.local/lib/kovan/tmux -L two set-option -t garden @kovan-window-sidebar off
@@ -166,6 +169,16 @@ keyboard = true
 <td role="cell" data-label="Action">Focus the terminal on the right</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Key"><strong>Ctrl-]</strong></td>
+<td role="cell" data-label="Where">Single pane</td>
+<td role="cell" data-label="Action">Close the desk. To send this key to the program, switch to the whole window with <strong>F9</strong> then <strong>w</strong> first</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Key"><strong>w</strong></td>
+<td role="cell" data-label="Where">Personal rail, outside search</td>
+<td role="cell" data-label="Action">Switch between the selected pane and its whole window</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Key"><strong>↑ ↓</strong> or <strong>j k</strong>, mouse wheel</td>
 <td role="cell" data-label="Where">Rail</td>
 <td role="cell" data-label="Action">Move the selection</td>
@@ -193,12 +206,12 @@ keyboard = true
 </tbody>
 </table></div>
 <p>The full list, including paging and text size, is in <a href="../kovan/keyboard.html#desk-rail">Keyboard reference</a>.</p>
-<p>The rail refreshes every two seconds. With <code>--interactive</code>, typing on the right goes to the attached terminal exactly as in any tmux client, and the source server's own prefix key (usually <strong>Ctrl-b</strong>) still works there. The desk's private server has no prefix of its own.</p>
+<p>The rail refreshes every two seconds. In pane view the program receives <strong>Ctrl-b</strong>. For tmux shortcuts, switch to the whole window first. To close either view, press <strong>F9</strong> then <strong>q</strong>. The desk's private server has no prefix of its own.</p>
 <p>Things to know:</p>
 <ul>
-<li>In interactive mode, switching panes changes the window selection of the source session. Other clients attached to the same session see that change.</li>
-<li>A pane in copy mode cannot be opened. Leave copy mode in its own window first.</li>
-<li>If the right-hand client goes away (for example, its session is closed), the local desk closes. The machine desk keeps its rail instead, and you choose another row explicitly. Neither desk moves your keystrokes to a different pane by itself.</li>
+<li>In whole-window mode, other clients can see changes to the source selection. A personal whole-window attachment requires <code>detach-on-destroy</code> set to <code>on</code>.</li>
+<li>A pane in copy mode cannot be opened. If the source pane enters copy mode while you are viewing it alone, the desk closes. Leave copy mode at the source, then reopen the desk.</li>
+<li>If the selected pane ends in pane view or the attached client exits in window view, the local desk closes. If the server stops responding, use <strong>Enter</strong> on the rail to reopen a pane after recovery. The machine desk keeps its rail instead, and you choose another row explicitly. Neither desk moves your keystrokes to a different pane by itself.</li>
 <li>The groups file is read once when the desk starts. Reopen the desk after editing it.</li>
 </ul>
 <h2 id="states">States <a class="here" href="#states" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -384,6 +397,6 @@ kovan desk --machines machines.toml --mesh
 </article><div class="steps"><a class="prev" href="../kovan/keyboard.html"><small>Before</small>Keyboard reference</a><a class="next" href="../kovan/machines.html"><small>Next</small>Live machine desk</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/desk.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#which-desk-do-i-want">Which desk do I want?</a><a class="h2" href="#start-a-desk">Start a desk</a><a class="h2" href="#use-the-desk">Use the desk</a><a class="h3" href="#why-are-there-two-lists">Why are there two lists?</a><a class="h3" href="#local-operator-keyboard">Local operator keyboard</a><a class="h3" href="#keys-on-every-desk">Keys on every desk</a><a class="h2" href="#states">States</a><a class="h3" href="#what-an-agent-asks">What an agent asks</a><a class="h3" href="#label-a-pane">Label a pane</a><a class="h2" href="#groups-file">Groups file</a><a class="h3" href="#full-example">Full example</a><a class="h2" href="#machine-desk">Machine desk</a><a class="h2" href="#read-only-monitor">Read-only monitor</a><a class="h2" href="#related">Related</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.13</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

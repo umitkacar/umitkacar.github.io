@@ -27,7 +27,7 @@
 <h1 id="json-interfaces-for-automation">JSON interfaces for automation</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#installation-readiness">Installation readiness</a><a class="h2" href="#conventions">Conventions</a><a class="h2" href="#versioning">Versioning</a><a class="h2" href="#list">list</a><a class="h2" href="#snapshot">snapshot</a><a class="h2" href="#timeline">timeline</a><a class="h2" href="#question">question</a><a class="h2" href="#preview">preview</a><a class="h2" href="#home---groups-file---json">home --groups FILE --json</a><a class="h2" href="#classify">classify</a><a class="h3" href="#foreground-and-background-work">Foreground and background work</a><a class="h2" href="#inbox---json">inbox --json</a><a class="h2" href="#wait---json">wait --json</a><a class="h2" href="#handoff-record">Handoff record</a><a class="h2" href="#machines">Machines</a><a class="h3" href="#pin">Pin</a><a class="h3" href="#machines-file---json">machines FILE --json</a><a class="h3" href="#machines-file---config---json">machines FILE --config --json</a><a class="h3" href="#transfer">transfer</a><a class="h3" href="#roster---json">roster --json</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#files-written-by-kovan">Files written by KOVAN</a><a class="h2" href="#review---json">review --json</a><a class="h3" href="#review---pr-number---comments---json">review --pr NUMBER --comments --json</a></nav></details>
 <h2 id="installation-readiness">Installation readiness <a class="here" href="#installation-readiness" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>kovan doctor --json</code> and <code>kovan check-up --json</code> report <code>schema</code> (1), <code>version</code>, <code>os</code>, <code>arch</code>, <code>ready</code> and <code>checks</code>. Entries include <code>id</code>, <code>status</code> (pass, info, optional, fail), <code>message</code> and <code>fix</code>. A failure returns exit code 1 and still produces a JSON document. The optional <code>--smoke</code> flag adds a check for an isolated tmux session. <a href="../kovan/cli.html#doctor-and-check-up">Doctor reference</a></p>
-<p>This page lists the machine-readable outputs of KOVAN 0.9.0-alpha.12, field by field, as the serializers in <code>src/</code> produce them. Command syntax and exit codes are in <a href="../kovan/cli.html">cli.md</a>.</p>
+<p>This page lists the machine-readable outputs of KOVAN 0.9.0-alpha.13, field by field, as the serializers in <code>src/</code> produce them. Command syntax and exit codes are in <a href="../kovan/cli.html">cli.md</a>.</p>
 <h2 id="conventions">Conventions <a class="here" href="#conventions" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>One document per command.</strong> Each command prints one JSON value followed by a newline. The exceptions are <code>flow watch</code> and <code>flow serve</code>, which print one JSON object per line (JSON Lines).</li>
@@ -85,7 +85,7 @@ unknown fields never imply readiness. See <a href="../kovan/agent-state-v2.html"
 </tr>
 </tbody>
 </table></div>
-<p>0.9.0-alpha.12 is a pre-release, and the field sets below are not frozen. Alpha.2 added the activity fields to <code>list</code>, <code>age_ms</code> and <code>needs_review</code> to inbox handoff items, <code>registered</code> to roster rows and <code>server</code> to Flow workers. Write consumers that ignore unknown members. KOVAN's own cross-machine messages are stricter: the machines file, proposals, receipts and pins reject unknown members, so run the same KOVAN version on every endpoint.</p>
+<p>0.9.0-alpha.13 is a pre-release, and the field sets below are not frozen. Alpha.2 added the activity fields to <code>list</code>, <code>age_ms</code> and <code>needs_review</code> to inbox handoff items, <code>registered</code> to roster rows and <code>server</code> to Flow workers. Write consumers that ignore unknown members. KOVAN's own cross-machine messages are stricter: the machines file, proposals, receipts and pins reject unknown members, so run the same KOVAN version on every endpoint.</p>
 <h2 id="list"><code>list</code> <a class="here" href="#list" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>kovan [-L|-S] [-t SESSION] list</code> prints an array of <strong>Pane</strong> objects, one per non-sidebar pane of the session.</p>
 <div class="table"><table role="table">
@@ -232,7 +232,7 @@ unknown fields never imply readiness. See <a href="../kovan/agent-state-v2.html"
 </table></div>
 <p><code>N</code> is a whole number that grows from line to line, and the object carries it as <code>request</code>. Ask again only when the answer is there. A newer line ends an older one: that one gets no answer. Count the age of a state from the moment at which you wrote the line. The program ends when its input is closed, after 60 seconds without a line, and when KOVAN has been updated. It ends with exit code 3 when another server has taken the place of the first, and with 1 when a line is wrong or a reading fails. Start it again then.</p>
 <p>On Linux and macOS, <code>snapshot --views</code> also returns <code>views</code>, an array of <code>{word_hash, created_s, pin}</code>. For each launch generate a new random string of 32 to 64 lowercase hexadecimal characters and append <code>--view WORD</code> to <code>machine-join PIN --interactive</code> or its operator form, with or without <code>--own-window</code>. The word is a promise, too: the view is the first program of a terminal that ends with it, on the whole way to the keyboard. Then an own view leaves at once and does not ask whether a paste is still on its way (<a href="../kovan/cli.html#independent-keyboard-view">Independent keyboard view</a>). Compare the lowercase SHA-256 of the <strong>ASCII text</strong>, without a newline. The registration time is in Unix seconds. Discard missing, ambiguous, stale or mismatched bindings. Use the same account and local state root for both commands.</p>
-<p><code>own_view</code> names the flags that <code>machine-join</code> takes for an own view on this system, for example <code>[&quot;--own-window&quot;,&quot;--follow-pane&quot;,&quot;--fit&quot;,&quot;--sight&quot;,&quot;--present&quot;,&quot;--last&quot;,&quot;--answer&quot;,&quot;--beside&quot;,&quot;--past&quot;,&quot;--links&quot;,&quot;--escape&quot;,&quot;find&quot;,&quot;name&quot;]</code>, and is empty where there is none. A word without dashes is no flag: <code>find</code> says that this KOVAN has <a href="../kovan/cli.html#find"><code>kovan find</code></a>, and <code>name</code> that it has <a href="../kovan/cli.html#name"><code>kovan name</code></a>; in a document with <code>limited</code> it is <code>kovan find --operator</code>. An older KOVAN has no such member: it knows <code>--own-window</code> alone. With <code>--last</code> a program says that nothing reads the terminal after the view, also when it is started over SSH (<a href="../kovan/cli.html#independent-keyboard-view">Independent keyboard view</a>).</p>
+<p><code>own_view</code> names the flags that <code>machine-join</code> takes for an own view on this system, for example <code>[&quot;--own-window&quot;,&quot;--follow-pane&quot;,&quot;--fit&quot;,&quot;--sight&quot;,&quot;--present&quot;,&quot;--last&quot;,&quot;--answer&quot;,&quot;--beside&quot;,&quot;--past&quot;,&quot;--links&quot;,&quot;--escape&quot;,&quot;find&quot;,&quot;name&quot;,&quot;name-input&quot;,&quot;begin&quot;]</code>, and is empty where there is none. A word without dashes is no flag: <code>find</code> says that this KOVAN has <a href="../kovan/cli.html#find"><code>kovan find</code></a>, <code>name</code> that it has <a href="../kovan/cli.html#name"><code>kovan name</code></a>, with <code>--input</code> where <code>name-input</code> stands as well, and <code>begin</code> that it has <a href="../kovan/cli.html#internal-verbs"><code>machine-begin</code></a>; in a document with <code>limited</code> it is <code>kovan find --operator</code>. An older KOVAN has no such member: it knows <code>--own-window</code> alone. With <code>--last</code> a program says that nothing reads the terminal after the view, also when it is started over SSH (<a href="../kovan/cli.html#independent-keyboard-view">Independent keyboard view</a>).</p>
 <p>If either sample cannot read the ledger, the entire <code>views</code> member is absent and the panes remain available. Refuse keyboard input in this case. A stopped view keeps its word but is omitted until it resumes. Never reuse a word after reconnecting.</p>
 <p>A shared view follows its actual client across window switches. An independent view requires the same pane and foreground process. Registrations must survive both samples. A switch away and back can still be missed. A match is only a correlation hint. Check the host identity and operator grant separately and recheck the live target before input. A word is visible in process arguments and may appear in shell history. Never use a password or other secret. KOVAN stores only its digest and numeric binding data with a boot fingerprint in the private <code>views-v1.json</code> ledger. At most 256 active registrations share one local state directory. A later registration compacts dead entries. Snapshot reads neither create nor modify that directory. Without Linux process start evidence registration fails closed.</p>
 <p>Each pane reports <code>synchronized</code>, a Boolean for the effective tmux <code>synchronize-panes</code> option, including pane overrides. A changed value between the two samples drops the row and its client bindings. A terminal targeting one agent must withhold input if this flag is true, absent on an older producer, or stale. Even a fresh false value cannot guarantee that a later keystroke will reach only that agent.</p>
@@ -319,7 +319,7 @@ unknown fields never imply readiness. See <a href="../kovan/agent-state-v2.html"
 <tr role="row">
 <td role="cell" data-label="Pane field"><code>program</code></td>
 <td role="cell" data-label="Type">string, optional</td>
-<td role="cell" data-label="Meaning">Only with <code>--names</code>: the name of the program in front, such as <code>bash</code> or <code>less</code>, without its words. The program chooses it, so it proves nothing: the agent stands in <code>agent</code>. Absent in a <code>down</code> pane. An older KOVAN has no such member.</td>
+<td role="cell" data-label="Meaning">Only with <code>--names</code>: the name of the program in front, such as <code>bash</code> or <code>less</code>, without its words. The program chooses it, so it proves nothing: the agent stands in <code>agent</code>. Absent in a <code>down</code> pane, and in an answer during which another program came to the front. An older KOVAN has no such member.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Pane field"><code>team</code></td>
@@ -356,8 +356,31 @@ unknown fields never imply readiness. See <a href="../kovan/agent-state-v2.html"
 <td role="cell" data-label="Type">string</td>
 <td role="cell" data-label="Meaning">Only with <code>state: working</code>: <code>background</code> or <code>waiting</code>, as in <code>list</code>.</td>
 </tr>
+<tr role="row">
+<td role="cell" data-label="Pane field"><code>job_count</code></td>
+<td role="cell" data-label="Type">integer, optional</td>
+<td role="cell" data-label="Meaning">A positive number of background tasks from Claude Code’s <code>Stop</code> hook, including monitors. A missing count means unknown. Never treat it as zero.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Pane field"><code>job_scope</code></td>
+<td role="cell" data-label="Type">string, optional</td>
+<td role="cell" data-label="Meaning"><code>tasks</code> for the list reported by this agent.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Pane field"><code>job_source</code></td>
+<td role="cell" data-label="Type">string, optional</td>
+<td role="cell" data-label="Meaning"><code>hook</code>.</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Pane field"><code>job_observed_ms</code></td>
+<td role="cell" data-label="Type">integer, optional</td>
+<td role="cell" data-label="Meaning">Unix milliseconds of the original hook event. Reading it again does not refresh its time.</td>
+</tr>
 </tbody>
 </table></div>
+<p>The four fields appear together. An idle agent can have two monitors. Its <code>state</code> stays <code>idle</code> and its <code>job_count</code> is 2. A pending question still takes priority. A count never grants permission to send input.</p>
+<p>Discard the count after six seconds or sooner if it disappears or the <code>pin</code> or <code>process</code> changes. A new turn invalidates the count. Count a linked pane once.</p>
+<p>A screen can show background work even when its count is unknown. A title update advances <code>printed_ms</code> without changing the status row. KOVAN therefore uses no screen numbers here. Codex’s <code>Stop</code> hook supplies no task list. A pane report and the activity file used by <code>list</code> cannot establish a count for this process.</p>
 <p>The key of a subject is <code>pin</code> and <code>process</code> together. When <code>process</code> is null, do not carry a state over from one reading to the next.</p>
 <p>The identities are read before and after the screens. A pane that differs is left out, so a state is never tied to a process it was not read from. Without <code>--names</code> the document holds no text of a person or a program. It never holds a task title, report text, screen line, or the words of a command. On a failure the command exits 1 and prints no JSON: keep the old reading and let its age grow.</p>
 <h2 id="timeline"><code>timeline</code> <a class="here" href="#timeline" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -987,6 +1010,11 @@ requesting <code>--until background,waiting</code> returns the matching mode in
 <td role="cell" data-label="Meaning"><code>false</code> if the file has none. They allow this client to ask. The endpoint decides.</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Field"><code>start</code></td>
+<td role="cell" data-label="Type">bool, optional</td>
+<td role="cell" data-label="Meaning"><code>true</code>, and only if it is: a window may begin a shell there with <a href="../kovan/cli.html#internal-verbs"><code>machine-begin</code></a>.</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Field"><code>keep</code></td>
 <td role="cell" data-label="Type">bool, optional</td>
 <td role="cell" data-label="Meaning">Only with <code>ssh</code>, and only if the file has it: whether the desk may keep one connection.</td>
@@ -1289,6 +1317,6 @@ sanitizer, including ␉ for tabs and ␍ for carriage returns.</p>
 </article><div class="steps"><a class="prev" href="../kovan/settings.html"><small>Before</small>Settings</a><a class="next" href="../kovan/architecture.html"><small>Next</small>Architecture</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/json-api.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#installation-readiness">Installation readiness</a><a class="h2" href="#conventions">Conventions</a><a class="h2" href="#versioning">Versioning</a><a class="h2" href="#list">list</a><a class="h2" href="#snapshot">snapshot</a><a class="h2" href="#timeline">timeline</a><a class="h2" href="#question">question</a><a class="h2" href="#preview">preview</a><a class="h2" href="#home---groups-file---json">home --groups FILE --json</a><a class="h2" href="#classify">classify</a><a class="h3" href="#foreground-and-background-work">Foreground and background work</a><a class="h2" href="#inbox---json">inbox --json</a><a class="h2" href="#wait---json">wait --json</a><a class="h2" href="#handoff-record">Handoff record</a><a class="h2" href="#machines">Machines</a><a class="h3" href="#pin">Pin</a><a class="h3" href="#machines-file---json">machines FILE --json</a><a class="h3" href="#machines-file---config---json">machines FILE --config --json</a><a class="h3" href="#transfer">transfer</a><a class="h3" href="#roster---json">roster --json</a><a class="h2" href="#flow">Flow</a><a class="h2" href="#files-written-by-kovan">Files written by KOVAN</a><a class="h2" href="#review---json">review --json</a><a class="h3" href="#review---pr-number---comments---json">review --pr NUMBER --comments --json</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.13</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

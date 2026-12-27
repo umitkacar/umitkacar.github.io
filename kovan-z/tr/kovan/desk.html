@@ -72,7 +72,11 @@
 </ul>
 <p>Pencere başlığı sağdaki paneli adlandırır (ör. <code>KOVAN • Desk — studio / api-tests</code>). Başlatıcınız pencereyi başlıkla buluyorsa <code>KOVAN_DESK_TITLE='KOVAN • Teams'</code> ile sabit bir önek verin.</p>
 <h2 id="neden-iki-liste-var">Neden iki liste var? <a class="here" href="#neden-iki-liste-var" aria-hidden="true" tabindex="-1">#</a></h2>
-<p><code>kovan desk --interactive</code> ile en solda masanın listesi görünür. Bu liste sunucudaki oturumları kapsar. Sağda paylaşılan tmux penceresi açılır. Pencerenin kendi kenar çubuğu varsa o oturuma ait listeyi de görürsünüz.</p>
+<p><code>kovan desk --interactive</code> başlangıçta solda tek listeyi, sağda yalnızca seçtiğiniz paneli gösterir. Diğer kullanıcıların kenar çubuğu, pencere boyutu ve seçimi değişmez. Kabuk başka bir program başlattığında aynı paneli izlemeye devam edersiniz. Bu görünüm için tmux 3.7 veya üzeri gerekir ve <code>synchronize-panes</code> kapalı olmalıdır.</p>
+<p>Tek panelde kaynak oturumun durum çubuğu görünmez. Başka bir kullanıcı seçimi değiştirse de sizin seçtiğiniz panel açık kalır. İlk panel güvenli biçimde açılamazsa KOVAN nedenini bildirir ve terminalinize döner.</p>
+<p><strong>Yazmadan önce komut istemini kontrol edin.</strong> Masa paneli izler. Ajan sonlandığında arkasındaki kabuk, ajana yazdığınız bir sonraki satırı komut olarak çalıştırabilir.</p>
+<p>Masa küçükse imleci görünür tutmak için panelin bir bölümünü gösterir. Üst veya sol kenar görünmüyorsa program fare olaylarını almaz. Soldaki listeye yine tıklayabilirsiniz. Geçmiş tuşları, fare desteği, bağlantılar ve pano isteklerinin nasıl süzüldüğü için <a href="../kovan/cli.html#bağımsız-klavye-görünümü">Bağımsız klavye görünümü</a> bölümüne bakın.</p>
+<p>Diğer panelleri görmek için <strong>F9</strong> ile listeye geçin, bir satır seçip <strong>w</strong> tuşuna basın. Pencerenin varsa kenar çubuğu da görünür. Tek panele dönmek için yeniden <strong>F9</strong> ve <strong>w</strong> tuşlarına basın. Yönetici masası her zaman tam pencereyi gösterir.</p>
 <p><strong>F9</strong> ile en soldaki listeye geçin. <strong>F10</strong> ile sağdaki terminale dönene kadar tuşlar soldaki listeye gider. Bir satırı <strong>Enter</strong> tuşuyla veya tıklayarak açtığınızda da klavye odağı sağa geçer. Yazmadan önce sağda hangi panelin etkin olduğunu kontrol edin.</p>
 <p>Örneğin <code>two</code> sunucusunun <code>garden</code> oturumunda yeni pencerelerin kenar çubuğu olmadan açılması için KOVAN ile gelen tmux istemcisini kullanın:</p>
 <pre><code class="language-sh">~/.local/lib/kovan/tmux -L two set-option -t garden @kovan-window-sidebar off
@@ -92,6 +96,16 @@
 <td role="cell" data-label="Tuş"><strong>F9</strong> · <strong>F10</strong></td>
 <td role="cell" data-label="Nerede">Her yerde</td>
 <td role="cell" data-label="Ne yapar">Soldaki listeye · sağdaki terminale geçer</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Tuş"><strong>Ctrl-]</strong></td>
+<td role="cell" data-label="Nerede">Tek panelde</td>
+<td role="cell" data-label="Ne yapar">Masayı kapatır. Bu tuşu programa göndermek için önce <strong>F9</strong> ve ardından <strong>w</strong> ile tam pencereye geçin</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Tuş"><strong>w</strong></td>
+<td role="cell" data-label="Nerede">Kişisel masanın listesinde, arama dışında</td>
+<td role="cell" data-label="Ne yapar">Seçili panel ile tam pencere arasında geçiş yapar</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Tuş"><strong>↑ ↓</strong> ya da <strong>j k</strong>, fare tekerleği</td>
@@ -121,8 +135,9 @@
 </tbody>
 </table></div>
 <ul>
-<li>Etkileşimli masada panel değiştirmek, kaynak oturumda seçili pencereyi de değiştirir; aynı oturuma bağlı başkaları bunu görür.</li>
-<li>Kopyalama kipindeki bir panel açılmaz. Önce kendi penceresinde o kipten çıkın.</li>
+<li>Tek panelde <strong>Ctrl-b</strong> programa gider. tmux kısayolları için tam pencereye geçin. Bu görünümde seçiminizi diğer kullanıcılar da görür. Kişisel masada tam pencere için <code>detach-on-destroy</code> açık olmalıdır.</li>
+<li>Tek panel görünümünde panel sona ererse masa kapanır. Sunucu yanıt vermeyi keserse bağlantı düzeldiğinde listede <strong>Enter</strong> ile paneli yeniden açın.</li>
+<li>Kopyalama kipindeki bir panel açılmaz. Tek başına izlediğiniz panel kopyalama kipine girerse masa kapanır. Kaynakta bu kipten çıktıktan sonra masayı yeniden açın.</li>
 </ul>
 <h2 id="paneli-etiketleme">Paneli etiketleme <a class="here" href="#paneli-etiketleme" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Bir sarmalayıcı ajanın adını gizliyorsa ajanı başlatmadan önce panelde şu komutları çalıştırın.</p>
@@ -210,6 +225,6 @@ session = &quot;studio&quot;
 </article><div class="steps"><a class="prev" href="../kovan/keyboard.html"><small>Önceki</small>Klavye</a><a class="next" href="../kovan/machines.html"><small>Sonraki</small>Makineler (SSH)</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/desk.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#hangi-masa">Hangi masa?</a><a class="h2" href="#başlatma">Başlatma</a><a class="h2" href="#neden-iki-liste-var">Neden iki liste var?</a><a class="h2" href="#tuşlar">Tuşlar</a><a class="h2" href="#paneli-etiketleme">Paneli etiketleme</a><a class="h2" href="#durumlar">Durumlar</a><a class="h2" href="#ajan-ne-soruyor">Ajan ne soruyor?</a><a class="h2" href="#grup-dosyası">Grup dosyası</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.13</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>
