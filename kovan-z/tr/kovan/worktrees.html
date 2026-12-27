@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>An agent in a worktree of its own · KOVAN</title>
+<meta name="description" content="An agent in a worktree of its own">
+<link rel="alternate" hreflang="en" href="../../en/kovan/worktrees.html">
+<link rel="icon" href="../../look/logo.png">
+<link rel="stylesheet" href="../../look/site.css">
+<script src="../../look/site.js" defer></script>
+</head>
+<body class="page">
+<a class="skip" href="#text">İçeriğe geç</a>
+<header>
+<a class="name" href="../index.html"><img src="../../look/logo.png" width="34" height="34" alt=""><b>Kovan-Z</b></a>
+<div class="search"><input type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara" autocomplete="off" spellcheck="false" data-none="Bir şey bulunamadı." data-back="../"><div class="found" role="region" aria-live="polite" hidden></div></div>
+<a class="lang" href="../../en/kovan/worktrees.html" lang="en" hreflang="en">English</a>
+</header>
+<div class="all">
+<details class="menu" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><a class="book" href="../start.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Telefon uygulaması</span></a><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c2.8 0 5 2.4 5 5.500S14.800 20 12 20s-5-3.400-5-6.500S9.200 8 12 8zM7.500 12h9M7.500 16h9M9 8 7 5M15 8l2-3M7 11C4 11 2.500 9 3 7.500S7 7 8.500 9M17 11c3 0 4.500-2 4-3.500S17 7 15.500 9"/></svg><span>Başlarken</span></summary><a href="../kovan/install.html"><span>KOVAN&#x27;ı kurun</span></a><a href="../kovan/from-zero.html"><span>Sıfırdan kurulum</span></a><a href="../kovan/getting-started.html"><span>İlk oturum</span></a><a href="../kovan/examples.html"><span>KOVAN&#x27;ı denemenin üç yolu</span></a></details><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M3 19h18"/></svg><span>Her gün</span></summary><a href="../kovan/terminal-guide.html"><span>Terminal rehberi</span></a><a href="../kovan/keyboard.html"><span>Klavye</span></a><a href="../kovan/desk.html"><span>Masa</span></a><a href="../kovan/machines.html"><span>Makineler (SSH)</span></a><a href="../kovan/flow.html"><span>Bir görevi istekten incelemeye izleyin</span></a><a href="../kovan/workflows.html"><span>İş tarifleri</span></a><a href="../kovan/worktrees.html" aria-current=page><span>An agent in a worktree of its own</span></a><a href="../kovan/workspace-recovery.html"><span>Görev başlatma ve çalışma alanını kurtarma</span></a><a href="../kovan/live-events.html"><span>Claude Code ve Codex&#x27;in canlı olayları</span></a><a href="../kovan/troubleshooting.html"><span>Sorun giderme</span></a><a href="../kovan/iterm2.html"><span>iTerm2 ön yüzü</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.800 4.500v9L12 21l-7.800-4.500v-9zM12 8.500l3 1.750v3.500l-3 1.750-3-1.750v-3.500z"/></svg><span>Kavramlar</span></summary><a href="../kovan/wiki.html"><span>KOVAN haritası</span></a><a href="../kovan/wiki-server.html"><span>Sunucu ve oturum</span></a><a href="../kovan/wiki-sidebar.html"><span>Kenar çubuğu</span></a><a href="../kovan/wiki-agent-state.html"><span>Ajan durumu</span></a><a href="../kovan/wiki-live-events.html"><span>Canlı olaylar</span></a><a href="../kovan/wiki-question.html"><span>Ajanın sorusu</span></a><a href="../kovan/wiki-find.html"><span>Yukarıda kalanlarda arama</span></a><a href="../kovan/wiki-snapshot.html"><span>Anlık görüntü</span></a><a href="../kovan/wiki-attention.html"><span>Sizi bekleyenler</span></a><a href="../kovan/wiki-desk.html"><span>Masa</span></a><a href="../kovan/wiki-machines.html"><span>Makineler</span></a><a href="../kovan/wiki-launch.html"><span>Başlatma</span></a><a href="../kovan/wiki-worktrees.html"><span>Çalışma ağaçları</span></a><a href="../kovan/wiki-board.html"><span>Görev panosu</span></a><a href="../kovan/wiki-handoff.html"><span>Devir</span></a><a href="../kovan/wiki-flow.html"><span>Flow (iş akışı)</span></a><a href="../kovan/wiki-checkpoint.html"><span>Kayıt noktası ve kurtarma</span></a><a href="../kovan/wiki-review.html"><span>İnceleme</span></a><a href="../kovan/wiki-check-up.html"><span>Kontrol ve dil</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Başvuru</span></summary><a href="../kovan/cli.html"><span>Komut başvurusu</span></a><a href="../kovan/settings.html"><span>Ayarlar</span></a><a href="../kovan/json-api.html"><span>Otomasyon için JSON arayüzleri</span></a></details><details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M5 5l4 4"/></svg><span>KOVAN&#x27;ı geliştirenler için</span></summary><a href="../kovan/architecture.html"><span>Architecture</span></a><a href="../kovan/agent-state-v2.html"><span>KOVAN Agent State Engine v2</span></a><a href="../kovan/testing.html"><span>Verify a candidate</span></a><a href="../kovan/distribution.html"><span>Native distribution</span></a><a href="../kovan/network-test.html"><span>Three-endpoint network test</span></a><a href="../kovan/master-guide.html"><span>KOVAN master guide</span></a><a href="../kovan/comparison.html"><span>Which workspace fits your workflow?</span></a><a href="../kovan/competition.html"><span>Desktop comparison</span></a><a href="../kovan/comparison-archive.html"><span>The comparison of 14 December 2026</span></a><a href="../kovan/quality-audit.html"><span>Desktop quality review</span></a><a href="../kovan/roadmap.html"><span>Roadmap</span></a><a href="../kovan/backlog.html"><span>Agent coordination backlog</span></a></details><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="m8.400 6.600 7.200 1.800M6.700 8.400l1.600 7.200M16.200 10.800l-5.400 5.500"/></svg><span>Harita</span></a></nav></details>
+<main id="text"><article lang=en><p class="note">Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.</p><h1 id="an-agent-in-a-worktree-of-its-own">An agent in a worktree of its own</h1><details class="local"><summary>Bu sayfada</summary><nav aria-label="Bu sayfada"><a class="h2" href="#start-an-agent-in-one">Start an agent in one</a><a class="h2" href="#heavy-folders-as-links">Heavy folders as links</a><a class="h2" href="#see-them">See them</a><a class="h2" href="#take-one-away">Take one away</a><a class="h2" href="#what-kovan-cannot-do-for-you">What KOVAN cannot do for you</a></nav></details>
+<p>Two agents in one folder can overwrite each other's files. git has an answer to that: a <em>worktree</em>, a second folder with files of its own and a branch of its own, out of the same repository. KOVAN can make one for an agent, show them, and take one away when nothing in it would be lost.</p>
+<p><strong>It is off until you turn it on.</strong> You do that at a terminal, once:</p>
+<pre><code class="language-bash">kovan settings worktrees use
+</code></pre>
+<p><a href="../kovan/cli.html#ayarlar">The two switches</a> say who else can forbid it. Listing and taking away work while it is forbidden.</p>
+<h2 id="start-an-agent-in-one">Start an agent in one <a class="here" href="#start-an-agent-in-one" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-bash">kovan launch claude ~/code/shop 'Fix the login page' --worktree
+kovan launch claude ~/code/shop 'Fix the login page' --worktree login
+</code></pre>
+<p>The name is yours or comes out of the task, and without a task out of <code>--session</code> or of the agent: <code>a-z</code>, <code>0-9</code> and <code>-</code>, at most 40. Before anything is made you read where the folder will stand, the name of the branch and the commit it begins on, how large the files are, and what does not come along. Enter makes it and starts the agent there.</p>
+<ul>
+<li>The folder is <code>.local/share/kovan/worktrees/REPOSITORY-xxxxxxxx/NAME</code> in your home. The branch is <code>kovan/NAME</code>.</li>
+<li>When you name a folder below the root of the repository, the agent starts in the same folder of the new worktree.</li>
+<li>Your files, your index and your stash stay as they are. New in your repository are the branch, and git's own folder for the worktree.</li>
+<li>With <code>--yes --wait --json</code> a script starts one. The answer has <code>worktree</code> with <code>name</code>, <code>path</code>, <code>branch</code>, <code>base</code> and <code>links</code>.</li>
+</ul>
+<p><strong>What does not come along:</strong> changes that are not committed, new files, everything that git ignores (<code>node_modules</code>, <code>.env</code>, build results; <a href="#heavy-folders-as-links">a link</a> can stand in for a heavy folder), local settings of the agent such as <code>.claude/settings.local.json</code>, and what stands in the folders above your repository, such as a <code>CLAUDE.md</code>. The agent may ask again whether it can trust the folder.</p>
+<p><strong>No hook and no filter runs</strong> while KOVAN makes it. A file of Git LFS comes as its small pointer.</p>
+<p><strong>git of the agent stays in the worktree.</strong> <code>GIT_DIR</code>, <code>GIT_WORK_TREE</code>, <code>GIT_INDEX_FILE</code> and names like them are taken out of its environment. Settings that you give to git with <code>GIT_CONFIG_*</code> stay.</p>
+<p>KOVAN makes none, and says why, for a bare repository, one with submodules, a partial clone, a sparse checkout, one without a commit, in the middle of a merge or a rebase, when the repository belongs to another account, or when the name is taken.</p>
+<h2 id="heavy-folders-as-links">Heavy folders as links <a class="here" href="#heavy-folders-as-links" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A new worktree has no <code>node_modules</code> and no <code>.venv</code>, and filling them again takes time and room. KOVAN can put a link there to the folder that you have already. That is a switch of its own, forbidden until you turn it on:</p>
+<pre><code class="language-bash">kovan settings links use
+kovan launch claude ~/code/shop 'Fix the login page' --worktree --link node_modules
+</code></pre>
+<p>Name each folder, from the root of the repository. There is no list that KOVAN takes by itself.</p>
+<p><strong>A linked folder is ONE folder with two names.</strong> What the agent does in it, it does to yours: <code>npm install</code> changes it, and <code>npm ci</code> empties it first. <code>rm -r node_modules/</code>, with the slash behind it, empties it for good. <code>pip install -e .</code> through a linked <code>.venv</code> makes the Python of your checkout take the agent's code. For a task that changes the packages leave the link out.</p>
+<p><strong>A rule to keep: link what others have written and you have only installed, and nothing that a build has written.</strong></p>
+<p>When the worktree goes, the link goes, and never the folder that it points to. When something else stands in the place of the link by then, the worktree stays and says so.</p>
+<p>KOVAN makes no link, and says why, when</p>
+<ul>
+<li>git knows files in the folder, or would not ignore a link of that name. The rule <code>node_modules/</code>, with a slash, is for folders alone: git would take the link for a new file, and an agent could commit it. A line <code>/node_modules</code> in a <code>.gitignore</code> that is committed, or in <code>.git/info/exclude</code>, helps;</li>
+<li>the folder leads back into your checkout, as a workspace of npm does, a Python package that is installed with <code>-e</code>, and the <code>vendor</code> of PHP's composer. The agent would then test your code and not its own. KOVAN looks at the first two levels and at what Python has written down in <code>site-packages</code>, and no deeper. A package of Node that looks for the project two folders above itself finds your checkout; KOVAN cannot see that;</li>
+<li>cargo or CMake keeps there what it has built (<code>target</code>, <code>build</code>). Such a tool goes by times: after the agent has built, your own <code>cargo run</code> in your checkout would start the agent's program and say nothing. That holds for <code>make</code> and others as well, and KOVAN does not know every one of them: link packages, and no results of a build;</li>
+<li>a repository of its own stands in it, down to two levels;</li>
+<li>it is a link itself, or one stands on the way to it;</li>
+<li>it is <code>.git</code>, or its name looks like keys or passwords, such as <code>.env</code>;</li>
+<li>it holds KOVAN's own folder for worktrees.</li>
+</ul>
+<h2 id="see-them">See them <a class="here" href="#see-them" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-bash">kovan worktrees
+kovan worktrees --all
+</code></pre>
+<p>The first shows those of the repository in which you stand, the second all that KOVAN has made, whatever the repository.</p>
+<p>git keeps the list; KOVAN keeps none. <code>--json</code> prints <code>version</code>, <code>worktrees</code> and <code>without_repository</code>. Each worktree has <code>name</code>, <code>path</code>, <code>repository</code>, <code>branch</code>, <code>state</code> (<code>ready</code>, <code>not_finished</code>, <code>locked</code>, <code>gone</code> or <code>not_kovan</code>) and <code>by_kovan</code>. One whose repository has moved is named and left alone.</p>
+<h2 id="take-one-away">Take one away <a class="here" href="#take-one-away" aria-hidden="true" tabindex="-1">#</a></h2>
+<pre><code class="language-bash">kovan worktrees remove login
+</code></pre>
+<p><strong>The branch stays, with every commit on it.</strong> KOVAN never deletes a branch and never uses force. It takes away only what it has made itself.</p>
+<p>It looks first, and reads every file that git knows. The worktree stays, with the reason and the names, when there is</p>
+<ul>
+<li>something changed, new, or hidden from git by a mark (<code>skip-worktree</code>, <code>assume-unchanged</code>),</li>
+<li>a file of a filter that is not on the disk what git keeps, such as a notebook whose results are stripped,</li>
+<li>a rebase, a merge or the like that has stopped half way,</li>
+<li>a repository of its own in one of its folders,</li>
+<li>a program that works in it, or a lock of somebody else.</li>
+</ul>
+<p>Two things are deleted only when you name them:</p>
+<div class="table"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader" scope="col">Option</th>
+<th role="columnheader" scope="col">What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-label="Option"><code>--drop PATH</code></td>
+<td role="cell" data-label="What it allows">Ignored files at or below PATH, such as <code>--drop node_modules</code>. They are nowhere else and do not come back</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Option"><code>--drop-commits</code></td>
+<td role="cell" data-label="What it allows">Commits that no branch holds, for example from a detached HEAD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then it shows what goes and asks. <code>--yes</code> answers for a script. It does not answer when a file below <code>--drop</code> looks like a key or a password by its name, or when a repository stands there: that needs a person at a terminal. Exit code 4 means that nobody said yes and nothing was taken away.</p>
+<p>A start that was cut off, by a crash or a full disk, is listed as <code>not finished</code>. The same command takes it away.</p>
+<h2 id="what-kovan-cannot-do-for-you">What KOVAN cannot do for you <a class="here" href="#what-kovan-cannot-do-for-you" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>It does not hold an agent in. An agent runs with your rights: it can leave its folder, and it can type <code>git worktree</code> itself.</li>
+<li>It sees programs whose current folder is in the worktree, and only those of your account. An editor that was started elsewhere and has a file of it open is not seen.</li>
+<li>Between the last look and the removal lies a short moment. An ignored file that is born in it goes along.</li>
+<li>A Python environment that is active in your shell comes along (<code>VIRTUAL_ENV</code>, <code>PYTHONPATH</code>). When your project is installed in it as &quot;editable&quot;, tests in the worktree run against your old folder. Start KOVAN from a shell without it.</li>
+<li>Two worktrees keep files apart, not ports, databases or accounts.</li>
+</ul>
+</article><div class="steps"><a class="prev" href="../kovan/workflows.html"><small>Önceki</small>İş tarifleri</a><a class="next" href="../kovan/workspace-recovery.html"><small>Sonraki</small>Görev başlatma ve çalışma alanını kurtarma</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/worktrees.md">Bu sayfanın metni GitHub'da</a></p></main>
+<aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#start-an-agent-in-one">Start an agent in one</a><a class="h2" href="#heavy-folders-as-links">Heavy folders as links</a><a class="h2" href="#see-them">See them</a><a class="h2" href="#take-one-away">Take one away</a><a class="h2" href="#what-kovan-cannot-do-for-you">What KOVAN cannot do for you</a></aside>
+</div>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.11</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+</body>
+</html>
