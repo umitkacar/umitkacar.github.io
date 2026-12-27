@@ -55,6 +55,11 @@
 <td role="cell" data-label="It means">Its prompt is empty and ready</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="On the screen">STANDBY ✎</td>
+<td role="cell" data-label="In JSON"><code>unknown</code> with <code>&quot;draft&quot;: true</code></td>
+<td role="cell" data-label="It means">It rests, and a line stands in its prompt that nobody has sent</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="On the screen">DOWN</td>
 <td role="cell" data-label="In JSON"><code>down</code></td>
 <td role="cell" data-label="It means">The program has ended, its pane is still there</td>
@@ -79,7 +84,7 @@
 <ol>
 <li><strong>The screen.</strong> Rules for each known agent read the rows that are visible now. A question on the screen wins over the hooks.</li>
 <li><strong>The agent's own hooks,</strong> when you have added them. They know that a turn has begun before the screen shows it, and that a question is open. Only <code>kovan snapshot</code> joins them with the screen; <code>kovan list</code> reads the screen alone. <a href="../kovan/wiki-live-events.html">Live events</a></li>
-<li><strong>A report.</strong> A program of yours can say it for its own pane: <code>kovan report codex blocked</code>. It counts for 30 seconds, so a program that has died cannot go on saying &quot;working&quot;. Until then it wins over the screen: whoever reports, answers for it.</li>
+<li><strong>A report.</strong> A program of yours can say it for its own pane: <code>kovan report codex blocked</code>. It counts for 30 seconds, so a program that has died cannot go on saying &quot;working&quot;. Until then it wins over the screen: whoever reports, answers for it. One thing it cannot answer for: a line that nobody has sent in the input box. There <code>idle</code> and <code>done</code> do not count.</li>
 </ol>
 <p>When the witnesses do not agree and neither is certain, the state is <code>unknown</code>.</p>
 <h2 id="what-it-does-not-say">What it does not say <a class="here" href="#what-it-does-not-say" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -130,7 +135,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>In the code</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/mod.rs"><code>src/detect/mod.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/manifest.rs"><code>src/detect/manifest.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/claude_capture.rs"><code>src/detect/claude_capture.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/launcher.rs"><code>src/detect/launcher.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/startup.rs"><code>src/detect/startup.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/join.rs"><code>src/mux/join.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/lifecycle.rs"><code>src/mux/lifecycle.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home/activity.rs"><code>src/mux/home/activity.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe.rs"><code>src/observe.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/basic.rs"><code>src/observe/basic.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/claude.rs"><code>src/observe/claude.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/codex.rs"><code>src/observe/codex.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri.rs"><code>src/observe/petri.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri/orders.rs"><code>src/observe/petri/orders.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/timeline.rs"><code>src/observe/timeline.rs</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/mod.rs"><code>src/detect/mod.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/manifest.rs"><code>src/detect/manifest.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/claude_capture.rs"><code>src/detect/claude_capture.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/draft.rs"><code>src/detect/draft.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/launcher.rs"><code>src/detect/launcher.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/startup.rs"><code>src/detect/startup.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/join.rs"><code>src/mux/join.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/lifecycle.rs"><code>src/mux/lifecycle.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home/activity.rs"><code>src/mux/home/activity.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe.rs"><code>src/observe.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/basic.rs"><code>src/observe/basic.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/claude.rs"><code>src/observe/claude.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/codex.rs"><code>src/observe/codex.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri.rs"><code>src/observe/petri.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri/orders.rs"><code>src/observe/petri/orders.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/timeline.rs"><code>src/observe/timeline.rs</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Proved by</strong></td>
@@ -142,6 +147,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/wiki-sidebar.html"><small>Before</small>Sidebar</a><a class="next" href="../kovan/wiki-live-events.html"><small>Next</small>Live events</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/agent-state.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#see-it">See it</a><a class="h2" href="#three-witnesses">Three witnesses</a><a class="h2" href="#what-it-does-not-say">What it does not say</a><a class="h2" href="#when-it-looks-wrong">When it looks wrong</a><a class="h2" href="#near-it">Near it</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.11</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

@@ -63,7 +63,7 @@
 <tr role="row">
 <td role="cell" data-label="Where you are">Looking for a decision</td>
 <td role="cell" data-label="Run"><code>kovan next</code></td>
-<td role="cell" data-label="What happens">Focus the next blocked pane, then a finished pane</td>
+<td role="cell" data-label="What happens">Focus the next pane that needs you; when there is none, the next finished one</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Where you are">Following a task</td>
@@ -123,7 +123,7 @@
 <p>Run <code>kovan desk</code> to check who needs you without changing focus or window size. On your own server, <code>kovan desk --interactive</code> keeps the team list on the left and a live terminal on the right. Each <code>[[machine]]</code> entry defaults to monitoring. Set <code>input = true</code> only for a personal endpoint where you intend to type. Managed endpoints always refuse interactive joins.</p>
 <ul>
 <li><strong>F9</strong> moves focus to the rail. Type <strong>/</strong> to search and <strong>Enter</strong> to switch. <strong>F10</strong> returns to the terminal.</li>
-<li><strong>Ctrl-b d</strong> detaches the right client. Press <strong>q</strong> in the rail to close the view. Use <strong>Ctrl-b</strong> with your own binding if you changed the prefix.</li>
+<li><strong>Ctrl-b d</strong> detaches the right client. Press <strong>q</strong> in the rail to close the view. If you have changed the tmux prefix, use yours in place of <strong>Ctrl-b</strong>.</li>
 <li>For a direct entry, run <code>kovan -L default -t studio desk</code>. Add <code>--groups teams.toml</code> to reuse a personal grouping.</li>
 <li>The rail lists sessions from the selected server. A new private display server owns only the view. tmux clients on a shared source session can still see its window selection change.</li>
 <li>The interactive desk needs at least 60 columns. The default monitor can run in a narrower window. KOVAN-managed sessions already have their own sidebar.</li>
@@ -176,16 +176,17 @@
 </tr>
 </tbody>
 </table></div>
-<p>To skip Home, <code>kovan start</code> starts or resumes <code>main</code> on the <code>kovan</code> socket. A new managed server uses an empty tmux configuration. The managed session enables the mouse and applies KOVAN’s status bar. <strong>Ctrl-b d</strong> detaches. Run the same command to come back.</p>
+<p>To skip Home, <code>kovan start</code> starts or resumes <code>main</code> on the <code>kovan</code> socket. A new managed server uses an empty tmux configuration. The managed session enables the mouse and applies KOVAN’s status bar. <strong>Ctrl-b d</strong> detaches. Run <code>kovan start</code> again to come back.</p>
 <p>Already have your own tmux layout? Use <code>kovan open</code> in any window where you want the sidebar. KOVAN leaves global options alone. All windows in the same session are searchable. Selecting a window affects other clients sharing that tmux session.</p>
 <p>Start your preferred agent normally. On Linux, KOVAN can also recognize a single foreground Bash → Node → Codex chain. It can identify an agent under a Node launcher when the foreground process is unambiguous. Node-only agent CLIs without a distinct foreground child can appear as a shell. If a wrapper hides its process name, set a pane label and provider before launching it.</p>
-<pre><code class="language-sh">tmux set-option -p @kovan-name reviewer
-tmux set-option -p @kovan-agent codex
+<p>In a <code>kovan start</code> session, use the tmux that came with KOVAN. The examples use the default install. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
+<pre><code class="language-sh">~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer
+~/.local/lib/kovan/tmux set-option -p @kovan-agent codex
 </code></pre>
-<p>Remove these overrides when switching tools with <code>tmux set-option -pu @kovan-name</code> and <code>tmux set-option -pu @kovan-agent</code>.</p>
+<p>Remove these overrides when switching tools with <code>~/.local/lib/kovan/tmux set-option -pu @kovan-name</code> and <code>~/.local/lib/kovan/tmux set-option -pu @kovan-agent</code>.</p>
 <h3 id="open-a-terminal-for-typing">Open a terminal for typing <a class="here" href="#open-a-terminal-for-typing" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Home opens a monitor for shared servers at any width. The <code>kovan</code> and <code>kovan-demo</code> servers open directly for typing unless an activity feed manages their socket. Use <strong>Ctrl-b d</strong> to detach from a direct connection or <strong>q</strong> to leave the monitor.</p>
-<p>Press <strong>p</strong> to inspect a pane without attaching. The preview is read-only. <strong>Open</strong>, <strong>Enter</strong> or <strong>o</strong> opens the selected workspace. <strong>Esc</strong> goes back. Use <code>desk --interactive</code> for an unmanaged personal server when you want to type. Ordinary text typed into a preview is never forwarded.</p>
+<p>Press <strong>p</strong> to inspect a pane without attaching. The preview is read-only. <strong>Open</strong>, <strong>Enter</strong> or <strong>o</strong> opens the selected workspace. <strong>Esc</strong> goes back. Use <code>kovan desk --interactive</code> for an unmanaged personal server when you want to type. Ordinary text typed into a preview is never forwarded.</p>
 <h3 id="text-size">Text size <a class="here" href="#text-size" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>In GNOME Terminal, use <strong>Ctrl + plus</strong>, <strong>Ctrl + minus</strong> and <strong>Ctrl + 0</strong> to enlarge, shrink and reset text. The terminal menu offers the same controls. On compatible local GNOME Terminal X11 desktops, Home and the sidebar show <strong>[−] Reset [+]</strong> when there is enough width. The center button resets the font size. In an SSH session use your local terminal’s zoom shortcuts.</p>
 <p>The optional controls use the focused window’s GTK actions through <code>gdbus</code>, <code>xprop</code> and <code>xdotool</code>. Home and the sidebar also accept <strong>+</strong>, <strong>-</strong> and <strong>=</strong> outside text entry. No global profile settings change. On Wayland, over SSH or in another terminal, use that terminal’s own shortcuts. <strong>Ctrl-b z</strong> changes the size of a tmux pane, independently of text zoom.</p>
@@ -257,7 +258,7 @@ kovan review --pr 1 --repo umitkacar/kovan-z
 <pre><code class="language-sh">kovan browse
 kovan browse http://localhost:3000
 </code></pre>
-<p>This opens a separate GTK window with a temporary WebKit session. Use <strong>Ctrl-L</strong> for the address, <strong>Ctrl-R</strong> to reload and <strong>Ctrl-Q</strong> to quit. It accepts HTTPS and loopback HTTP navigation. Sites you open can make network requests.</p>
+<p>This opens a separate GTK window with a temporary WebKit session. Use <strong>Ctrl-L</strong> for the address, <strong>Ctrl-R</strong> to reload and <strong>Ctrl-Q</strong> to quit. It opens HTTPS addresses, and over HTTP only those of this computer itself (<code>localhost</code>, <code>127.0.0.1</code>). Sites you open can make network requests.</p>
 <p>The optional browser needs a Linux graphical desktop and Python 3 with PyGObject, GTK 3 and WebKit2GTK 4.1. On Ubuntu the relevant packages are <code>python3-gi</code>, <code>gir1.2-gtk-3.0</code> and <code>gir1.2-webkit2-4.1</code>. The terminal itself has no GTK dependency.</p>
 </details>
 <h3 id="resume-a-session-over-ssh">Resume a session over SSH <a class="here" href="#resume-a-session-over-ssh" aria-hidden="true" tabindex="-1">#</a></h3>
@@ -391,16 +392,20 @@ kovan remote build-box studio
 <td role="cell" data-label="Meaning">A ready signal matched. A generic Codex title alone is insufficient</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Badge"><strong>STANDBY ✎</strong></td>
+<td role="cell" data-label="Meaning">It is ready, and a line that nobody has sent stands in its input box. In a narrow column <strong>DRAFT</strong></td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Badge"><strong>DONE</strong></td>
 <td role="cell" data-label="Meaning">A completion report or an explicit completion footer matched</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Badge"><strong>UNREAD</strong></td>
-<td role="cell" data-label="Meaning">This sidebar observed a background completion or a working-to-idle transition</td>
+<td role="cell" data-label="Meaning">This sidebar observed a background completion or a working-to-idle transition. <strong>UNREAD ✎</strong>: a line that nobody has sent stands in its input box as well</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Badge"><strong>DOWN</strong></td>
-<td role="cell" data-label="Meaning">tmux retained a pane whose process exited</td>
+<td role="cell" data-label="Meaning">The program in the pane has ended, and tmux has kept the pane</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Badge"><strong>SHELL</strong></td>
@@ -439,6 +444,6 @@ make check
 </article><div class="steps"><a class="prev" href="../kovan/examples.html"><small>Before</small>Three ways to try KOVAN</a><a class="next" href="../kovan/keyboard.html"><small>Next</small>Keyboard reference</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/terminal-guide.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#take-a-tour">Take a tour</a><a class="h2" href="#the-workspace">The workspace</a><a class="h3" href="#one-window-two-surfaces">One window, two surfaces</a><a class="h3" href="#start-with-the-terminal-you-know">Start with the terminal you know</a><a class="h3" href="#open-a-terminal-for-typing">Open a terminal for typing</a><a class="h3" href="#text-size">Text size</a><a class="h3" href="#group-a-workspace">Group a workspace</a><a class="h3" href="#plan-work-without-losing-the-pane">Plan work without losing the pane</a><a class="h3" href="#hand-work-to-another-pane">Hand work to another pane</a><a class="h3" href="#compare-saved-inboxes">Compare saved inboxes</a><a class="h3" href="#review-code-and-pull-requests">Review code and pull requests</a><a class="h3" href="#preview-a-local-app">Preview a local app</a><a class="h3" href="#resume-a-session-over-ssh">Resume a session over SSH</a><a class="h2" href="#keyboard-guide">Keyboard guide</a><a class="h2" href="#how-it-works">How it works</a><a class="h3" href="#reading-the-badges">Reading the badges</a><a class="h3" href="#lifecycle-signals">Lifecycle signals</a><a class="h3" href="#address-a-specific-workspace">Address a specific workspace</a><a class="h2" href="#build-both-components">Build both components</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.11</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

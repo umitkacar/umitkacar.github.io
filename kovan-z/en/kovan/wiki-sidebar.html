@@ -64,14 +64,17 @@
 </tbody>
 </table></div>
 <p>Without the sidebar, <code>kovan next</code> goes to the next pane that needs you, then to one that is done.</p>
+<p>Move a window to another session with <code>tmux move-window</code> and its sidebar lists the panes of the new session. This also works when the old session loses its last window. If you share the window with <code>tmux link-window</code>, the sidebar stays with its current session as long as the window belongs to it.</p>
 <p>When you leave the last shell of a window with <code>exit</code>, its sidebar stays, and you can go on from there. Once nobody looks at that window, the sidebar ends by itself after one to two minutes, and the session with it when nothing else is open there. In a session of your own tmux it never does that. The last sidebar of a server stays while a <a href="../kovan/wiki-checkpoint.html">layout is kept</a>, for example that of an agent.</p>
 <h2 id="what-a-row-says">What a row says <a class="here" href="#what-a-row-says" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The name of the pane and its state, in one word and a colour. <strong>UNREAD</strong> marks work that ended while you were elsewhere. Above the agents stand the windows of the session: a click goes there. The last row speaks up when the <a href="../kovan/wiki-checkpoint.html">layout is not saved</a>.</p>
 <h2 id="names">Names <a class="here" href="#names" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>KOVAN finds the agent by its process. When a wrapper hides it, say it yourself:</p>
-<pre><code class="language-sh">tmux set-option -p @kovan-agent codex
-tmux set-option -p @kovan-name reviewer
+<p>KOVAN finds the agent by its process, on Linux also one that is a script in Python. When a wrapper hides it, say it yourself.</p>
+<p>In a <code>kovan start</code> session, use the tmux that came with KOVAN. The examples use the default install. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
+<pre><code class="language-sh">~/.local/lib/kovan/tmux set-option -p @kovan-agent codex
+~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer
 </code></pre>
+<p>From outside the pane, or for a program, <a href="../kovan/cli.html#name"><code>kovan name PIN TEXT</code></a> gives the same name and refuses what cannot be one.</p>
 <h2 id="what-it-does-not-do">What it does not do <a class="here" href="#what-it-does-not-do" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>It types nothing into a pane.</strong> A click or Enter moves the focus and that is all.</li>
@@ -96,7 +99,7 @@ tmux set-option -p @kovan-name reviewer
 <tbody>
 <tr role="row">
 <td role="cell" data-label=""><strong>Commands</strong></td>
-<td role="cell" data-label=""><a href="../kovan/cli.html#open"><code>kovan open</code></a> · <a href="../kovan/cli.html#next"><code>kovan next</code></a> · <a href="../kovan/cli.html#list"><code>kovan list</code></a></td>
+<td role="cell" data-label=""><a href="../kovan/cli.html#open"><code>kovan open</code></a> · <a href="../kovan/cli.html#next"><code>kovan next</code></a> · <a href="../kovan/cli.html#list"><code>kovan list</code></a> · <a href="../kovan/cli.html#name"><code>kovan name</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Settings</strong></td>
@@ -104,7 +107,7 @@ tmux set-option -p @kovan-name reviewer
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Pane options</strong></td>
-<td role="cell" data-label=""><a href="../kovan/settings.html#pane-options"><code>@kovan-sidebar</code></a> · <a href="../kovan/settings.html#pane-options"><code>@kovan-name</code></a> · <a href="../kovan/settings.html#pane-options"><code>@kovan-window-sidebar</code></a></td>
+<td role="cell" data-label=""><a href="../kovan/settings.html#pane-options"><code>@kovan-sidebar</code></a> · <a href="../kovan/settings.html#pane-options"><code>@kovan-name</code></a> · <a href="../kovan/settings.html#pane-options"><code>@kovan-window-sidebar</code></a> · <a href="../kovan/settings.html#pane-options"><code>@kovan-sidebar-width</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Go deeper</strong></td>
@@ -112,11 +115,11 @@ tmux set-option -p @kovan-name reviewer
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>In the code</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/sidebar.rs"><code>src/sidebar.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/rail.rs"><code>src/rail.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/watch.rs"><code>src/watch.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/zoom.rs"><code>src/zoom.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/raw.rs"><code>src/raw.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/lonely.rs"><code>src/mux/workspace/lonely.rs</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/sidebar.rs"><code>src/sidebar.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/rail.rs"><code>src/rail.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/watch.rs"><code>src/watch.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/zoom.rs"><code>src/zoom.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/raw.rs"><code>src/raw.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/workspace/lonely.rs"><code>src/mux/workspace/lonely.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/name.rs"><code>src/mux/name.rs</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Proved by</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/experience.py"><code>experience.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/terminal_gone.py"><code>terminal_gone.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sidebar_hint.rs"><code>sidebar_hint.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sidebar_race.sh"><code>sidebar_race.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/window_sidebar.sh"><code>window_sidebar.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/lonely_sidebar.sh"><code>lonely_sidebar.sh</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/experience.py"><code>experience.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/terminal_gone.py"><code>terminal_gone.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sidebar_hint.rs"><code>sidebar_hint.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sidebar_race.sh"><code>sidebar_race.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/window_sidebar.sh"><code>window_sidebar.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/moved_sidebar.sh"><code>moved_sidebar.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/open_all.sh"><code>open_all.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/lonely_sidebar.sh"><code>lonely_sidebar.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/pane_name.sh"><code>pane_name.sh</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -124,6 +127,6 @@ tmux set-option -p @kovan-name reviewer
 </article><div class="steps"><a class="prev" href="../kovan/wiki-server.html"><small>Before</small>Server and session</a><a class="next" href="../kovan/wiki-agent-state.html"><small>Next</small>Agent state</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/sidebar.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#see-it">See it</a><a class="h2" href="#what-a-row-says">What a row says</a><a class="h2" href="#names">Names</a><a class="h2" href="#what-it-does-not-do">What it does not do</a><a class="h2" href="#near-it">Near it</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.11</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

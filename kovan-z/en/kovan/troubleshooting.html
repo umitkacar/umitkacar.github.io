@@ -101,7 +101,7 @@ kovan -L default -t work list
 </tr>
 <tr role="row">
 <td role="cell" data-label="Symptom">The sidebar closed after <strong>Esc</strong></td>
-<td role="cell" data-label="Cause">With no search and Needs You off, <strong>Esc</strong> closes the sidebar</td>
+<td role="cell" data-label="Cause">With no search and the <strong>Needs you</strong> filter off, <strong>Esc</strong> closes the sidebar</td>
 <td role="cell" data-label="Fix">Run <code>kovan open</code> again, as the closing message says. In a demo, <strong>Tab</strong> in an example reopens it</td>
 </tr>
 <tr role="row">
@@ -259,7 +259,7 @@ without that emoji. We know no way round it yet.</p>
 <tr role="row">
 <td role="cell" data-label="Symptom"><strong>SHELL</strong> for a running agent</td>
 <td role="cell" data-label="Cause">A wrapper hides the agent's process name</td>
-<td role="cell" data-label="Fix">Set <code>tmux set-option -p @kovan-agent NAME</code> in the pane, then relaunch</td>
+<td role="cell" data-label="Fix">Follow <a href="../kovan/desk.html#label-a-pane">Label a pane</a>, then relaunch</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Symptom"><strong>UNKNOWN</strong></td>
@@ -297,7 +297,7 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Fix">Return to the bottom in that pane</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Symptom">An idle pane reads <strong>WORKING</strong></td>
+<td role="cell" data-label="Symptom">An idle pane reads <strong>BACKGROUND</strong>, and <code>working</code> in JSON</td>
 <td role="cell" data-label="Cause">An <a href="../kovan/cli.html#activity-and-the-read-only-desk">activity feed</a> reports background jobs for that window (<code>state_source: background</code>). The rail shows a JOBS badge</td>
 <td role="cell" data-label="Fix">Expected. <code>pane_state</code> keeps the terminal reading</td>
 </tr>
@@ -367,6 +367,11 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Message"><code>name already in use by an unmanaged session</code></td>
 <td role="cell" data-label="Cause">A session with that name exists but was not created by KOVAN</td>
 <td role="cell" data-label="Fix">Choose another name, or attach to that session with tmux</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Message"><code>server exited unexpectedly</code>, from <code>tmux</code> itself inside a session of KOVAN</td>
+<td role="cell" data-label="Cause">An older client such as tmux 3.4 on Ubuntu 24.04 can report this while the session is still running</td>
+<td role="cell" data-label="Fix">Use the client that came with KOVAN. Try <code>~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer</code>. With the Ubuntu package it is <code>/usr/lib/kovan/tmux</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Message"><code>home requires a terminal; use list for JSON</code></td>
@@ -448,9 +453,9 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Fix">Check the state in the JSON. Increase <code>--timeout-ms</code> only if the target is still right</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Message or exit"><code>choose distinct states from idle, working, blocked, done, down, unknown</code></td>
+<td role="cell" data-label="Message or exit"><code>choose distinct states from idle, working, background, waiting, paused, blocked, done, down, unknown</code></td>
 <td role="cell" data-label="Cause">An invalid or repeated state in <code>--until</code></td>
-<td role="cell" data-label="Fix">Use only those six states, each once</td>
+<td role="cell" data-label="Fix">Name one or more of these nine, none of them twice</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Message or exit"><code>expected a numeric pane ID such as %2</code></td>
@@ -568,7 +573,7 @@ without that emoji. We know no way round it yet.</p>
 </tbody>
 </table></div>
 <h2 id="interrupted-handoff">Interrupted handoff <a class="here" href="#interrupted-handoff" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Read <code>kovan history ID</code> first. If the record says <em>assigning</em>, look at the bound destination. Retry <code>kovan accept ID</code> on the original session only when the destination is empty or already shows the proposed title. A successful acceptance cannot be repeated. A different task on the destination blocks the update. Leave it in place until you resolve the conflict.</p>
+<p>Read <code>kovan history ID</code> first. If the record says <em>assigning</em>, look at the pane that it names as the destination. Retry <code>kovan accept ID</code> on the original session only when the destination is empty or already shows the proposed title. A successful acceptance cannot be repeated. A different task on the destination blocks the update. Leave it in place until you resolve the conflict.</p>
 <p>If the server disappeared, use bare <code>kovan cancel ID</code> to close an obsolete open request. Use <code>kovan restore ID %7</code> on a new, unassigned pane to restore a recorded title. The restored record links to the old one. Cancellation never removes an already-written task. History filters by the recorded session name, including after a rename.</p>
 <p>For a permissions or malformed JSON error, keep the original journal and stop writing until it can be recovered. The journal is <code>$XDG_STATE_HOME/kovan/handoffs.json</code>, or <code>~/.local/state/kovan/handoffs.json</code>. The directory must be private (0700) and the file 0600. Do not post the file in a public issue: it contains your notes.</p>
 <h2 id="flow-errors">Flow errors <a class="here" href="#flow-errors" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -880,6 +885,6 @@ without that emoji. We know no way round it yet.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Before</small>Live events of Claude Code and Codex</a><a class="next" href="../kovan/iterm2.html"><small>Next</small>iTerm2 front end</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#i-can-see-a-terminal-but-cannot-type">I can see a terminal but cannot type</a><a class="h2" href="#the-sidebar-disappears">The sidebar disappears</a><a class="h2" href="#the-desk-does-not-start">The desk does not start</a><a class="h2" href="#groups-file-errors">Groups file errors</a><a class="h2" href="#text-is-too-small">Text is too small</a><a class="h2" href="#an-emoji-is-missing-and-the-rest-of-its-row-stands-two-columns-to-the-left">An emoji is missing and the rest of its row stands two columns to the left</a><a class="h2" href="#an-active-agent-looks-idle-or-unknown">An active agent looks idle or unknown</a><a class="h2" href="#session-and-target-errors">Session and target errors</a><a class="h2" href="#task-and-lane-errors">Task and lane errors</a><a class="h2" href="#wait-or-inbox-returned-an-error">Wait or inbox returned an error</a><a class="h2" href="#handoff-errors">Handoff errors</a><a class="h2" href="#interrupted-handoff">Interrupted handoff</a><a class="h2" href="#flow-errors">Flow errors</a><a class="h2" href="#machine-errors">Machine errors</a><a class="h2" href="#build-and-install-problems">Build and install problems</a><a class="h2" href="#browser-ssh-and-snapshot-problems">Browser, SSH and snapshot problems</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.11</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.1.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.12</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>
