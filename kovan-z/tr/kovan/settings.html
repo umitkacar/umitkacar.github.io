@@ -58,7 +58,7 @@
 </tbody>
 </table></div>
 <h2 id="kovan-neler-yapabilir">KOVAN neler yapabilir? <a class="here" href="#kovan-neler-yapabilir" aria-hidden="true" tabindex="-1">#</a></h2>
-<p><code>kovan settings</code> iki anahtarı, <code>worktrees</code> ve <code>links</code>, ve her birine kimin karar verdiğini gösterir. İkisi de <code>forbidden</code> (yasak) ile başlar; neye izin verdiklerini <a href="../kovan/worktrees.html">çalışma ağaçları sayfası</a> anlatır. <code>~/.config/kovan/settings.toml</code> dosyasında dururlar. Dosyanın nasıl okunduğunu ve bilgisayarın sahibinin bunları nasıl kilitlediğini <a href="../kovan/cli.html#ayarlar">komutun sayfası</a> anlatır.</p>
+<p><code>kovan settings</code> üç anahtarı, <code>worktrees</code>, <code>links</code> ve <code>clipboard</code>, ve her birine kimin karar verdiğini gösterir. Hepsi <code>forbidden</code> (yasak) ile başlar. İlk ikisinin neye izin verdiğini <a href="../kovan/worktrees.html">çalışma ağaçları sayfası</a> anlatır; üçüncüsü <a href="../kovan/cli.html#ayarlar">bir panelde kopyalanan metnin</a> onu gösteren terminale ulaşmasına izin verir. <code>~/.config/kovan/settings.toml</code> dosyasında dururlar. Dosyanın nasıl okunduğunu ve bilgisayarın sahibinin bunları nasıl kilitlediğini <a href="../kovan/cli.html#ayarlar">komutun sayfası</a> anlatır.</p>
 <div class="table"><table role="table">
 <thead>
 <tr role="row">
@@ -69,7 +69,7 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-label="Değişken"><code>KOVAN_WORKTREES</code>, <code>KOVAN_LINKS</code></td>
+<td role="cell" data-label="Değişken"><code>KOVAN_WORKTREES</code>, <code>KOVAN_LINKS</code>, <code>KOVAN_CLIPBOARD</code></td>
 <td role="cell" data-label="Değerler"><code>forbidden</code></td>
 <td role="cell" data-label="Neyi değiştirir?">Bu değişkenle çalışan her şey için yasaklar. Hiçbir zaman izin veremez: başka her söz de yasaklar ve <code>kovan settings</code> bunu söyler</td>
 </tr>
@@ -266,6 +266,16 @@
 <td role="cell" data-label="Komut">yok</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Seçenek"><code>@kovan-copied</code>, <code>@kovan-copies</code></td>
+<td role="cell" data-label="Ne tutar?"><code>clipboard</code> açıkken KOVAN'ın başlattığı sunucuda bu panelin ve bütün panellerin toplam kaç kez kopyaladığı; <code>pane-set-clipboard[5682]</code> kancası sayar</td>
+<td role="cell" data-label="Komut">yok</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Seçenek"><code>@kovan-copied-as</code></td>
+<td role="cell" data-label="Ne tutar?">Bu panelin son kopyasının tmux tamponu; aynı kanca yazar</td>
+<td role="cell" data-label="Komut">yok</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Seçenek"><code>@kovan-title</code></td>
 <td role="cell" data-label="Ne tutar?">Bir masanın pencere başlığı, masanın kendi sunucusunda</td>
 <td role="cell" data-label="Komut"><code>kovan desk</code></td>
@@ -275,6 +285,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/cli.html"><small>Önceki</small>Komut başvurusu</a><a class="next" href="../kovan/json-api.html"><small>Sonraki</small>Otomasyon için JSON arayüzleri</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/settings.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#her-gün-için">Her gün için</a><a class="h2" href="#kovan-neler-yapabilir">KOVAN neler yapabilir?</a><a class="h2" href="#masa-ve-başka-bilgisayarlar-için">Masa ve başka bilgisayarlar için</a><a class="h2" href="#dosyalar-nereye-yazılır">Dosyalar nereye yazılır?</a><a class="h2" href="#kurarken-ya-da-derlerken">Kurarken ya da derlerken</a><a class="h2" href="#programın-yanındaki-dosyalar">Programın yanındaki dosyalar</a><a class="h2" href="#panel-seçenekleri">Panel seçenekleri</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.13</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.15</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>
