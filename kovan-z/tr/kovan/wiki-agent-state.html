@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
 <title>Ajan durumu · KOVAN</title>
-<meta name="description" content="Çalışıyor, sizi bekliyor, bitti, beklemede, kapalı ya da belirsiz; her zaman nedeniyle birlikte.">
+<meta name="description" content="Çalışıyor, sizi bekliyor, bitti, hazır, kapalı ya da belirsiz; her zaman nedeniyle birlikte.">
 <link rel="alternate" hreflang="en" href="../../en/kovan/wiki-agent-state.html">
 <link rel="icon" href="../../look/logo.png">
 <link rel="stylesheet" href="../../look/site.css">
@@ -50,12 +50,12 @@
 <td role="cell" data-label="Anlamı">Bitirdiğini söyledi</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Ekranda">BEKLEMEDE</td>
+<td role="cell" data-label="Ekranda">HAZIR</td>
 <td role="cell" data-label="JSON'da"><code>idle</code></td>
-<td role="cell" data-label="Anlamı">Yazı alanı boş ve hazır</td>
+<td role="cell" data-label="Anlamı">Boşta; yazı alanı boş</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Ekranda">BEKLEMEDE ✎</td>
+<td role="cell" data-label="Ekranda">HAZIR ✎</td>
 <td role="cell" data-label="JSON'da"><code>&quot;draft&quot;: true</code> ile <code>unknown</code></td>
 <td role="cell" data-label="Anlamı">Dinleniyor; yazı alanında gönderilmemiş bir satır duruyor</td>
 </tr>
@@ -71,7 +71,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Daha ince dört sözcük de görülebilir: <strong>ONAY BEKLİYOR</strong>, izin isteyen bir <code>blocked</code>; <strong>ARKA PLAN</strong> ve <strong>ASKIDA</strong>, <code>working</code> türleri; <strong>ESKİ</strong> ise zamanında yeniden okunamayan bir satırdır.</p>
+<p>Daha ince beş sözcük de görülebilir: <strong>HATADA DURDU</strong>, bir hatadan sonraki <code>unknown</code>; <strong>ONAY BEKLİYOR</strong>, izin isteyen bir <code>blocked</code>; <strong>ARKA PLAN</strong> ve <strong>ASKIDA</strong>, <code>working</code> türleri; <strong>ESKİ</strong> ise zamanında yeniden okunamayan bir satırdır.</p>
 <h2 id="deneyin">Deneyin <a class="here" href="#deneyin" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Bir oturumun bütün ajanları, durumları ve nedenleriyle:</p>
 <pre><code class="language-sh">kovan -L kovan -t main list
@@ -127,7 +127,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Panel seçenekleri</strong></td>
-<td role="cell" data-label=""><a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-agent</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-report</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-report-owner</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-sample</code></a></td>
+<td role="cell" data-label=""><a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-agent</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-report</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-report-owner</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-sample</code></a> · <a href="../kovan/settings.html#panel-seçenekleri"><code>@kovan-saying</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Daha derine</strong></td>
@@ -135,11 +135,11 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Kodda</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/mod.rs"><code>src/detect/mod.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/manifest.rs"><code>src/detect/manifest.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/claude_capture.rs"><code>src/detect/claude_capture.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/draft.rs"><code>src/detect/draft.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/launcher.rs"><code>src/detect/launcher.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/startup.rs"><code>src/detect/startup.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/join.rs"><code>src/mux/join.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/lifecycle.rs"><code>src/mux/lifecycle.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home/activity.rs"><code>src/mux/home/activity.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe.rs"><code>src/observe.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/basic.rs"><code>src/observe/basic.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/claude.rs"><code>src/observe/claude.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/codex.rs"><code>src/observe/codex.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri.rs"><code>src/observe/petri.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri/orders.rs"><code>src/observe/petri/orders.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/timeline.rs"><code>src/observe/timeline.rs</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/mod.rs"><code>src/detect/mod.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/manifest.rs"><code>src/detect/manifest.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/claude_capture.rs"><code>src/detect/claude_capture.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/draft.rs"><code>src/detect/draft.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/field.rs"><code>src/detect/field.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/say.rs"><code>src/mux/say.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/launcher.rs"><code>src/detect/launcher.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/detect/startup.rs"><code>src/detect/startup.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/join.rs"><code>src/mux/join.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/lifecycle.rs"><code>src/mux/lifecycle.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home/activity.rs"><code>src/mux/home/activity.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe.rs"><code>src/observe.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/basic.rs"><code>src/observe/basic.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/claude.rs"><code>src/observe/claude.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/codex.rs"><code>src/observe/codex.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri.rs"><code>src/observe/petri.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/petri/orders.rs"><code>src/observe/petri/orders.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/observe/timeline.rs"><code>src/observe/timeline.rs</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Kanıtlayan testler</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/join.sh"><code>join.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/report.sh"><code>report.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/behind_shell.sh"><code>behind_shell.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/osc_progress.rs"><code>osc_progress.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/observe_v2.rs"><code>observe_v2.rs</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/say.py"><code>say.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/say_far.py"><code>say_far.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/join.sh"><code>join.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/report.sh"><code>report.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/behind_shell.sh"><code>behind_shell.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/osc_progress.rs"><code>osc_progress.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/observe_v2.rs"><code>observe_v2.rs</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -147,6 +147,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/wiki-sidebar.html"><small>Önceki</small>Kenar çubuğu</a><a class="next" href="../kovan/wiki-live-events.html"><small>Sonraki</small>Canlı olaylar</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/wiki/agent-state.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#deneyin">Deneyin</a><a class="h2" href="#üç-tanık">Üç tanık</a><a class="h2" href="#neyi-söylemez">Neyi söylemez?</a><a class="h2" href="#yanlış-görünüyorsa">Yanlış görünüyorsa</a><a class="h2" href="#i̇lgili-sayfalar">İlgili sayfalar</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.15</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.17</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

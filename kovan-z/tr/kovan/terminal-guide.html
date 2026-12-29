@@ -107,7 +107,7 @@
 <p><img src="../../look/kovan-docs-compact.png" alt="GNOME Terminal'de dar KOVAN kenar çubuğu: üstte pencereler, altta ajanların listesi." /></p>
 <p><em>Örnek tamamen bilgisayarınızda çalışır. Üç konuşma da yerel örneklerdir.</em></p>
 <ol>
-<li>Örnek bir panelde <strong>Enter</strong>'a basın. Örnek sırayla sizi bekliyor, çalışıyor, bitti ve beklemede durumlarına geçer. Gerçek bir ajan başlatılmaz.</li>
+<li>Örnek bir panelde <strong>Enter</strong>'a basın. Örnek sırayla sizi bekliyor, çalışıyor, bitti ve hazır durumlarına geçer. Gerçek bir ajan başlatılmaz.</li>
 <li>Kenar çubuğunu seçmek için <strong>Tab</strong>'a, yalnızca sizi bekleyenleri görmek için <strong>n</strong>'ye basın.</li>
 <li><strong>Esc</strong>'e basın, <strong>/api</strong> yazın ve eşleşen panele geçmek için bir kez <strong>Enter</strong>'a basın. Kenar çubuğundayken <strong>Tab</strong> önceki terminale döner.</li>
 <li>Panoyu aynı üç örnekle denemek için ikinci bir kabukta <code>kovan -L kovan-demo -t demo board</code> çalıştırın.</li>
@@ -388,20 +388,24 @@ kovan remote build-box studio
 <td role="cell" data-label="Anlamı">Bir soru, onay ya da başka bir istek yanıt bekliyor</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Etiket"><strong>BEKLEMEDE</strong></td>
-<td role="cell" data-label="Anlamı">Hazır olduğunu gösteren bir işaret uydu. Yalnızca genel bir Codex başlığı yetmez</td>
+<td role="cell" data-label="Etiket"><strong>HAZIR</strong></td>
+<td role="cell" data-label="Anlamı">Boşta olduğunu gösteren bir işaret uydu. Yalnızca genel bir Codex başlığı yetmez</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Etiket"><strong>BEKLEMEDE ✎</strong></td>
-<td role="cell" data-label="Anlamı">Ajan hazır, ama yazı alanında gönderilmemiş bir satır duruyor. Dar sütunda <strong>TASLAK</strong></td>
+<td role="cell" data-label="Etiket"><strong>HAZIR ✎</strong></td>
+<td role="cell" data-label="Anlamı">Ajan boşta, ama yazı alanında gönderilmemiş bir satır duruyor. Dar sütunda <strong>TASLAK</strong></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Etiket"><strong>BİTTİ</strong></td>
 <td role="cell" data-label="Anlamı">Bittiği bildirildi ya da açık bir bitiş satırı uydu</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Etiket"><strong>OKUNMADI</strong></td>
-<td role="cell" data-label="Anlamı">Bu kenar çubuğu, arka planda biten bir iş ya da çalışmadan beklemeye geçiş gördü. <strong>OKUNMADI ✎</strong>: yazı alanında da gönderilmemiş bir satır duruyor</td>
+<td role="cell" data-label="Etiket"><strong>YENİ SONUÇ</strong></td>
+<td role="cell" data-label="Anlamı">Bu kenar çubuğu, arka planda biten bir iş ya da biten bir tur gördü ve henüz kimse bakmadı. <strong>YENİ SONUÇ ✎</strong>: yazı alanında da gönderilmemiş bir satır duruyor. Dar sütunda <strong>YENİ</strong></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Etiket"><strong>HATADA DURDU</strong></td>
+<td role="cell" data-label="Anlamı">Ajan boşta; son turu bir hatada bitti. Dar sütunda <strong>HATA</strong></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Etiket"><strong>KAPALI</strong></td>
@@ -417,7 +421,7 @@ kovan remote build-box studio
 </tr>
 </tbody>
 </table></div>
-<p>Okunmadı işareti yalnızca o kenar çubuğuna aittir. Panele geçmek sonucu görüldü sayar; komut satırındaki listeyi okumak saymaz. Kaldırılan paneller kaybolur. Durum, nereye bakacağınızı gösteren bir ipucudur. Bir işin başarılı olduğunu kanıtlamaz ve yazma izni vermez.</p>
+<p>Yeni sonuç işareti yalnızca o kenar çubuğuna aittir. Panele geçmek sonucu görüldü sayar; komut satırındaki listeyi okumak saymaz. Kaldırılan paneller kaybolur. Durum, nereye bakacağınızı gösteren bir ipucudur. Bir işin başarılı olduğunu kanıtlamaz ve yazma izni vermez.</p>
 <h3 id="yaşam-döngüsü-işaretleri">Yaşam döngüsü işaretleri <a class="here" href="#yaşam-döngüsü-işaretleri" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Kendi tmux panelinin içinde çalışan bir program durumunu açıkça bildirebilir. KOVAN genel ajan kancaları kurmaz.</p>
 <pre><code class="language-sh">kovan report claude working
@@ -444,6 +448,6 @@ make check
 </article><div class="steps"><a class="prev" href="../kovan/examples.html"><small>Önceki</small>KOVAN&#x27;ı denemenin üç yolu</a><a class="next" href="../kovan/keyboard.html"><small>Sonraki</small>Klavye</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/terminal-guide.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#gezintiye-çıkın">Gezintiye çıkın</a><a class="h2" href="#çalışma-alanı">Çalışma alanı</a><a class="h3" href="#tek-pencere-iki-yüzey">Tek pencere, iki yüzey</a><a class="h3" href="#bildiğiniz-terminalden-başlayın">Bildiğiniz terminalden başlayın</a><a class="h3" href="#yazmak-için-terminal-açın">Yazmak için terminal açın</a><a class="h3" href="#yazı-boyutu">Yazı boyutu</a><a class="h3" href="#çalışma-alanını-gruplayın">Çalışma alanını gruplayın</a><a class="h3" href="#paneli-kaybetmeden-iş-planlayın">Paneli kaybetmeden iş planlayın</a><a class="h3" href="#i̇şi-başka-bir-panele-devredin">İşi başka bir panele devredin</a><a class="h3" href="#kaydedilmiş-gelen-kutularını-karşılaştırın">Kaydedilmiş gelen kutularını karşılaştırın</a><a class="h3" href="#kodu-ve-pull-requestleri-inceleyin">Kodu ve pull request&#x27;leri inceleyin</a><a class="h3" href="#yerel-bir-uygulamayı-önizleyin">Yerel bir uygulamayı önizleyin</a><a class="h3" href="#ssh-ile-bir-oturumu-sürdürün">SSH ile bir oturumu sürdürün</a><a class="h2" href="#klavye-rehberi">Klavye rehberi</a><a class="h2" href="#nasıl-çalışır">Nasıl çalışır?</a><a class="h3" href="#durum-etiketleri">Durum etiketleri</a><a class="h3" href="#yaşam-döngüsü-işaretleri">Yaşam döngüsü işaretleri</a><a class="h3" href="#belli-bir-çalışma-alanını-seçin">Belli bir çalışma alanını seçin</a><a class="h2" href="#her-iki-bileşeni-derleyin">Her iki bileşeni derleyin</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.15</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.17</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>

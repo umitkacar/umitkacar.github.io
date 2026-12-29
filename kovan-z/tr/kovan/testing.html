@@ -58,7 +58,11 @@ git diff --exit-code --stat
 </tr>
 <tr role="row">
 <td role="cell" data-label="Target"><code>make check</code></td>
-<td role="cell" data-label="What it exercises">Check formatting and Clippy, then run check-core</td>
+<td role="cell" data-label="What it exercises">Check formatting and Clippy, then run check-core, the signature chain, the links of the core and check-source</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Target"><code>make check-source</code></td>
+<td role="cell" data-label="What it exercises">Install from source three times, whole, each into an empty home: with <code>install.sh</code> as it is and the commit that it names, with <code>install.sh</code> pinned to this commit, and with <code>Install.command</code>. <code>TMUX_ARCHIVE</code> names the archive that stands in for the download, and without it the target fails; the installers themselves do not get to see it. Run it before the pin of <code>install.sh</code> moves and before a release</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Target"><code>make check-docs</code></td>
@@ -148,6 +152,6 @@ git diff --exit-code --stat
 </article><div class="steps"><a class="prev" href="../kovan/agent-state-v2.html"><small>Önceki</small>KOVAN Agent State Engine v2</a><a class="next" href="../kovan/distribution.html"><small>Sonraki</small>Native distribution</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/testing.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#automated-checks">Automated checks</a><a class="h2" href="#computer-use-walkthrough">Computer Use walkthrough</a><a class="h2" href="#workflow-and-recovery">Workflow and recovery</a><a class="h2" href="#multi-server-checks">Multi-server checks</a><a class="h2" href="#independent-feedback">Independent feedback</a><a class="h2" href="#coordination-acceptance">Coordination acceptance</a><a class="h2" href="#observer-regression-checks">Observer regression checks</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.15</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.17</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>
