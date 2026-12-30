@@ -72,7 +72,7 @@ kovan desk --machines machines.toml
 <tbody>
 <tr role="row">
 <td role="cell" data-label=""><strong>Commands</strong></td>
-<td role="cell" data-label=""><a href="../kovan/cli.html#machines"><code>kovan machines</code></a> · <a href="../kovan/cli.html#roster"><code>kovan roster</code></a> · <a href="../kovan/cli.html#remote"><code>kovan remote</code></a></td>
+<td role="cell" data-label=""><a href="../kovan/cli.html#machines"><code>kovan machines</code></a> · <a href="../kovan/cli.html"><code>kovan machine-join</code></a> · <a href="../kovan/cli.html#roster"><code>kovan roster</code></a> · <a href="../kovan/cli.html#remote"><code>kovan remote</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Settings</strong></td>
@@ -88,11 +88,11 @@ kovan desk --machines machines.toml
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>In the code</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines.rs"><code>src/mux/machines.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/desk.rs"><code>src/mux/machines/desk.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/keep.rs"><code>src/mux/machines/keep.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/link.rs"><code>src/mux/machines/link.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/roster.rs"><code>src/mux/machines/roster.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/begin.rs"><code>src/mux/begin.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/extras.rs"><code>src/extras.rs</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines.rs"><code>src/mux/machines.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/desk.rs"><code>src/mux/machines/desk.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/fresh.rs"><code>src/mux/machines/fresh.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/keep.rs"><code>src/mux/machines/keep.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/link.rs"><code>src/mux/machines/link.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/machines/roster.rs"><code>src/mux/machines/roster.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/wire/site.rs"><code>src/mux/wire/site.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/begin.rs"><code>src/mux/begin.rs</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/src/extras.rs"><code>src/extras.rs</code></a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label=""><strong>Proved by</strong></td>
-<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/machines.sh"><code>machines.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/far_shell.sh"><code>far_shell.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept_connection.py"><code>kept_connection.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept_desk.py"><code>kept_desk.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/network.py"><code>network.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sizes.py"><code>sizes.py</code></a></td>
+<td role="cell" data-label=""><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/machines.sh"><code>machines.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/far_shell.sh"><code>far_shell.sh</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept_connection.py"><code>kept_connection.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/kept_desk.py"><code>kept_desk.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/network.py"><code>network.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/sizes.py"><code>sizes.py</code></a> · <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/site_list.rs"><code>site_list.rs</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -100,6 +100,6 @@ kovan desk --machines machines.toml
 </article><div class="steps"><a class="prev" href="../kovan/wiki-desk.html"><small>Before</small>Desk</a><a class="next" href="../kovan/wiki-launch.html"><small>Next</small>Launch</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/machines.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#see-it">See it</a><a class="h2" href="#watching-and-typing">Watching and typing</a><a class="h2" href="#only-for-a-moment">Only for a moment</a><a class="h2" href="#what-it-does-not-do">What it does not do</a><a class="h2" href="#near-it">Near it</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.17</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.19</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
 </body>
 </html>

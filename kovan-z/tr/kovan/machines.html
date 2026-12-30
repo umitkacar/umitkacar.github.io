@@ -71,7 +71,7 @@ name = &quot;build&quot;
 ssh = &quot;build-box&quot;
 server = &quot;kovan&quot;
 </code></pre>
-<p>Sunucu adı verilmezse <code>kovan</code> kullanılır; yerel bir Unix soketi için <code>server</code> ya da <code>ssh</code> yerine <code>socket = &quot;/mutlak/yol&quot;</code> yazılır. SSH komutları toplu kipte çalışır; rayda parola sorulmaz. Dosyada 1–16 makine olabilir; adları ve yolları birbirinden farklıdır. Bir ad en çok 48 ASCII harf, rakam, <code>_</code> ve <code>-</code> içerir ve <code>-</code> ile başlamaz; Türkçe harf kabul edilmez.</p>
+<p>Sunucu adı verilmezse <code>kovan</code> kullanılır; sunucu kendine ait bir soketteyse <code>server</code> yerine <code>socket = &quot;/mutlak/yol&quot;</code> yazılır. <code>ssh</code> ile birlikte bu, o bilgisayardaki yoldur ve yalnız harf, rakam ve <code>/ . _ -</code> içerebilir. SSH komutları toplu kipte çalışır; rayda parola sorulmaz. Dosyada 1–16 makine olabilir; adları ve yolları birbirinden farklıdır. Bir ad en çok 48 ASCII harf, rakam, <code>_</code> ve <code>-</code> içerir ve <code>-</code> ile başlamaz; Türkçe harf kabul edilmez.</p>
 <h3 id="önce-ethernet-sonra-wi-fi-ve-tailscale">Önce Ethernet, sonra Wi-Fi ve Tailscale <a class="here" href="#önce-ethernet-sonra-wi-fi-ve-tailscale" aria-hidden="true" tabindex="-1">#</a></h3>
 <p><code>ssh = &quot;Mac-ts&quot;</code> biçiminde tek bir takma ad kullanabilir veya <strong>aynı makineye
 ve aynı sunucuya</strong> ulaşan güvenilir SSH yollarını öncelik sırasıyla yazabilirsiniz.</p>
@@ -145,6 +145,6 @@ start = true
 </article><div class="steps"><a class="prev" href="../kovan/desk.html"><small>Önceki</small>Masa</a><a class="next" href="../kovan/flow.html"><small>Sonraki</small>Bir görevi istekten incelemeye izleyin</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/machines.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#yerelde-deneme">Yerelde deneme</a><a class="h2" href="#rayda-işaretler">Rayda işaretler</a><a class="h2" href="#iterm2-macos">iTerm2 (macOS)</a><a class="h2" href="#akış-bildirimleri">Akış bildirimleri</a><a class="h2" href="#ssh-makinesi">SSH makinesi</a><a class="h3" href="#önce-ethernet-sonra-wi-fi-ve-tailscale">Önce Ethernet, sonra Wi-Fi ve Tailscale</a><a class="h3" href="#masanın-açık-tuttuğu-tek-bağlantı">Masanın açık tuttuğu tek bağlantı</a><a class="h3" href="#öteki-bilgisayarda-bir-kabuk">Öteki bilgisayarda bir kabuk</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.17</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.19</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
 </body>
 </html>
