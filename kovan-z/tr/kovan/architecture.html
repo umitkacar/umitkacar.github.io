@@ -246,7 +246,7 @@ A record binds its destination to <code>target</code>: the server's <code>PID:ST
   cancelled --&gt; [*]
 
   state &quot;restore ID %TO&quot; as R
-  [*] --&gt; R: copy of an accepted or restored record, parent = ID
+  [*] --&gt; R: new record from an accepted or restored one
   R --&gt; restored: pending, assigning, then title written in the same command
   restored --&gt; [*]
 </code></pre>
@@ -467,8 +467,8 @@ Job states and who may move them (<code>origin</code> = submitter, <code>worker<
 <td role="cell" data-label="Behaviour">Error <code>history save failed (...); inspect task before retrying</code>. Inspect the pane and <code>history</code> first.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Failure">Destination changed, pane closed, task present or another open handoff</td>
-<td role="cell" data-label="Behaviour"><code>accept</code>, <code>restore</code> and <code>transfer</code> are refused. The record is unchanged.</td>
+<td role="cell" data-label="Failure">Destination pane is gone, was replaced, already has a task, or (<code>restore</code>, <code>transfer</code>) has another open handoff</td>
+<td role="cell" data-label="Behaviour"><code>accept</code>, <code>restore</code> and <code>transfer</code> refuse. The pane is not written, the existing record stays as it is and no new one is added.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Failure">Lost transfer receipt</td>
@@ -499,6 +499,6 @@ Job states and who may move them (<code>origin</code> = submitter, <code>worker<
 </article><div class="steps"><a class="prev" href="../kovan/modules.html"><small>Önceki</small>Kovan-Z modülü yazın</a><a class="next" href="../kovan/agent-state-v2.html"><small>Sonraki</small>KOVAN Agent State Engine v2</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/architecture.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#processes">Processes</a><a class="h2" href="#how-a-state-is-detected">How a state is detected</a><a class="h2" href="#data-and-journals">Data and journals</a><a class="h3" href="#handoff-journal-format">Handoff journal format</a><a class="h3" href="#handoff-states">Handoff states</a><a class="h3" href="#flow-ledger">Flow ledger</a><a class="h2" href="#refresh-model-and-latency">Refresh model and latency</a><a class="h2" href="#security-model">Security model</a><a class="h2" href="#failure-and-recovery">Failure and recovery</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.20</a> · <a href="../privacy.html">Gizlilik</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.21</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
 </body>
 </html>

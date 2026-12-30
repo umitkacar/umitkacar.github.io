@@ -27,14 +27,14 @@ e = html.escape
 SAY = {
     "tr": dict(name="Kovan-Z", search="Belgelerde ara", none="Bir şey bulunamadı.", here="Bu sayfada", menu="İçindekiler", other="English", prev="Önceki", next="Sonraki",
                source="Bu sayfanın metni GitHub'da", missing="Bu sayfanın Türkçesi hazırlanıyor. Şimdilik İngilizcesini okuyorsunuz.", english="Bu sayfa KOVAN'ı geliştirenler içindir ve yalnızca İngilizcedir; neredeyse her gün değişir.", skip="İçeriğe geç", map="Harita",
-               hero="Ajanlarınız, bir kovan, cebinizde.", begin="On dakikada başlayın", code="GitHub'daki kod", look="Uygulamaya bir bakış", sample="Görüntüler örnek kovandan.", privacy="Gizlilik",
+               hero="Ajanlarınız, bir kovan, cebinizde.", computer="Bu bilgisayarda kullanın", phone="Telefonunuzu bağlayın", code="GitHub'daki kod", look="Uygulamaya bir bakış", sample="Görüntüler örnek kovandan.", privacy="Gizlilik",
                lead="Bilgisayarınızda çalışan Claude Code, Codex ve öteki ajanlara telefonunuzdan bakın, yazın, izin verin ya da reddedin. Açık kaynak; hesap yok, arada bizim sunucumuz yok.",
                books={"app": ("Telefon uygulaması", "Kovan-Z'yi kurun, eşleştirin, kullanın."), "kovan": ("KOVAN", "Bilgisayardaki taraf: ajanların çalıştığı kovan.")},
                groups={"app": "Telefon uygulaması", "begin": "Başlarken", "everyday": "Her gün", "ideas": "Kavramlar", "reference": "Başvuru", "project": "KOVAN'ı geliştirenler için"},
                shots=("Kovan: kim sizi bekliyor, bir bakışta", "Soru: komutun tamamı, İzin ver ve Reddet", "Terminal: canlı ve kendi renkleriyle", "Eşleştirme: iki ekranda aynı altı rakam")),
     "en": dict(name="Hive-Z", search="Search the pages", none="Nothing found.", here="On this page", menu="Contents", other="Türkçe", prev="Before", next="Next",
                source="The text of this page on GitHub", missing="", skip="Go to the text", map="Map",
-               hero="Your agents, one hive, in your pocket.", begin="Start in ten minutes", code="The code on GitHub", look="A look at the app", sample="Pictures from the sample hive.", privacy="Privacy",
+               hero="Your agents, one hive, in your pocket.", computer="Use it on this computer", phone="Connect your phone", code="The code on GitHub", look="A look at the app", sample="Pictures from the sample hive.", privacy="Privacy",
                lead="Look at Claude Code, Codex and your other agents from your phone, write to them, allow or deny. Open source; no account, and no server of ours in between.",
                books={"app": ("The phone app", "Set Hive-Z up, pair it, use it."), "kovan": ("KOVAN", "The side on your computer: the hive in which the agents work.")},
                groups={"app": "The phone app", "begin": "Begin", "everyday": "Every day", "ideas": "Ideas", "reference": "Reference", "project": "For those who build KOVAN"},
@@ -68,9 +68,9 @@ def sign(name: str) -> str:
 class Book:
     """One repository: its pages, its map, and where they stand on the web."""
 
-    def __init__(self, key: str, where: str, repo: str, folder: str):
+    def __init__(self, key: str, where: str, repo: str, folder: str, licence: str):
         self.clone, commit, self.version = where.rsplit(":", 2)
-        self.key, self.repo, self.folder = key, repo, folder
+        self.key, self.repo, self.folder, self.licence = key, repo, folder, licence
         self.commit = subprocess.run(["git", "-C", self.clone, "rev-parse", commit], capture_output=True, text=True, check=True).stdout.strip()
         listed = self.show("docs/pages.json")
         self.pages = {}
@@ -170,6 +170,17 @@ def picture(book: Book, source: str, path: str, page: str, back: str) -> str:
     return f"{back}../look/{name}"
 
 
+@functools.cache
+def gone(target: str) -> bool:
+    """The repository of KOVAN began anew with 0.9.0-alpha.21: its older commits, requests and issues are not in it."""
+    book = books.get("kovan")
+    if not book or not target.startswith(book.repo + "/"): return False
+    kind, _, rest = target[len(book.repo) + 1:].partition("/")
+    if kind in ("issues", "pull"): return bool(re.match(r"\d", rest))
+    if kind not in ("blob", "tree", "commit") or not (found := re.match(r"[0-9a-f]{7,40}(?=/|#|$)", rest)): return False
+    return subprocess.run(["git", "-C", book.clone, "merge-base", "--is-ancestor", found[0], book.commit], capture_output=True).returncode != 0
+
+
 def link(book: Book, target: str, path: str, page: str, back: str, language: str) -> str:
     """To the same page on the web when there is one, else to the file on GitHub."""
     if target == "map:":
@@ -213,8 +224,12 @@ def render(book: Book, page: str, language: str, back: str):
         elif t.type == "td_open":
             t.attrSet("data-label", columns[column] if column < len(columns) else ""); column += 1
         elif t.type == "inline":
+            dropped = False
             for child in t.children:
-                if child.type == "link_open": child.attrSet("href", link(book, child.attrGet("href"), path, page, back, language))
+                if child.type == "link_open" and gone(child.attrGet("href")) or child.type == "link_close" and dropped:   # the words stay
+                    dropped = child.type == "link_open"
+                    child.type, child.tag, child.nesting, child.content = "text", "", 0, ""
+                elif child.type == "link_open": child.attrSet("href", link(book, child.attrGet("href"), path, page, back, language))
                 elif child.type == "image" and not urlsplit(child.attrGet("src")).scheme: child.attrSet("src", picture(book, child.attrGet("src"), path, page, back))
                 elif child.type == "image": faults.append(f"{book.key}: {page} loads a picture from outside")
             if sections and tokens[n - 1].type != "heading_open": sections[-1][2] += " " + plain(t)
@@ -258,7 +273,7 @@ def frame(book: Book, page: str, language: str, title: str, about: str, main: st
     back, top = "../" * deep, "../" * (deep + 1)
     file = f"{book.folder}{page}.html" if page in ("index", "map") else book.web(page)
     front = page == "index" and not deep
-    foot = " · ".join(f'<a href="{b.repo}">{e(s["books"][b.key][0])} {b.version}</a>' for b in books.values())
+    foot = " · ".join(f'<a href="{b.repo}">{e(s["books"][b.key][0])} {b.version}</a> ({b.licence})' for b in books.values())
     return f"""<!doctype html>
 <html lang="{language}">
 <head>
@@ -287,7 +302,7 @@ def frame(book: Book, page: str, language: str, title: str, about: str, main: st
 <main id="text">{main}</main>
 {aside}
 </div>
-<footer><p>{foot} · <a href="{back}{books['app'].web('privacy')}">{s['privacy']}</a> · Apache 2.0</p></footer>
+<footer><p>{foot} · <a href="{back}{books['app'].web('privacy')}">{s['privacy']}</a></p></footer>
 </body>
 </html>
 """
@@ -301,9 +316,14 @@ def card(book: Book, i: str, language: str, back: str) -> str:
 
 def front(language: str) -> str:
     s, app = SAY[language], books["app"]
+    actions = [(app.web("start"), s["phone"])]
+    if (desktop := books.get("kovan")) and "install" in desktop.pages:
+        actions.insert(0, (desktop.web("install"), s["computer"]))
+    buttons = " ".join(f'<a class="{style}" href="{url}">{e(label)}</a>'
+                       for style, (url, label) in zip(("honey", "quiet"), actions))
     shots = "".join(f'<figure><img src="../look/{n}-{language}.png" alt="" loading="lazy" width="400"><figcaption>{e(c)}</figcaption></figure>' for n, c in zip(("hive", "answer", "terminal", "pair"), s["shots"], strict=True))
     out = f"""<section class="hero"><img class="logo" src="../look/logo.png" width="120" height="120" alt=""><h1>{e(s['hero'])}</h1><p>{e(s['lead'])}</p>
-<p class="go"><a class="honey" href="{app.web('start')}">{s['begin']}</a> <a class="quiet" href="{app.repo}">{s['code']}</a></p></section>
+<p class="go">{buttons}</p><a class="small" href="{app.repo}">{e(s['code'])}</a></section>
 <h2>{e(s['books']['app'][0])}</h2><div class="cards">{"".join(card(app, i, language, "") for i in app.pages)}</div>"""
     if kovan := books.get("kovan"):
         first = [i for i, p in kovan.pages.items() if p["group"] == "begin"][:3]
@@ -313,9 +333,10 @@ def front(language: str) -> str:
 
 
 def main() -> None:
-    books["app"] = Book("app", sys.argv[1], "https://github.com/umitkacar/kovan-z-app", "")
+    books["app"] = Book("app", sys.argv[1], "https://github.com/umitkacar/kovan-z-app", "", "Apache 2.0")
     if len(sys.argv) > 2:
-        books["kovan"] = Book("kovan", sys.argv[2], "https://github.com/umitkacar/kovan-z", "kovan/")
+        repo = "https://github.com/umitkacar/kovan-z"   # its own code is MIT; NOTICE names the parts that keep their own licence
+        books["kovan"] = Book("kovan", sys.argv[2], repo, "kovan/", f'<a href="{repo}/blob/main/NOTICE">MIT</a>')
     for name in ("tr", "en", "look"):   # what was made before and is made no more must not stay
         if (OUT / name).exists(): shutil.rmtree(OUT / name)
     (OUT / "look").mkdir(parents=True)

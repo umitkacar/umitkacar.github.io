@@ -103,16 +103,17 @@
 </tr>
 </tbody>
 </table></div>
-<p>After work starts, cancellation waits for a stop confirmation or a result. After five minutes without a reply, the <a href="https://github.com/umitkacar/kovan-z/blob/0ff735563647177c27851131315900051e0df92f/src/mux/machines/flow.rs#L1839-L1860">next tick</a> marks the job cancelled, frees the slot and records one <code>unconfirmed_stop</code>. The worker may still be running. A late result stays with its original attempt.</p>
+<p>After work starts, cancellation waits for a stop confirmation or a result. After five minutes without a reply, the next tick marks the job cancelled, frees the slot and records one <code>unconfirmed_stop</code>. The worker may still be running. A late result stays with its original attempt.</p>
 <h2 id="evidence-against-the-checks">Evidence against the checks <a class="here" href="#evidence-against-the-checks" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
-<li><strong>Delivery under contention</strong> passed <a href="../kovan/competition.html#local-contention-trial">100 local races</a>. <a href="https://github.com/umitkacar/kovan-z/blob/0ff735563647177c27851131315900051e0df92f/docs/BACKLOG.md#L38">Lost-reply trials</a> included 125 requests from Mac to Linux, 60 in reverse and 100 between Linux hosts. No job was lost or started twice. One uninterrupted request timed out after seven seconds for unknown reasons. <a href="../kovan/flow.html#see-who-waits-for-whom">Retrying the same ID</a> left one job.</li>
-<li><strong>Reconnection</strong> worked in the <a href="../kovan/competition.html#two-computer-trial">Linux application outage trial</a> and across <a href="https://github.com/umitkacar/kovan-z/blob/0ff735563647177c27851131315900051e0df92f/docs/BACKLOG.md#L40">three Linux server restarts under a Mac desk</a>, even with reused pane numbers.</li>
-<li><strong><a href="https://github.com/umitkacar/kovan-z/blob/0ff735563647177c27851131315900051e0df92f/docs/BACKLOG.md#L40">Eight Linux guest restarts</a></strong> on one physical host included four orderly reboots and four hard resets. The guest’s row returned within two seconds of the first successful login. The new pane received nothing before reselection. In six rounds, control messages reached a third guest once and in order. The <a href="../kovan/machines.html#start-locally">desk</a> does not report how much input was lost.</li>
+<li><strong>Delivery under contention</strong> passed <a href="../kovan/competition.html#local-contention-trial">100 local races</a>. Lost-reply trials included 125 requests from Mac to Linux, 60 in reverse and 100 between Linux hosts. No job was lost or started twice. One uninterrupted request timed out after seven seconds for unknown reasons. <a href="../kovan/flow.html#see-who-waits-for-whom">Retrying the same ID</a> left one job.</li>
+<li><strong>Reconnection</strong> worked in the <a href="../kovan/competition.html#two-computer-trial">Linux application outage trial</a> and across three Linux server restarts under a Mac desk, even with reused pane numbers.</li>
+<li><strong>Eight Linux guest restarts</strong> on one physical host included four orderly reboots and four hard resets. The guest’s row returned within two seconds of the first successful login. The new pane received nothing before reselection. In six rounds, control messages reached a third guest once and in order. The <a href="../kovan/machines.html#start-locally">desk</a> does not report how much input was lost.</li>
 <li><strong>Recovery after a <a href="../kovan/comparison.html#roadmap-to-lead">server kill</a></strong> rebuilt 40 Linux workspaces. 38 layouts matched exactly. Two lacked one sidebar each. One six-pane Mac workspace was rebuilt. Resuming a real agent after a computer reboot remains untested.</li>
-<li><strong><a href="https://github.com/umitkacar/kovan-z/blob/0ff735563647177c27851131315900051e0df92f/docs/BACKLOG.md#L32">Phone trials</a></strong> confirmed typing on a home network and reading over mobile data. An <a href="../kovan/comparison.html#kovan-09--20">iPhone 12 Pro</a> ran Allow, Deny and Stop once each.</li>
+<li><strong>Phone trials</strong> confirmed typing on a home network and reading over mobile data. An <a href="../kovan/comparison.html#kovan-09--20">iPhone 12 Pro</a> ran Allow, Deny and Stop once each.</li>
 </ul>
 <h2 id="seven-user-reports">Seven user reports <a class="here" href="#seven-user-reports" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The numbers are those of the repository before 0.9.0-alpha.21.</p>
 <div class="table"><table role="table">
 <thead>
 <tr role="row">
@@ -122,31 +123,31 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/435">#435</a></td>
+<td role="cell" data-label="Report">#435</td>
 <td role="cell" data-label="Change in alpha.12">The <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/window_sidebar.sh">sidebar width</a> follows the session preference and fits the window.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/437">#437</a></td>
-<td role="cell" data-label="Change in alpha.12"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home.rs">Home</a> and the <a href="https://github.com/umitkacar/kovan-z/commit/96583e6f1fc3f653cf884ef96a6f54dcd2f077e2#diff-784361d26680f90b4c4cd0ebdad346ea791a489ba2e6eeff187c4ed6176810c8R308">desk</a> show the <a href="../kovan/desk.html#label-a-pane">name you gave a shell</a>.</td>
+<td role="cell" data-label="Report">#437</td>
+<td role="cell" data-label="Change in alpha.12"><a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home.rs">Home</a> and the <a href="https://github.com/umitkacar/kovan-z/blob/main/src/mux/home/desk.rs">desk</a> show the <a href="../kovan/desk.html#label-a-pane">name you gave a shell</a>.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/438">#438</a></td>
+<td role="cell" data-label="Report">#438</td>
 <td role="cell" data-label="Change in alpha.12"><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/window_sidebar.sh"><code>kovan start NAME</code></a> renews KOVAN’s sidebar hook and preserves personal and inherited hooks.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/439">#439</a></td>
+<td role="cell" data-label="Report">#439</td>
 <td role="cell" data-label="Change in alpha.12">The <a href="../kovan/troubleshooting.html#session-and-target-errors">Ubuntu guide</a> explains when to use the bundled tmux client.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/440">#440</a></td>
+<td role="cell" data-label="Report">#440</td>
 <td role="cell" data-label="Change in alpha.12">The <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/still_server.rs">server test</a> uses <code>LC_ALL=C</code> for <code>kill</code> so a stopped server resumes in a Turkish environment.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/441">#441</a></td>
+<td role="cell" data-label="Report">#441</td>
 <td role="cell" data-label="Change in alpha.12"><a href="https://github.com/umitkacar/kovan-z/blob/main/tests/open_all.sh"><code>kovan open --all</code></a> refreshes sidebars in place and leaves the focused one alone.</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Report"><a href="https://github.com/umitkacar/kovan-z/issues/447">#447</a></td>
+<td role="cell" data-label="Report">#447</td>
 <td role="cell" data-label="Change in alpha.12">A <a href="https://github.com/umitkacar/kovan-z/blob/main/tests/moved_sidebar.sh">moved sidebar</a> follows its window even when the original session ends.</td>
 </tr>
 </tbody>
@@ -154,6 +155,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/roadmap.html"><small>Before</small>Roadmap</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/BACKLOG.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#priority-and-acceptance">Priority and acceptance</a><a class="h2" href="#evidence-against-the-checks">Evidence against the checks</a><a class="h2" href="#seven-user-reports">Seven user reports</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.20</a> · <a href="../privacy.html">Privacy</a> · Apache 2.0</p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.21</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>
