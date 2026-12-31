@@ -62,9 +62,10 @@
 <p><a href="https://github.com/umitkacar/kovan-z/releases">GitHub Releases</a> has ready-made files for Ubuntu 24.04 on x86-64 and for Macs with Apple Silicon. Everything else is built from source.</p>
 <p><a href="../kovan/distribution.html">Native package availability</a> · <a href="../kovan/cli.html#doctor-and-check-up">Run a check-up</a></p>
 <h2 id="install-from-source">Install from source <a class="here" href="#install-from-source" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>After installing the prerequisites below, run <code>bash Install.command</code> in your checkout or use the <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">source bootstrap</a>. The bootstrap downloads <a href="https://github.com/umitkacar/kovan-z/commit/936f0779f341aed5481358d835caa3531b10372e">0.9.0-alpha.21 at 936f0779</a>, checks the archive SHA-256 and installs under <code>~/.local</code>. This path requires the build toolchain. It runs a script fetched from the repository, so inspect the script first if you prefer. The installer never edits your shell profile or overwrites an unrelated installation.</p>
+<p>After installing the prerequisites below, run <code>bash Install.command</code> in your checkout or use the <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">source bootstrap</a>. The bootstrap downloads <a href="https://github.com/umitkacar/kovan-z/commit/c2a2ce28aad48502d5c09bfc3adaca6a62191867">0.9.0-alpha.22 at c2a2ce28</a>, checks the archive SHA-256 and installs under <code>~/.local</code>. This path requires the build toolchain. It runs a script fetched from the repository, so inspect the script first if you prefer. The installer never edits your shell profile or overwrites an unrelated installation.</p>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/umitkacar/kovan-z/main/install.sh | sh
 </code></pre>
+<p>If the script says <code>Cannot fetch</code> followed by <code>Nothing was installed</code>, it could not download the KOVAN source or the tmux archive. Retry later with the latest <code>install.sh</code> from the main branch. If the first <code>curl</code> fails to fetch the script itself, the script cannot print that message. Look for <code>Verified installation:</code> and the executable path before using the new copy.</p>
 <p>The command checks the toolchain before downloading, then runs <code>doctor --smoke</code>
 on the installed binary. On a fresh account the executable is
 <code>~/.local/bin/kovan</code>. If the default client or bundled core is already present,
@@ -92,7 +93,7 @@ bash Install.command
 &quot;$HOME/.local/bin/kovan&quot; demo
 </code></pre>
 <p>The <a href="https://github.com/umitkacar/kovan-z/blob/main/Install.command">installer</a> checks the bundled tmux sources, fetches locked Rust dependencies, builds the pair and installs it under <code>~/.local</code>. When the Rust dependencies are there from an earlier build, <code>CARGO_NET_OFFLINE=true bash Install.command</code> builds without a network. If you want the short command in the current shell, run <code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code>; for each new terminal, add the same line to <code>~/.zshrc</code> (macOS) or <code>~/.bashrc</code> (Ubuntu). The installer edits no shell files.</p>
-<p>To keep another version intact, specify a fresh absolute prefix, for example <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. The 0.9.0-alpha.21 checkout installer can continue an interrupted copy. Run the same installer again: it completes a file at its own target path when all bytes of that file equal the start of the file that belongs there. Every other different file is refused, an empty one too. Use <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> to check which copy you are running.</p>
+<p>To keep another version intact, specify a fresh absolute prefix, for example <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. The 0.9.0-alpha.22 checkout installer can continue an interrupted copy. Run the same installer again: it completes a file at its own target path when all bytes of that file equal the start of the file that belongs there. Every other different file is refused, an empty one too. Use <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> to check which copy you are running.</p>
 <h2 id="check-the-signature">Check the signature <a class="here" href="#check-the-signature" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A release has a list of its files, <code>SHA256SUMS</code>, and the owner's signature of that list, <code>SHA256SUMS.sig</code>. Together they show that the files are the ones the owner released. Take the key from this repository and not from the place of the download. <code>ssh-keygen</code> is part of macOS; on Ubuntu it comes with <code>openssh-client</code>.</p>
 <p>The key has the fingerprint <code>SHA256:Dbc3BOto8JBui3lET8jj9AwXvwK+PLCUwjLO1ZLzh+o</code>. In the folder with the downloaded files:</p>
@@ -104,7 +105,7 @@ ssh-keygen -Y verify -f kovan-signers -I kovan-release -n kovan-release -s SHA25
 <p>The <code>install.sh</code> of a release makes the same check before it installs anything. It cannot vouch for itself, so check it here first if you did not get it from this repository. The <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">source bootstrap</a> builds from a pinned revision and does not use the signature.</p>
 <h2 id="install-a-native-archive">Install a native archive <a class="here" href="#install-a-native-archive" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Match the OS, processor and runtime libraries. The Mac package is for Apple Silicon. It was tried on macOS 26 only; older versions are not proven. Keep the archive and its matching SHA-256 file together. Verify the checksum against a trusted source. The checksum detects corruption and does not authenticate the publisher.</p>
-<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.21-$(uname -s)-$(uname -m)&quot;
+<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.22-$(uname -s)-$(uname -m)&quot;
 shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
   tar -xzf &quot;$name.tar.gz&quot; &amp;&amp;
   bash &quot;$name/Install.command&quot;
@@ -116,20 +117,22 @@ shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
 <p>For Ubuntu 24.04 on a computer with an Intel or AMD processor. KOVAN runs in the terminal, so the package puts no icon into your applications. <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">Hive-Z Desktop</a>, the window of its own, is in testing and has no download yet.</p>
 <p><strong>1. Download.</strong> Open a terminal with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. <code>dpkg --print-architecture</code> has to answer <code>amd64</code>. These lines make a folder and fetch four files into it: the package, its checksum, the list of all files of the release, and the signature of that list.</p>
 <pre><code class="language-sh">mkdir -p ~/kovan-download &amp;&amp; cd ~/kovan-download
-release=https://github.com/umitkacar/kovan-z/releases/download/v0.9.0-alpha.21
-wget &quot;$release/kovan_0.9.0-alpha.21-1_amd64.deb&quot; \
-  &quot;$release/kovan_0.9.0-alpha.21-1_amd64.deb.sha256&quot; \
+release=https://github.com/umitkacar/kovan-z/releases/download/v0.9.0-alpha.22
+wget &quot;$release/kovan_0.9.0-alpha.22-1_amd64.deb&quot; \
+  &quot;$release/kovan_0.9.0-alpha.22-1_amd64.deb.sha256&quot; \
   &quot;$release/SHA256SUMS&quot; &quot;$release/SHA256SUMS.sig&quot;
 </code></pre>
-<p>With a browser instead: the four files stand under <strong>Assets</strong> of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.21">alpha.21</a>. Save them in one empty folder and open a terminal there.</p>
+<p>With a browser instead: the four files stand under <strong>Assets</strong> of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.22">alpha.22</a>. Save them in one empty folder and open a terminal there.</p>
 <p><strong>2. Check.</strong> Run the lines of <a href="#check-the-signature">Check the signature</a> in the same terminal. Go on only when you read <code>Good &quot;kovan-release&quot; signature</code>, and <code>OK</code> behind the package.</p>
 <p><strong>3. Install.</strong> <code>sudo</code> asks for the password of your computer and shows nothing while you type it.</p>
-<pre><code class="language-sh">file=kovan_0.9.0-alpha.21-1_amd64.deb
+<pre><code class="language-sh">file=kovan_0.9.0-alpha.22-1_amd64.deb
 sha256sum -c &quot;$file.sha256&quot; &amp;&amp;
   sudo apt install &quot;./$file&quot;
-/usr/bin/kovan --version
 </code></pre>
-<p>The last line begins with <code>kovan 0.9.0-alpha.21</code>.</p>
+<p>Wait for APT to finish. The notice <code>N: Download is performed unsandboxed</code> means APT used root to read the local file. Continue only if installation succeeded. Run this next command separately, after the password prompt has gone.</p>
+<pre><code class="language-sh">/usr/bin/kovan --version
+</code></pre>
+<p>The version line should begin with <code>kovan 0.9.0-alpha.22</code>.</p>
 <p><strong>4. Open it.</strong> You need no account for this, and no agent.</p>
 <pre><code class="language-sh">mkdir -p ~/my-project &amp;&amp; cd ~/my-project
 /usr/bin/kovan start
@@ -252,6 +255,6 @@ make check-deb
 </article><div class="steps"><a class="next" href="../kovan/from-zero.html"><small>Next</small>From zero</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/install.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#install-from-source">Install from source</a><a class="h2" href="#check-the-signature">Check the signature</a><a class="h2" href="#install-a-native-archive">Install a native archive</a><a class="h2" href="#install-a-local-ubuntu-package">Install a local Ubuntu package</a><a class="h2" href="#update-from-an-older-version">Update from an older version</a><a class="h3" href="#the-ubuntu-package-and-a-copy-of-your-own">The Ubuntu package and a copy of your own</a><a class="h2" href="#remove-kovan">Remove KOVAN</a><a class="h2" href="#build-and-verify-packages">Build and verify packages</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.21</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.22</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>
