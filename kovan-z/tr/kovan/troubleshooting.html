@@ -748,8 +748,28 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 </thead>
 <tbody>
 <tr role="row">
+<td role="cell" data-label="Belirti"><code>Missing TOOL. Nothing was installed.</code></td>
+<td role="cell" data-label="Nedeni"><a href="../kovan/install.html#tek-komutla-kurun">Tek komut</a> gereken küçük bir aracı bulamadı</td>
+<td role="cell" data-label="Çözüm">Ubuntu'da <code>sudo apt install curl openssh-client</code>, sonra aynı komutu yeniden çalıştırın</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Belirti"><code>There is no ready KOVAN for …</code> · <code>The ready KOVAN needs glibc 2.39 …</code></td>
+<td role="cell" data-label="Nedeni">Hazır program bu bilgisayarda çalışmaz. Hiçbir şey kurulmadı</td>
+<td role="cell" data-label="Çözüm"><a href="../kovan/install.html#kaynaktan-tek-satırla-derleyin">Kaynaktan derleyin</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Belirti"><code>The installer of the release is not the pinned one.</code> · <code>The signature of the release is wrong.</code></td>
+<td role="cell" data-label="Nedeni">Gelen dosya, sahibinin yayımladığı dosya değil ya da bozuk. Hiçbir şey kurulmadı</td>
+<td role="cell" data-label="Çözüm">Yeniden çalıştırın. Tekrarlarsa kurmayın; <a href="https://github.com/umitkacar/kovan-z/issues">bildirin</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Belirti"><code>The word kovan starts another one here …</code></td>
+<td role="cell" data-label="Nedeni">PATH'te eski bir KOVAN önce geliyor. Yenisi onun yanında duruyor</td>
+<td role="cell" data-label="Çözüm"><a href="../kovan/install.html#eski-bir-sürümden-güncelleyin">Yenisine geçin</a> ya da iletinin altındaki satırı kullanın</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Belirti"><code>Missing TOOL. This preview builds from source.</code></td>
-<td role="cell" data-label="Nedeni">Kurulum betiği gereken bir aracı bulamadı. Hiçbir şey kurulmadı</td>
+<td role="cell" data-label="Nedeni"><code>--from-source</code> ile: kurulum betiği bir derleme aracını bulamadı. Hiçbir şey kurulmadı</td>
 <td role="cell" data-label="Çözüm"><a href="../kovan/install.html#bilgisayarı-hazırlayın-bir-kez">Bilgisayarı hazırlayın</a>, sonra aynı komutu yeniden çalıştırın</td>
 </tr>
 <tr role="row">
@@ -890,6 +910,6 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Önceki</small>Claude Code ve Codex&#x27;in canlı olayları</a><a class="next" href="../kovan/iterm2.html"><small>Sonraki</small>iTerm2 ön yüzü</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/troubleshooting.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-terminal-görüyorum-ama-yazamıyorum">Bir terminal görüyorum ama yazamıyorum</a><a class="h2" href="#kenar-çubuğu-kayboluyor">Kenar çubuğu kayboluyor</a><a class="h2" href="#masa-açılmıyor">Masa açılmıyor</a><a class="h2" href="#grup-dosyası-hataları">Grup dosyası hataları</a><a class="h2" href="#yazı-çok-küçük">Yazı çok küçük</a><a class="h2" href="#bir-emoji-görünmüyor-ve-satırın-gerisi-iki-sütun-solda-duruyor">Bir emoji görünmüyor ve satırın gerisi iki sütun solda duruyor</a><a class="h2" href="#çalışan-bir-ajan-boşta-ya-da-bilinmiyor-görünüyor">Çalışan bir ajan boşta ya da bilinmiyor görünüyor</a><a class="h2" href="#oturum-ve-hedef-hataları">Oturum ve hedef hataları</a><a class="h2" href="#görev-ve-sütun-hataları">Görev ve sütun hataları</a><a class="h2" href="#wait-ya-da-inbox-hata-verdi">Wait ya da inbox hata verdi</a><a class="h2" href="#devir-hataları">Devir hataları</a><a class="h2" href="#yarıda-kalan-devir">Yarıda kalan devir</a><a class="h2" href="#flow-hataları">Flow hataları</a><a class="h2" href="#makine-hataları">Makine hataları</a><a class="h2" href="#derleme-ve-kurulum-sorunları">Derleme ve kurulum sorunları</a><a class="h2" href="#tarayıcı-ssh-ve-anlık-görüntü-sorunları">Tarayıcı, SSH ve anlık görüntü sorunları</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.22</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
 </body>
 </html>

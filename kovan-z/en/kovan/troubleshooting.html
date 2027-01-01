@@ -748,8 +748,28 @@ without that emoji. We know no way round it yet.</p>
 </thead>
 <tbody>
 <tr role="row">
+<td role="cell" data-label="Symptom"><code>Missing TOOL. Nothing was installed.</code></td>
+<td role="cell" data-label="Cause">The <a href="../kovan/install.html#install-with-one-command">one command</a> did not find a small tool that it needs</td>
+<td role="cell" data-label="Fix">On Ubuntu: <code>sudo apt install curl openssh-client</code>, then run the same command again</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Symptom"><code>There is no ready KOVAN for …</code> · <code>The ready KOVAN needs glibc 2.39 …</code></td>
+<td role="cell" data-label="Cause">The ready program does not run on this computer. Nothing was installed</td>
+<td role="cell" data-label="Fix"><a href="../kovan/install.html#install-from-source">Build it from source</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Symptom"><code>The installer of the release is not the pinned one.</code> · <code>The signature of the release is wrong.</code></td>
+<td role="cell" data-label="Cause">What came is not what the owner released, or it is damaged. Nothing was installed</td>
+<td role="cell" data-label="Fix">Run it again. If it repeats, do not install; <a href="https://github.com/umitkacar/kovan-z/issues">report it</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Symptom"><code>The word kovan starts another one here …</code></td>
+<td role="cell" data-label="Cause">An older KOVAN comes first on PATH. The new one stands beside it</td>
+<td role="cell" data-label="Fix"><a href="../kovan/install.html#update-from-an-older-version">Change over</a>, or use the line that stands below the message</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Symptom"><code>Missing TOOL. This preview builds from source.</code></td>
-<td role="cell" data-label="Cause">The installer did not find a tool it needs. Nothing was installed</td>
+<td role="cell" data-label="Cause">With <code>--from-source</code>: the installer did not find a build tool. Nothing was installed</td>
 <td role="cell" data-label="Fix"><a href="../kovan/install.html#install-from-source">Prepare the computer</a>, then run the same command again</td>
 </tr>
 <tr role="row">
@@ -890,6 +910,6 @@ without that emoji. We know no way round it yet.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Before</small>Live events of Claude Code and Codex</a><a class="next" href="../kovan/iterm2.html"><small>Next</small>iTerm2 front end</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#i-can-see-a-terminal-but-cannot-type">I can see a terminal but cannot type</a><a class="h2" href="#the-sidebar-disappears">The sidebar disappears</a><a class="h2" href="#the-desk-does-not-start">The desk does not start</a><a class="h2" href="#groups-file-errors">Groups file errors</a><a class="h2" href="#text-is-too-small">Text is too small</a><a class="h2" href="#an-emoji-is-missing-and-the-rest-of-its-row-stands-two-columns-to-the-left">An emoji is missing and the rest of its row stands two columns to the left</a><a class="h2" href="#an-active-agent-looks-idle-or-unknown">An active agent looks idle or unknown</a><a class="h2" href="#session-and-target-errors">Session and target errors</a><a class="h2" href="#task-and-lane-errors">Task and lane errors</a><a class="h2" href="#wait-or-inbox-returned-an-error">Wait or inbox returned an error</a><a class="h2" href="#handoff-errors">Handoff errors</a><a class="h2" href="#interrupted-handoff">Interrupted handoff</a><a class="h2" href="#flow-errors">Flow errors</a><a class="h2" href="#machine-errors">Machine errors</a><a class="h2" href="#build-and-install-problems">Build and install problems</a><a class="h2" href="#browser-ssh-and-snapshot-problems">Browser, SSH and snapshot problems</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.22</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>
