@@ -371,7 +371,7 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 <tr role="row">
 <td role="cell" data-label="İleti">KOVAN oturumunun içinde <code>tmux</code>'un kendisinden <code>server exited unexpectedly</code></td>
 <td role="cell" data-label="Nedeni">Ubuntu 24.04'teki tmux 3.4 gibi eski bir istemci, oturum sürerken bu hatayı verebilir</td>
-<td role="cell" data-label="Çözüm">KOVAN'ınkini kullanın: <code>~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer</code>. Ubuntu paketinde yeri <code>/usr/lib/kovan/tmux</code></td>
+<td role="cell" data-label="Çözüm">KOVAN'ınkini kullanın. Yolunu <code>kovan doctor</code>, <strong>Core</strong> yanında gösterir. <a href="../kovan/terminal-guide.html#bildiğiniz-terminalden-başlayın">Nasıl kullanılır?</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="İleti"><code>home requires a terminal; use list for JSON</code></td>
@@ -389,7 +389,7 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 <td role="cell" data-label="Çözüm">Kabuk için <strong>w</strong>, tanıtım için <strong>d</strong>, SSH için <strong>s</strong></td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="İleti"><code>Bağlanmak için normal bir terminal açın. Şu an tmux içindesiniz.</code> (<code>Use a regular terminal to attach. You are already inside tmux.</code>)</td>
+<td role="cell" data-label="İleti"><code>tmux içindesiniz: normal bir terminal açın.</code> (<code>Inside tmux: use a regular terminal.</code>)</td>
 <td role="cell" data-label="Nedeni">Ana ekrandan tmux içinde bir panel açıldı</td>
 <td role="cell" data-label="Çözüm">Ana ekranı sıradan bir terminalden çalıştırın</td>
 </tr>
@@ -763,17 +763,22 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 <td role="cell" data-label="Çözüm">Yeniden çalıştırın. Tekrarlarsa kurmayın; <a href="https://github.com/umitkacar/kovan-z/issues">bildirin</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Belirti"><code>No space left on device</code>, ardından <code>KOVAN was not set up. The reason stands above.</code></td>
+<td role="cell" data-label="Nedeni">Disk dolu. Programın bir bölümü yerine konmuş olabilir</td>
+<td role="cell" data-label="Çözüm">Yer açın, sonra <a href="../kovan/install.html#tek-komutla-kurun">tek komutu</a> yeniden çalıştırın; yarım kalanı tamamlar</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Belirti"><code>The word kovan starts another one here …</code></td>
 <td role="cell" data-label="Nedeni">PATH'te eski bir KOVAN önce geliyor. Yenisi onun yanında duruyor</td>
 <td role="cell" data-label="Çözüm"><a href="../kovan/install.html#eski-bir-sürümden-güncelleyin">Yenisine geçin</a> ya da iletinin altındaki satırı kullanın</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Belirti"><code>Missing TOOL. This preview builds from source.</code></td>
+<td role="cell" data-label="Belirti"><code>Missing TOOL. This way builds from source. Nothing was installed.</code></td>
 <td role="cell" data-label="Nedeni"><code>--from-source</code> ile: kurulum betiği bir derleme aracını bulamadı. Hiçbir şey kurulmadı</td>
 <td role="cell" data-label="Çözüm"><a href="../kovan/install.html#bilgisayarı-hazırlayın-bir-kez">Bilgisayarı hazırlayın</a>, sonra aynı komutu yeniden çalıştırın</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Belirti"><code>Rust 1.89 or newer is required. Update the active toolchain and retry.</code></td>
+<td role="cell" data-label="Belirti"><code>Rust 1.89 or newer is required. Nothing was installed. Update the active toolchain and retry.</code></td>
 <td role="cell" data-label="Nedeni">PATH'teki Rust eski; örneğin Ubuntu'nun kendi Rust'ı</td>
 <td role="cell" data-label="Çözüm">Rust'ı <a href="https://rustup.rs">rustup</a> ile kurun ya da <code>rustup update</code> çalıştırın</td>
 </tr>
@@ -796,6 +801,16 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 <td role="cell" data-label="Belirti">Kurulumdan sonra <code>kovan: command not found</code></td>
 <td role="cell" data-label="Nedeni">Kurulum PATH'inize dokunmaz</td>
 <td role="cell" data-label="Çözüm"><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code>, ya da <code>Verified installation:</code> satırındaki yolu kullanın</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Belirti"><code>tmux-VERSION is missing beside this KOVAN …</code> · <code>Bu kurulum eksiksiz değil. …</code> (<code>This installation is not whole. …</code>)</td>
+<td role="cell" data-label="Nedeni">Bu sürüme ait bir dosya yok ya da yerinde başka bir dosya var. KOVAN yerine başkasını almaz</td>
+<td role="cell" data-label="Çözüm">Hangisi olduğunu <code>kovan doctor</code> yazar. Bu sürüm <code>kovan update</code> ile geldiyse <a href="../kovan/install.html#kovan-update-ile">geri dönüş</a> yardım eder. Hemen, soru sormadan değiştirir: <code>kovan update --back</code>; <code>kovan</code> sözü başka bir kopyayı açacaksa bu programın tam yoluyla</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Belirti"><code>KOVAN … yerindeki denetimden geçmedi, bu yüzden önceki yeniden yerinde.</code> (<code>KOVAN … did not pass its check at its place …</code>)</td>
+<td role="cell" data-label="Nedeni"><code>kovan update</code> yeni sürümü yerinde denedi ve beklenen yanıtı almadı</td>
+<td role="cell" data-label="Çözüm">Önceki sürümle çalışmayı sürdürürsünüz. <a href="https://github.com/umitkacar/kovan-z/issues">Bildirin</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Belirti"><code>missing KOVAN tmux core; run make core</code></td>
@@ -910,6 +925,6 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Önceki</small>Claude Code ve Codex&#x27;in canlı olayları</a><a class="next" href="../kovan/iterm2.html"><small>Sonraki</small>iTerm2 ön yüzü</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/troubleshooting.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-terminal-görüyorum-ama-yazamıyorum">Bir terminal görüyorum ama yazamıyorum</a><a class="h2" href="#kenar-çubuğu-kayboluyor">Kenar çubuğu kayboluyor</a><a class="h2" href="#masa-açılmıyor">Masa açılmıyor</a><a class="h2" href="#grup-dosyası-hataları">Grup dosyası hataları</a><a class="h2" href="#yazı-çok-küçük">Yazı çok küçük</a><a class="h2" href="#bir-emoji-görünmüyor-ve-satırın-gerisi-iki-sütun-solda-duruyor">Bir emoji görünmüyor ve satırın gerisi iki sütun solda duruyor</a><a class="h2" href="#çalışan-bir-ajan-boşta-ya-da-bilinmiyor-görünüyor">Çalışan bir ajan boşta ya da bilinmiyor görünüyor</a><a class="h2" href="#oturum-ve-hedef-hataları">Oturum ve hedef hataları</a><a class="h2" href="#görev-ve-sütun-hataları">Görev ve sütun hataları</a><a class="h2" href="#wait-ya-da-inbox-hata-verdi">Wait ya da inbox hata verdi</a><a class="h2" href="#devir-hataları">Devir hataları</a><a class="h2" href="#yarıda-kalan-devir">Yarıda kalan devir</a><a class="h2" href="#flow-hataları">Flow hataları</a><a class="h2" href="#makine-hataları">Makine hataları</a><a class="h2" href="#derleme-ve-kurulum-sorunları">Derleme ve kurulum sorunları</a><a class="h2" href="#tarayıcı-ssh-ve-anlık-görüntü-sorunları">Tarayıcı, SSH ve anlık görüntü sorunları</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
 </body>
 </html>

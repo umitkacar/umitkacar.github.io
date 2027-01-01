@@ -137,10 +137,11 @@ kovan -L kovan desk --interactive --groups teams.toml
 <p>A small desk crops the pane to keep the cursor visible. When the top or left edge is out of view, KOVAN stops forwarding mouse reports to the program. You can still click the rail. See <a href="../kovan/cli.html#independent-keyboard-view">Independent keyboard view</a> for history keys, mouse support, and how the view filters links and clipboard requests.</p>
 <p>To see other splits, press <strong>F9</strong>, select a row and press <strong>w</strong>. The whole window opens, including its sidebar if it has one. Press <strong>F9</strong> then <strong>w</strong> again to return to one pane. The operator desk always uses a whole window.</p>
 <p>Press <strong>F9</strong> to give the left list the keyboard. It keeps the keys until you press <strong>F10</strong> to return to the terminal or open a row with <strong>Enter</strong> or a click. Before typing, check which pane is active on the right.</p>
-<p>To stop new windows in the <code>garden</code> session on server <code>two</code> from opening a sidebar, use KOVAN's own tmux client:</p>
-<pre><code class="language-sh">~/.local/lib/kovan/tmux -L two set-option -t garden @kovan-window-sidebar off
+<p>To stop new windows in the <code>garden</code> session on server <code>two</code> from opening a sidebar, use KOVAN's own tmux client. <a href="#label-a-pane">Label a pane</a> says how to find its path:</p>
+<pre><code class="language-sh">core=&quot;/home/you/.local/lib/kovan/tmux&quot;
+&quot;$core&quot; -L two set-option -t garden @kovan-window-sidebar off
 </code></pre>
-<p>Use your server and session names. For the Ubuntu package the client is <code>/usr/lib/kovan/tmux</code>. This leaves existing sidebars in place. To close one, focus that sidebar and press <strong>q</strong> outside search. Everyone sharing that window sees it close. On the far left, <strong>q</strong> closes the desk instead.</p>
+<p>Use your server and session names; <code>-L</code> names the server. This leaves existing sidebars in place. To close one, focus that sidebar and press <strong>q</strong> outside search. Everyone sharing that window sees it close. On the far left, <strong>q</strong> closes the desk instead.</p>
 <h3 id="local-operator-keyboard">Local operator keyboard <a class="here" href="#local-operator-keyboard" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>For a dedicated operator installation, the owner can grant keyboard access to one exact managed socket. Save an owner-only regular file at <code>PREFIX/lib/kovan/operator.toml</code> with mode <code>0600</code>. Use the socket path from the activity configuration. A group list or activity report cannot grant input.</p>
 <pre><code class="language-toml">socket = &quot;/absolute/path/to/your/socket&quot;
@@ -308,11 +309,13 @@ keyboard = true
 <p>A state is a navigation hint. It does not prove that work succeeded, and a quiet shell is not proof of completion. The machine desk adds <strong>OFFLINE</strong> for a machine that could not be reached, and says <em>No panes</em> for one that was reached and has none.</p>
 <h3 id="label-a-pane">Label a pane <a class="here" href="#label-a-pane" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>If an agent runs under a wrapper that hides its process name, set the provider and a label on the pane before launching it.</p>
-<p>In a <code>kovan start</code> session, use the tmux that came with KOVAN. The examples use the default install. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
-<pre><code class="language-sh">~/.local/lib/kovan/tmux set-option -p @kovan-agent codex
-~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer
+<p>Use the tmux that came with your KOVAN. Run <code>kovan doctor</code>, by its whole path if the word <code>kovan</code> starts another copy. If it ends with <code>Runtime ready</code>, the path beside <strong>Core</strong> is that tmux. Put the whole path between the quotes, once in each terminal:</p>
+<pre><code class="language-sh">core=&quot;/home/you/.local/lib/kovan/tmux&quot;
+&quot;$core&quot; set-option -p @kovan-agent codex
+&quot;$core&quot; set-option -p @kovan-name reviewer
 </code></pre>
-<p>Remove them when you switch tools: <code>~/.local/lib/kovan/tmux set-option -pu @kovan-agent</code> and <code>~/.local/lib/kovan/tmux set-option -pu @kovan-name</code>.</p>
+<p>The path does not choose the server. Inside a <code>kovan start</code> session the command goes to the server of that session. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
+<p>Remove them when you switch tools: <code>&quot;$core&quot; set-option -pu @kovan-agent</code> and <code>&quot;$core&quot; set-option -pu @kovan-name</code>.</p>
 <h2 id="groups-file">Groups file <a class="here" href="#groups-file" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A groups file arranges the rail into named teams without renaming, moving or restarting anything. It is TOML with one <code>[[group]]</code> table per group.</p>
 <div class="table"><table role="table">
@@ -402,6 +405,6 @@ kovan desk --machines machines.toml --mesh
 </article><div class="steps"><a class="prev" href="../kovan/keyboard.html"><small>Before</small>Keyboard reference</a><a class="next" href="../kovan/machines.html"><small>Next</small>Live machine desk</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/desk.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#which-desk-do-i-want">Which desk do I want?</a><a class="h2" href="#start-a-desk">Start a desk</a><a class="h2" href="#use-the-desk">Use the desk</a><a class="h3" href="#why-are-there-two-lists">Why are there two lists?</a><a class="h3" href="#local-operator-keyboard">Local operator keyboard</a><a class="h3" href="#keys-on-every-desk">Keys on every desk</a><a class="h2" href="#states">States</a><a class="h3" href="#what-an-agent-asks">What an agent asks</a><a class="h3" href="#label-a-pane">Label a pane</a><a class="h2" href="#groups-file">Groups file</a><a class="h3" href="#full-example">Full example</a><a class="h2" href="#machine-desk">Machine desk</a><a class="h2" href="#read-only-monitor">Read-only monitor</a><a class="h2" href="#related">Related</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

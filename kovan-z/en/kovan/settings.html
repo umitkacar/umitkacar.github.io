@@ -172,7 +172,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Variable"><code>KOVAN_ARCHIVE_DIR</code></td>
-<td role="cell" data-label="Read by">the installer of a release</td>
+<td role="cell" data-label="Read by">the installer of a release, and <code>kovan update</code></td>
 <td role="cell" data-label="What it changes">A folder with the downloaded files, for a computer without a network</td>
 </tr>
 <tr role="row">
@@ -185,7 +185,11 @@
 <h2 id="files-beside-the-program">Files beside the program <a class="here" href="#files-beside-the-program" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Three files in <code>lib/kovan</code> belong to the owner of an installation, not to everyday use, and none of them is there at first: <code>activity.toml</code> (<a href="../kovan/cli.html#the-activity-feed">background work</a>), <code>operator.toml</code> (<a href="../kovan/desk.html#local-operator-keyboard">a keyboard for one managed server</a>) and <code>machine-operator.toml</code> (<a href="../kovan/machines.html#an-operator-desk-across-two-hosts">the same across two hosts</a>).</p>
 <h2 id="pane-options">Pane options <a class="here" href="#pane-options" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Marks that KOVAN keeps in tmux. Look at one with <code>~/.local/lib/kovan/tmux -L kovan show-options -p -t %0</code>. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>.</p>
+<p>Marks that KOVAN keeps in tmux. Use the tmux that came with your KOVAN. Run <code>kovan doctor</code>, by its whole path if the word <code>kovan</code> starts another copy. If it ends with <code>Runtime ready</code>, the path beside <strong>Core</strong> is that tmux. Put the whole path between the quotes, once in each terminal. Then look at a mark:</p>
+<pre><code class="language-sh">core=&quot;/home/you/.local/lib/kovan/tmux&quot;
+&quot;$core&quot; -L kovan show-options -p -t %0
+</code></pre>
+<p>The path does not choose the server: <code>-L kovan</code> does, here and in the table.</p>
 <p><strong>Yours to set</strong>, from a wrapper script for example:</p>
 <div class="table"><table role="table">
 <thead>
@@ -205,11 +209,11 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Option"><code>@kovan-window-sidebar</code></td>
-<td role="cell" data-label="What it says">Set <code>~/.local/lib/kovan/tmux -L kovan set-option -t SESSION @kovan-window-sidebar off</code> to stop opening a sidebar in each new window. After an update, run <code>kovan start SESSION</code> again. It renews KOVAN’s hook in its original slot. New sessions and older sessions without a hook use <code>after-new-window[5682]</code>. Personal and inherited hooks stay as they are.</td>
+<td role="cell" data-label="What it says">Set <code>&quot;$core&quot; -L kovan set-option -t SESSION @kovan-window-sidebar off</code> to stop opening a sidebar in each new window. After an update, run <code>kovan start SESSION</code> again. It renews KOVAN’s hook in its original slot. New sessions and older sessions without a hook use <code>after-new-window[5682]</code>. Personal and inherited hooks stay as they are.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Option"><code>@kovan-sidebar-width</code></td>
-<td role="cell" data-label="What it says">Set a session’s preferred width in columns with <code>~/.local/lib/kovan/tmux -L kovan set-option -t SESSION @kovan-sidebar-width 30</code>. Use a whole number from 12 to 65535. Missing or invalid values use the usual 26-column limit. The sidebar fits within 40% of the window where space permits. KOVAN uses the preference on opening and when resizing a standard two-pane window. A divider drag lasts until the next window width change. For example, a preference of 300 gives 73 columns in a window of 183. Reset with <code>~/.local/lib/kovan/tmux -L kovan set-option -u -t SESSION @kovan-sidebar-width</code></td>
+<td role="cell" data-label="What it says">Set a session’s preferred width in columns with <code>&quot;$core&quot; -L kovan set-option -t SESSION @kovan-sidebar-width 30</code>. Use a whole number from 12 to 65535. Missing or invalid values use the usual 26-column limit. The sidebar fits within 40% of the window where space permits. KOVAN uses the preference on opening and when resizing a standard two-pane window. A divider drag lasts until the next window width change. For example, a preference of 300 gives 73 columns in a window of 183. Reset with <code>&quot;$core&quot; -L kovan set-option -u -t SESSION @kovan-sidebar-width</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -316,6 +320,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/cli.html"><small>Before</small>CLI reference</a><a class="next" href="../kovan/json-api.html"><small>Next</small>JSON interfaces for automation</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/settings.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#for-every-day">For every day</a><a class="h2" href="#what-kovan-may-do">What KOVAN may do</a><a class="h2" href="#for-a-desk-and-other-machines">For a desk and other machines</a><a class="h2" href="#where-files-go">Where files go</a><a class="h2" href="#when-you-install-or-build">When you install or build</a><a class="h2" href="#files-beside-the-program">Files beside the program</a><a class="h2" href="#pane-options">Pane options</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

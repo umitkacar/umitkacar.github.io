@@ -26,7 +26,7 @@
 <main id="text"><article><p><a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">KOVAN</a> / <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md#documentation">Documentation</a></p>
 <h1 id="getting-started">Getting started</h1><details class="local"><summary>On this page</summary><nav aria-label="On this page"><a class="h2" href="#build-a-matching-pair">Build a matching pair</a><a class="h3" href="#prerequisites">Prerequisites</a><a class="h3" href="#build">Build</a><a class="h3" href="#install-into-a-prefix-optional">Install into a prefix (optional)</a><a class="h2" href="#2-try-the-offline-demo">2. Try the offline demo</a><a class="h2" href="#3-open-your-first-agent-pane">3. Open your first agent pane</a><a class="h2" href="#4-make-your-first-handoff">4. Make your first handoff</a><a class="h2" href="#5-keep-everything-in-one-rail">5. Keep everything in one rail</a><a class="h3" href="#pick-a-real-workspace">Pick a real workspace</a><a class="h2" href="#where-to-go-next">Where to go next</a></nav></details>
 <p>This guide takes you from a fresh checkout to a working agent desk in about ten minutes. You build KOVAN, try the offline demo, open your first agent pane and pass your first task to another pane.</p>
-<p>These instructions build 0.9.0-alpha.23 from the checkout. The <a href="../kovan/install.html#install-from-source">one-command installer</a> builds a fixed revision of the same candidate. On Apple Silicon, the alpha.3 disk image passed an isolated installation, terminal smoke check and demo. The optional browser requires Linux. You need no agent account, model API key or hosted service for anything on this page.</p>
+<p>These instructions build 0.9.0-alpha.24 from the checkout. The <a href="../kovan/install.html#install-from-source">one-command installer</a> builds a fixed revision of the same candidate. On Apple Silicon, the alpha.3 disk image passed an isolated installation, terminal smoke check and demo. The optional browser requires Linux. You need no agent account, model API key or hosted service for anything on this page.</p>
 <div class="table"><table role="table">
 <thead>
 <tr role="row">
@@ -111,7 +111,7 @@ kovan --version
 <ul>
 <li><code>cargo fetch --locked</code>: fetches the libraries; after <code>git clone</code> the only step that uses the network</li>
 <li><code>make</code>: builds target/core/tmux, then target/release/kovan</li>
-<li><code>kovan --version</code>: says <code>kovan 0.9.0-alpha.23</code></li>
+<li><code>kovan --version</code>: says <code>kovan 0.9.0-alpha.24</code></li>
 <li><code>./target/core/tmux -V</code>: the bundled tmux core</li>
 </ul>
 <p><code>make</code> builds offline from cached crates and the bundled tmux source. If you set <code>CARGO_TARGET_DIR</code>, replace <code>target</code> with that directory. When you copy a build elsewhere, keep this layout:</p>
@@ -170,10 +170,12 @@ make install PREFIX=&quot;$HOME/.local/kovan-09&quot;
 <li><code>claude</code>: or <code>codex</code>, <code>gemini</code>, <code>opencode</code> and others</li>
 </ul>
 <p>Within a few seconds the sidebar row changes from <strong>SHELL</strong> to the agent's state, for example <strong>STANDBY</strong> or <strong>WORKING</strong>. KOVAN recognizes 22 agent CLIs from their process and screen. If yours sits behind a wrapper and stays <strong>SHELL</strong>, label the pane yourself before launching it.</p>
-<p>In a <code>kovan start</code> session, use the tmux that came with KOVAN. The examples use the default install. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
-<pre><code class="language-sh">~/.local/lib/kovan/tmux set-option -p @kovan-agent codex
-~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer
+<p>Use the tmux that came with your KOVAN. Run <code>kovan doctor</code>, by its whole path if the word <code>kovan</code> starts another copy. If it ends with <code>Runtime ready</code>, the path beside <strong>Core</strong> is that tmux. Put the whole path between the quotes, once in each terminal:</p>
+<pre><code class="language-sh">core=&quot;/home/you/.local/lib/kovan/tmux&quot;
+&quot;$core&quot; set-option -p @kovan-agent codex
+&quot;$core&quot; set-option -p @kovan-name reviewer
 </code></pre>
+<p>The path does not choose the server. Inside a <code>kovan start</code> session the command goes to the server of that session. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
 <p>Add a second agent window with <strong>Ctrl-b c</strong>. If it has no sidebar, run <code>kovan open</code> in it. Check what KOVAN sees from inside the session:</p>
 <pre><code class="language-sh">kovan list
 kovan next
@@ -294,6 +296,6 @@ kovan -L kovan desk --interactive
 </article><div class="steps"><a class="prev" href="../kovan/from-zero.html"><small>Before</small>From zero</a><a class="next" href="../kovan/examples.html"><small>Next</small>Three ways to try KOVAN</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/getting-started.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#build-a-matching-pair">Build a matching pair</a><a class="h3" href="#prerequisites">Prerequisites</a><a class="h3" href="#build">Build</a><a class="h3" href="#install-into-a-prefix-optional">Install into a prefix (optional)</a><a class="h2" href="#2-try-the-offline-demo">2. Try the offline demo</a><a class="h2" href="#3-open-your-first-agent-pane">3. Open your first agent pane</a><a class="h2" href="#4-make-your-first-handoff">4. Make your first handoff</a><a class="h2" href="#5-keep-everything-in-one-rail">5. Keep everything in one rail</a><a class="h3" href="#pick-a-real-workspace">Pick a real workspace</a><a class="h2" href="#where-to-go-next">Where to go next</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

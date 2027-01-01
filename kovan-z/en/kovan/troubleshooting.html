@@ -371,7 +371,7 @@ without that emoji. We know no way round it yet.</p>
 <tr role="row">
 <td role="cell" data-label="Message"><code>server exited unexpectedly</code>, from <code>tmux</code> itself inside a session of KOVAN</td>
 <td role="cell" data-label="Cause">An older client such as tmux 3.4 on Ubuntu 24.04 can report this while the session is still running</td>
-<td role="cell" data-label="Fix">Use the client that came with KOVAN. Try <code>~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer</code>. With the Ubuntu package it is <code>/usr/lib/kovan/tmux</code></td>
+<td role="cell" data-label="Fix">Use the client that came with KOVAN. <code>kovan doctor</code> shows its path beside <strong>Core</strong>. <a href="../kovan/terminal-guide.html#start-with-the-terminal-you-know">How to use it</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Message"><code>home requires a terminal; use list for JSON</code></td>
@@ -389,7 +389,7 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Fix">Press <strong>w</strong> for a shell, <strong>d</strong> for the demo or <strong>s</strong> for SSH</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Message"><code>Use a regular terminal to attach. You are already inside tmux.</code></td>
+<td role="cell" data-label="Message"><code>Inside tmux: use a regular terminal.</code></td>
 <td role="cell" data-label="Cause">Opened a pane from Home inside tmux</td>
 <td role="cell" data-label="Fix">Run Home from a regular terminal</td>
 </tr>
@@ -763,17 +763,22 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Fix">Run it again. If it repeats, do not install; <a href="https://github.com/umitkacar/kovan-z/issues">report it</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Symptom"><code>No space left on device</code>, and behind it <code>KOVAN was not set up. The reason stands above.</code></td>
+<td role="cell" data-label="Cause">The disk is full. A part of the program may lie there already</td>
+<td role="cell" data-label="Fix">Make room, then run the <a href="../kovan/install.html#install-with-one-command">one command</a> again; it completes what is there</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Symptom"><code>The word kovan starts another one here …</code></td>
 <td role="cell" data-label="Cause">An older KOVAN comes first on PATH. The new one stands beside it</td>
 <td role="cell" data-label="Fix"><a href="../kovan/install.html#update-from-an-older-version">Change over</a>, or use the line that stands below the message</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Symptom"><code>Missing TOOL. This preview builds from source.</code></td>
+<td role="cell" data-label="Symptom"><code>Missing TOOL. This way builds from source. Nothing was installed.</code></td>
 <td role="cell" data-label="Cause">With <code>--from-source</code>: the installer did not find a build tool. Nothing was installed</td>
 <td role="cell" data-label="Fix"><a href="../kovan/install.html#install-from-source">Prepare the computer</a>, then run the same command again</td>
 </tr>
 <tr role="row">
-<td role="cell" data-label="Symptom"><code>Rust 1.89 or newer is required. Update the active toolchain and retry.</code></td>
+<td role="cell" data-label="Symptom"><code>Rust 1.89 or newer is required. Nothing was installed. Update the active toolchain and retry.</code></td>
 <td role="cell" data-label="Cause">The Rust on PATH is older, for example Ubuntu's own</td>
 <td role="cell" data-label="Fix">Install Rust with <a href="https://rustup.rs">rustup</a>, or <code>rustup update</code></td>
 </tr>
@@ -796,6 +801,16 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Symptom"><code>kovan: command not found</code> after installing</td>
 <td role="cell" data-label="Cause">The installer leaves PATH alone</td>
 <td role="cell" data-label="Fix"><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code>, or use the path of the <code>Verified installation:</code> line</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Symptom"><code>tmux-VERSION is missing beside this KOVAN …</code> · <code>This installation is not whole. …</code></td>
+<td role="cell" data-label="Cause">A file that belongs to this version is gone, or another one lies there. KOVAN takes no other in its place</td>
+<td role="cell" data-label="Fix"><code>kovan doctor</code> names it. If this version came by <code>kovan update</code>, its <a href="../kovan/install.html#with-kovan-update">way back</a> helps. It changes at once, without a question: <code>kovan update --back</code>, with the full path of this program if <code>kovan</code> would start a different copy</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Symptom"><code>KOVAN … did not pass its check at its place, so the one of before stands there again.</code></td>
+<td role="cell" data-label="Cause"><code>kovan update</code> tried the new version at its place, and it did not answer as it should</td>
+<td role="cell" data-label="Fix">You work on with the version before. <a href="https://github.com/umitkacar/kovan-z/issues">Report it</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Symptom"><code>missing KOVAN tmux core; run make core</code></td>
@@ -910,6 +925,6 @@ without that emoji. We know no way round it yet.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Before</small>Live events of Claude Code and Codex</a><a class="next" href="../kovan/iterm2.html"><small>Next</small>iTerm2 front end</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#i-can-see-a-terminal-but-cannot-type">I can see a terminal but cannot type</a><a class="h2" href="#the-sidebar-disappears">The sidebar disappears</a><a class="h2" href="#the-desk-does-not-start">The desk does not start</a><a class="h2" href="#groups-file-errors">Groups file errors</a><a class="h2" href="#text-is-too-small">Text is too small</a><a class="h2" href="#an-emoji-is-missing-and-the-rest-of-its-row-stands-two-columns-to-the-left">An emoji is missing and the rest of its row stands two columns to the left</a><a class="h2" href="#an-active-agent-looks-idle-or-unknown">An active agent looks idle or unknown</a><a class="h2" href="#session-and-target-errors">Session and target errors</a><a class="h2" href="#task-and-lane-errors">Task and lane errors</a><a class="h2" href="#wait-or-inbox-returned-an-error">Wait or inbox returned an error</a><a class="h2" href="#handoff-errors">Handoff errors</a><a class="h2" href="#interrupted-handoff">Interrupted handoff</a><a class="h2" href="#flow-errors">Flow errors</a><a class="h2" href="#machine-errors">Machine errors</a><a class="h2" href="#build-and-install-problems">Build and install problems</a><a class="h2" href="#browser-ssh-and-snapshot-problems">Browser, SSH and snapshot problems</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

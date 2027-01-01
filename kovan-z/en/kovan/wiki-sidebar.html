@@ -70,10 +70,12 @@
 <p>The name of the pane and its state, in one word and a colour. <strong>NEW RESULT</strong> (<strong>NEW</strong> in a narrow sidebar) marks work that ended while you were elsewhere. Above the agents stand the windows of the session: a click goes there. The last row speaks up when the <a href="../kovan/wiki-checkpoint.html">layout is not saved</a>.</p>
 <h2 id="names">Names <a class="here" href="#names" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>KOVAN finds the agent by its process, on Linux also one that is a script in Python. When a wrapper hides it, say it yourself.</p>
-<p>In a <code>kovan start</code> session, use the tmux that came with KOVAN. The examples use the default install. For the Ubuntu package, use <code>/usr/lib/kovan/tmux</code>. On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
-<pre><code class="language-sh">~/.local/lib/kovan/tmux set-option -p @kovan-agent codex
-~/.local/lib/kovan/tmux set-option -p @kovan-name reviewer
+<p>Use the tmux that came with your KOVAN: <code>kovan doctor</code> shows its path beside <strong>Core</strong>. Put it between the quotes. <a href="../kovan/terminal-guide.html#start-with-the-terminal-you-know">Step by step</a></p>
+<pre><code class="language-sh">core=&quot;/home/you/.local/lib/kovan/tmux&quot;
+&quot;$core&quot; set-option -p @kovan-agent codex
+&quot;$core&quot; set-option -p @kovan-name reviewer
 </code></pre>
+<p>On your own tmux server, use its client instead. <a href="../kovan/troubleshooting.html#session-and-target-errors">Why an older client can report <code>server exited unexpectedly</code></a></p>
 <p>From outside the pane, or for a program, <a href="../kovan/cli.html#name"><code>kovan name PIN TEXT</code></a> gives the same name and refuses what cannot be one.</p>
 <h2 id="what-it-does-not-do">What it does not do <a class="here" href="#what-it-does-not-do" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul>
@@ -127,6 +129,6 @@
 </article><div class="steps"><a class="prev" href="../kovan/wiki-server.html"><small>Before</small>Server and session</a><a class="next" href="../kovan/wiki-agent-state.html"><small>Next</small>Agent state</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/wiki/sidebar.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#see-it">See it</a><a class="h2" href="#what-a-row-says">What a row says</a><a class="h2" href="#names">Names</a><a class="h2" href="#what-it-does-not-do">What it does not do</a><a class="h2" href="#near-it">Near it</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.23</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>
