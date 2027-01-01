@@ -70,7 +70,7 @@
 <p>For Ubuntu 24.04 on an Intel or AMD processor, and for Macs with Apple Silicon (tried on macOS 26). A Mac has all that it needs. On Ubuntu, <code>sudo apt install curl openssh-client</code> brings the two tools that may be missing. Then:</p>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/umitkacar/kovan-z/main/install.sh | sh
 </code></pre>
-<p>It installs the ready program of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.25">0.9.0-alpha.25</a> for your account alone, under <code>~/.local</code>, and asks for no password. It runs a script fetched from the repository, so <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">read the script</a> first if you prefer.</p>
+<p>It installs the ready program of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.26">0.9.0-alpha.26</a> for your account alone, under <code>~/.local</code>, and asks for no password. It runs a script fetched from the repository, so <a href="https://github.com/umitkacar/kovan-z/blob/main/install.sh">read the script</a> first if you prefer.</p>
 <ol>
 <li>It looks at the computer. When there is no ready program for it, or a tool is missing, it says so.</li>
 <li>It fetches the installer of that release and compares it with the digest that the script carries.</li>
@@ -84,10 +84,10 @@
 <li><strong>Open KOVAN now.</strong> The last line is a whole command, for example <code>&quot;/home/you/.local/bin/kovan&quot; home</code>. Copy it as it stands into a terminal outside tmux; it works at once. On the screen that opens, press <kbd>N</kbd>, a capital letter, to choose Claude Code or Codex, if you have them. KOVAN starts no agent by itself.</li>
 <li><strong>The word <code>kovan</code>.</strong> If this terminal does not know it yet, the script prints an <code>export PATH=…</code> line. It changes no shell file. Add that line to <code>~/.zshrc</code> (macOS) or <code>~/.bashrc</code> (Ubuntu) yourself, for each new terminal.</li>
 </ul>
-<p><strong>Another KOVAN in <code>~/.local</code> stays as it is,</strong> with its operator permissions and its open sessions. The new one goes to <code>~/.local/kovan-0.9.0-alpha.25</code> beside it, and <a href="#update-from-an-older-version">Update from an older version</a> says how to change over. To choose the folder yourself, end the command with <code>| KOVAN_PREFIX=&quot;$HOME/.local/kovan-09&quot; sh</code> in place of <code>| sh</code>.</p>
+<p><strong>Another KOVAN in <code>~/.local</code> stays as it is,</strong> with its operator permissions and its open sessions. The new one goes to <code>~/.local/kovan-0.9.0-alpha.26</code> beside it, and <a href="#update-from-an-older-version">Update from an older version</a> says how to change over. To choose the folder yourself, end the command with <code>| KOVAN_PREFIX=&quot;$HOME/.local/kovan-09&quot; sh</code> in place of <code>| sh</code>.</p>
 <p><strong>You know this command from before?</strong> It used to build KOVAN from its source. That way is still there, as <a href="#install-from-source"><code>--from-source</code></a>. The script never goes from the one to the other by itself.</p>
 <h2 id="install-from-source">Install from source <a class="here" href="#install-from-source" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>For a computer without a ready program, or if you would rather build it yourself. After installing the prerequisites below, run <code>bash Install.command</code> in your checkout, or give the same script the word <code>--from-source</code>. It downloads <a href="https://github.com/umitkacar/kovan-z/commit/500799acb8e4a24cd98a390c88dded6187857fa6">0.9.0-alpha.25 at 500799ac</a>, checks the archive SHA-256, builds KOVAN and tmux, and installs under <code>~/.local</code>. The installer never edits your shell profile or overwrites an unrelated installation.</p>
+<p>For a computer without a ready program, or if you would rather build it yourself. After installing the prerequisites below, run <code>bash Install.command</code> in your checkout, or give the same script the word <code>--from-source</code>. It downloads <a href="https://github.com/umitkacar/kovan-z/commit/e227d95eb9e8064d5e317b071d0f1494408235c6">0.9.0-alpha.26 at e227d95e</a>, checks the archive SHA-256, builds KOVAN and tmux, and installs under <code>~/.local</code>. The installer never edits your shell profile or overwrites an unrelated installation.</p>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/umitkacar/kovan-z/main/install.sh | sh -s -- --from-source
 </code></pre>
 <p>If the script says <code>Cannot fetch</code> followed by <code>Nothing was installed</code>, it could not download the KOVAN source or the tmux archive. Retry later with the latest <code>install.sh</code> from the main branch. If the first <code>curl</code> fails to fetch the script itself, the script cannot print that message. Look for <code>Verified installation:</code> and the executable path before using the new copy.</p>
@@ -118,7 +118,7 @@ bash Install.command
 &quot;$HOME/.local/bin/kovan&quot; demo
 </code></pre>
 <p>The <a href="https://github.com/umitkacar/kovan-z/blob/main/Install.command">installer</a> checks the bundled tmux sources, fetches locked Rust dependencies, builds the pair and installs it under <code>~/.local</code>. When the Rust dependencies are there from an earlier build, <code>CARGO_NET_OFFLINE=true bash Install.command</code> builds without a network. If you want the short command in the current shell, run <code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code>; for each new terminal, add the same line to <code>~/.zshrc</code> (macOS) or <code>~/.bashrc</code> (Ubuntu). The installer edits no shell files.</p>
-<p>To keep another version intact, specify a fresh absolute prefix, for example <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. The 0.9.0-alpha.25 checkout installer can continue an interrupted copy. Run the same installer again: it completes a file at its own target path when all bytes of that file equal the start of the file that belongs there. Every other different file is refused, an empty one too. Use <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> to check which copy you are running.</p>
+<p>To keep another version intact, specify a fresh absolute prefix, for example <code>bash Install.command &quot;$HOME/.local/kovan-09&quot;</code>. The 0.9.0-alpha.26 checkout installer can continue an interrupted copy. Run the same installer again: it completes a file at its own target path when all bytes of that file equal the start of the file that belongs there. Every other different file is refused, an empty one too. Use <code>&quot;$HOME/.local/kovan-09/bin/kovan&quot; --version</code> to check which copy you are running.</p>
 <h2 id="check-the-signature">Check the signature <a class="here" href="#check-the-signature" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A release has a list of its files, <code>SHA256SUMS</code>, and the owner's signature of that list, <code>SHA256SUMS.sig</code>. Together they show that the files are the ones the owner released. Take the key from this repository and not from the place of the download. <code>ssh-keygen</code> is part of macOS; on Ubuntu it comes with <code>openssh-client</code>.</p>
 <p>The key has the fingerprint <code>SHA256:Dbc3BOto8JBui3lET8jj9AwXvwK+PLCUwjLO1ZLzh+o</code>. In the folder with the downloaded files:</p>
@@ -130,7 +130,7 @@ ssh-keygen -Y verify -f kovan-signers -I kovan-release -n kovan-release -s SHA25
 <p>The <code>install.sh</code> of a release makes the same check before it installs anything. It cannot vouch for itself, so check it here first if you did not get it from this repository. The <a href="#install-with-one-command">one command</a> carries the digest of that installer and compares it for you. With <code>--from-source</code> the script builds a pinned revision and does not use the signature.</p>
 <h2 id="install-a-native-archive">Install a native archive <a class="here" href="#install-a-native-archive" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Match the OS, processor and runtime libraries. The Mac package is for Apple Silicon. It was tried on macOS 26 only; older versions are not proven. Keep the archive and its matching SHA-256 file together. Verify the checksum against a trusted source. The checksum detects corruption and does not authenticate the publisher.</p>
-<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.25-$(uname -s)-$(uname -m)&quot;
+<pre><code class="language-sh">name=&quot;kovan-0.9.0-alpha.26-$(uname -s)-$(uname -m)&quot;
 shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
   tar -xzf &quot;$name.tar.gz&quot; &amp;&amp;
   bash &quot;$name/Install.command&quot;
@@ -142,22 +142,22 @@ shasum -a 256 -c &quot;$name.tar.gz.sha256&quot; &amp;&amp;
 <p>For Ubuntu 24.04 on a computer with an Intel or AMD processor. KOVAN runs in the terminal, so the package puts no icon into your applications. <a href="https://github.com/umitkacar/kovan-z/blob/main/README.md">Hive-Z Desktop</a>, the window of its own, is in testing and has no download yet.</p>
 <p><strong>1. Download.</strong> Open a terminal with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. <code>dpkg --print-architecture</code> has to answer <code>amd64</code>. These lines make a folder and fetch four files into it: the package, its checksum, the list of all files of the release, and the signature of that list.</p>
 <pre><code class="language-sh">mkdir -p ~/kovan-download &amp;&amp; cd ~/kovan-download
-release=https://github.com/umitkacar/kovan-z/releases/download/v0.9.0-alpha.25
-wget &quot;$release/kovan_0.9.0-alpha.25-1_amd64.deb&quot; \
-  &quot;$release/kovan_0.9.0-alpha.25-1_amd64.deb.sha256&quot; \
+release=https://github.com/umitkacar/kovan-z/releases/download/v0.9.0-alpha.26
+wget &quot;$release/kovan_0.9.0-alpha.26-1_amd64.deb&quot; \
+  &quot;$release/kovan_0.9.0-alpha.26-1_amd64.deb.sha256&quot; \
   &quot;$release/SHA256SUMS&quot; &quot;$release/SHA256SUMS.sig&quot;
 </code></pre>
-<p>With a browser instead: the four files stand under <strong>Assets</strong> of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.25">alpha.25</a>. Save them in one empty folder and open a terminal there.</p>
+<p>With a browser instead: the four files stand under <strong>Assets</strong> of <a href="https://github.com/umitkacar/kovan-z/releases/tag/v0.9.0-alpha.26">alpha.26</a>. Save them in one empty folder and open a terminal there.</p>
 <p><strong>2. Check.</strong> Run the lines of <a href="#check-the-signature">Check the signature</a> in the same terminal. Go on only when you read <code>Good &quot;kovan-release&quot; signature</code>, and <code>OK</code> behind the package.</p>
 <p><strong>3. Install.</strong> <code>sudo</code> asks for the password of your computer and shows nothing while you type it.</p>
-<pre><code class="language-sh">file=kovan_0.9.0-alpha.25-1_amd64.deb
+<pre><code class="language-sh">file=kovan_0.9.0-alpha.26-1_amd64.deb
 sha256sum -c &quot;$file.sha256&quot; &amp;&amp;
   sudo apt install &quot;./$file&quot;
 </code></pre>
 <p>Wait for APT to finish. The notice <code>N: Download is performed unsandboxed</code> means APT used root to read the local file. Continue only if installation succeeded. Run this next command separately, after the password prompt has gone.</p>
 <pre><code class="language-sh">/usr/bin/kovan --version
 </code></pre>
-<p>The version line should begin with <code>kovan 0.9.0-alpha.25</code>.</p>
+<p>The version line should begin with <code>kovan 0.9.0-alpha.26</code>.</p>
 <p><strong>4. Open it.</strong> You need no account for this, and no agent.</p>
 <pre><code class="language-sh">mkdir -p ~/my-project &amp;&amp; cd ~/my-project
 /usr/bin/kovan start
@@ -199,7 +199,7 @@ sha256sum -c &quot;$file.sha256&quot; &amp;&amp;
 </tbody>
 </table></div>
 <h3 id="with-kovan-update">With kovan update <a class="here" href="#with-kovan-update" aria-hidden="true" tabindex="-1">#</a></h3>
-<p>This command is new in 0.9.0-alpha.24. It has been tried on Linux and on a Mac with Apple Silicon, with releases made for the trial. On Linux a test copy with a lower number has also fetched a published release from its public address and changed to it, while work went on. Nobody has gone from one published version to the next this way yet. If it does not work for you, leave your KOVAN as it is and put the new version <a href="#beside-the-one-you-have">beside it</a>.</p>
+<p>This command is new in 0.9.0-alpha.24. It has gone from the published 0.9.0-alpha.24 to the published 0.9.0-alpha.25 over the public address, and back with <code>--back</code>, on Linux and on a Mac with Apple Silicon, while work went on. If it does not work for you, leave your KOVAN as it is and put the new version <a href="#beside-the-one-you-have">beside it</a>.</p>
 <ol>
 <li>
 <p>Type it in a terminal:</p>
@@ -210,9 +210,9 @@ sha256sum -c &quot;$file.sha256&quot; &amp;&amp;
 <li>
 <p>Read what it shows, and answer. For example:</p>
 <pre><code class="language-text">Asking which version is the newest …
-Fetching and checking KOVAN 0.9.0-alpha.25 …
+Fetching and checking KOVAN 0.9.0-alpha.26 …
 
-KOVAN 0.9.0-alpha.24 → 0.9.0-alpha.25
+KOVAN 0.9.0-alpha.25 → 0.9.0-alpha.26
 /home/you/.local/bin/kovan
 What runs goes on: servers, agents and open windows stay.
 Change to the new version? y/n:
@@ -236,8 +236,8 @@ Change to the new version? y/n:
 <p>The one command and <code>Install.command</code> never replace a program that is there. The one command puts the new version beside it, and the word <code>kovan</code> goes on starting the older one. To change over, put the older program aside and the new one in its place. Nothing has to be closed: agents, shells and the tmux server run on, and your records in <code>~/.local/state/kovan/</code> stay where they are.</p>
 <ol>
 <li>
-<p>Run the <a href="#install-with-one-command">one command</a>. Behind <code>Verified installation:</code> it names the new program, here <code>~/.local/kovan-0.9.0-alpha.25/bin/kovan</code>. If it is another one, put its folder, without <code>/bin/kovan</code>, into the first line here. Both files are copied before anything is moved, so a wrong name or a full disk leaves the older version as it is, and a second run changes nothing:</p>
-<pre><code class="language-sh">new=&quot;$HOME/.local/kovan-0.9.0-alpha.25&quot;
+<p>Run the <a href="#install-with-one-command">one command</a>. Behind <code>Verified installation:</code> it names the new program, here <code>~/.local/kovan-0.9.0-alpha.26/bin/kovan</code>. If it is another one, put its folder, without <code>/bin/kovan</code>, into the first line here. Both files are copied before anything is moved, so a wrong name or a full disk leaves the older version as it is, and a second run changes nothing:</p>
+<pre><code class="language-sh">new=&quot;$HOME/.local/kovan-0.9.0-alpha.26&quot;
 old=&quot;$HOME/.local/kovan-before&quot;
 bin=&quot;$HOME/.local/bin&quot; lib=&quot;$HOME/.local/lib/kovan&quot;
 &quot;$new/bin/kovan&quot; --version &amp;&amp; ! cmp -s &quot;$new/bin/kovan&quot; &quot;$bin/kovan&quot; &amp;&amp; mkdir -p &quot;$old/bin&quot; &quot;$old/lib/kovan&quot; &amp;&amp;
@@ -249,7 +249,7 @@ bin=&quot;$HOME/.local/bin&quot; lib=&quot;$HOME/.local/lib/kovan&quot;
 <p>The last line has to show the new version. Then see whether the program is complete:</p>
 <pre><code class="language-sh">&quot;$bin/kovan&quot; doctor --json | grep -o '&quot;ready&quot;:true'
 </code></pre>
-<p>It has to print <code>&quot;ready&quot;:true</code>. If the version is another one, or if this prints nothing, stop here and do not refresh the sidebars; a message above may say why. The new version is still complete in the folder of the first line. Start it there with <code>&quot;$new/bin/kovan&quot;</code>, here <code>~/.local/kovan-0.9.0-alpha.25/bin/kovan</code>.</p>
+<p>It has to print <code>&quot;ready&quot;:true</code>. If the version is another one, or if this prints nothing, stop here and do not refresh the sidebars; a message above may say why. The new version is still complete in the folder of the first line. Start it there with <code>&quot;$new/bin/kovan&quot;</code>, here <code>~/.local/kovan-0.9.0-alpha.26/bin/kovan</code>.</p>
 </li>
 <li>
 <p>Run <code>&quot;$bin/kovan&quot; open --all</code> to refresh the sidebars on the KOVAN server. For another server use <code>&quot;$bin/kovan&quot; -L NAME open --all</code>. This keeps the widths and focus. If a sidebar has the keys, finish typing, move to a working pane and run the command again. It also opens missing sidebars unless you <a href="../kovan/settings.html">turned them off</a>. To restart an open interactive desk, press <strong>F9</strong> to reach the list, then <strong>q</strong>, and open the desk again.</p>
@@ -345,6 +345,6 @@ make check-deb
 </article><div class="steps"><a class="next" href="../kovan/from-zero.html"><small>Next</small>From zero</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/install.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#install-with-one-command">Install with one command</a><a class="h2" href="#install-from-source">Install from source</a><a class="h2" href="#check-the-signature">Check the signature</a><a class="h2" href="#install-a-native-archive">Install a native archive</a><a class="h2" href="#install-a-local-ubuntu-package">Install a local Ubuntu package</a><a class="h2" href="#update-from-an-older-version">Update from an older version</a><a class="h3" href="#with-kovan-update">With kovan update</a><a class="h3" href="#beside-the-one-you-have">Beside the one you have</a><a class="h3" href="#by-hand">By hand</a><a class="h3" href="#the-ubuntu-package-and-a-copy-of-your-own">The Ubuntu package and a copy of your own</a><a class="h2" href="#remove-kovan">Remove KOVAN</a><a class="h2" href="#build-and-verify-packages">Build and verify packages</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.25</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.26</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>
