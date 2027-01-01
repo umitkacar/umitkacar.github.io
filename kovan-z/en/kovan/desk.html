@@ -148,7 +148,25 @@ kovan -L kovan desk --interactive --groups teams.toml
 keyboard = true
 </code></pre>
 <p>Run <code>kovan -S /absolute/path/to/your/socket desk --operator --groups teams.toml</code> outside tmux. The initial focus is on the list to protect existing drafts. Click a pane or press <strong>Enter</strong> to type on the right. <strong>F9</strong> returns to the list. <strong>F10</strong> focuses the current terminal. Other clients sharing that session can see focus changes.</p>
-<p>Only use this on a trusted local account. The grant applies to the whole socket and is checked at launch. End the desk before revoking the grant. Ordinary <code>desk</code>, <code>--monitor</code>, <code>--interactive</code> and SSH machine policies stay unchanged.</p>
+<p>Only use this on a trusted local account. The grant applies to the whole socket. It changes nothing for an ordinary <code>desk</code>, <code>--monitor</code>, <code>--interactive</code> and the policies of SSH machines.</p>
+<h4 id="take-the-right-away-again">Take the right away again</h4>
+<p>Since 0.9.0-alpha.25 KOVAN looks at the file once a second for as long as the terminal is open, and not only at launch.</p>
+<ul>
+<li><strong>To end it,</strong> remove the file or write <code>keyboard = false</code> into it. The open terminal closes by itself and says why. That takes one to two seconds when the file says no, and a few seconds when the file is gone, is not valid or is not private any more.</li>
+<li><strong>To change the file and go on typing,</strong> write the new one beside it, with mode <code>0600</code>, and lay it over the old one: <code>mv operator.toml.new operator.toml</code>. Do not take the old one away first: a few seconds without a file are a no.</li>
+<li><strong>What goes on:</strong> the session and the programs in it. KOVAN closes this one terminal, and no session and no server. If you were typing when it closed, look at the last line and at what came last before you send it again.</li>
+<li><strong>Then</strong> the list says <code>Terminal ended. Close: F9, then q</code>. Press <strong>F9</strong>, then <strong>q</strong>.</li>
+</ul>
+<p>In <code>desk --interactive</code> the whole window, which <strong>F9</strong> then <strong>w</strong> opens, closes in the same way when <code>activity.toml</code> begins to name that server, or is not valid any more. The view of a single pane asks before each key instead, and ends at the next one.</p>
+<p>Behind <code>su</code> to another account KOVAN cannot open your terminal a second time, so some things are as with tmux alone. On Linux a server that stood still while the right went has answered again each time. On a Mac this has not been tried behind <code>su</code>; with tmux alone such a server has stayed silent there. Log in to that account itself, in a terminal of its own, and open the desk there.</p>
+<p>When tmux stands still while the right goes, and goes on again in that moment, the prompt comes back after about 30 seconds without a key. Each key begins them anew, so leave the keyboard alone until it is there.</p>
+<p>A desk that an older KOVAN has opened looks at the file at launch only, also when you have updated since. End that desk before you take its right away.</p>
+<p>The file is a rule among people who share this account and no wall: whoever can log in there can type with tmux alone.</p>
+<h4 id="count-the-attached-terminals">Count the attached terminals</h4>
+<pre><code class="language-sh">kovan -S /absolute/path/to/your/socket desk --clients
+</code></pre>
+<p>It says how many terminals are attached to this server now, in every session and also those that only look. For the server of <code>kovan start</code>, write <code>kovan -L kovan desk --clients</code>. It counts terminals and not people: one person can have several open. What each answer means stands in the <a href="../kovan/cli.html#desk---clients">CLI reference</a>.</p>
+<p><strong>A zero does not say that nobody can type there.</strong> The view of a single pane is not counted; it asks for the right before each key. Nor is a terminal that somebody has suspended; it can come back.</p>
 <h3 id="keys-on-every-desk">Keys on every desk <a class="here" href="#keys-on-every-desk" aria-hidden="true" tabindex="-1">#</a></h3>
 <div class="table"><table role="table">
 <thead>
@@ -405,6 +423,6 @@ kovan desk --machines machines.toml --mesh
 </article><div class="steps"><a class="prev" href="../kovan/keyboard.html"><small>Before</small>Keyboard reference</a><a class="next" href="../kovan/machines.html"><small>Next</small>Live machine desk</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/desk.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#which-desk-do-i-want">Which desk do I want?</a><a class="h2" href="#start-a-desk">Start a desk</a><a class="h2" href="#use-the-desk">Use the desk</a><a class="h3" href="#why-are-there-two-lists">Why are there two lists?</a><a class="h3" href="#local-operator-keyboard">Local operator keyboard</a><a class="h3" href="#keys-on-every-desk">Keys on every desk</a><a class="h2" href="#states">States</a><a class="h3" href="#what-an-agent-asks">What an agent asks</a><a class="h3" href="#label-a-pane">Label a pane</a><a class="h2" href="#groups-file">Groups file</a><a class="h3" href="#full-example">Full example</a><a class="h2" href="#machine-desk">Machine desk</a><a class="h2" href="#read-only-monitor">Read-only monitor</a><a class="h2" href="#related">Related</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.25</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

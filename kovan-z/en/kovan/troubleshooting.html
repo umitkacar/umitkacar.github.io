@@ -177,6 +177,26 @@ kovan -L default -t work list
 <td role="cell" data-label="Fix">Set <code>XDG_RUNTIME_DIR</code> or <code>HOME</code>, and check <code>$XDG_RUNTIME_DIR/kovan/</code></td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="Message or symptom"><code>The right to type here no longer holds, so this terminal was closed. What runs in it goes on.</code></td>
+<td role="cell" data-label="Cause">The owner's file (<code>operator.toml</code>, <code>machine-operator.toml</code> or <code>activity.toml</code>) no longer lets you type there, or it was away for a few seconds</td>
+<td role="cell" data-label="Fix">The session and its programs go on. Were you typing? Look at the last line and at what came last before you send it again. Ask the owner of that installation for the right. <a href="../kovan/desk.html#take-the-right-away-again">How the file is changed</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Message or symptom">After your right to type was taken away, the prompt does not come back</td>
+<td role="cell" data-label="Cause">tmux had stood still and went on again in that moment, and KOVAN waits until nobody types</td>
+<td role="cell" data-label="Fix">Leave the keyboard alone for about 30 seconds. Each key begins them anew</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Message or symptom"><code>Terminal ended. Close: F9, then q</code></td>
+<td role="cell" data-label="Cause">The terminal on the right is over; the desk itself still stands</td>
+<td role="cell" data-label="Fix">Press <strong>F9</strong>, then <strong>q</strong>, and open the desk again</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Message or symptom"><code>This desk was opened by an older KOVAN. Press F9, then q to close it, and open it again.</code></td>
+<td role="cell" data-label="Cause">KOVAN was updated while the desk was open</td>
+<td role="cell" data-label="Fix">Do what it says. Your sessions go on</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="Message or symptom"><code>Waiting for terminal</code> · <code>Ambiguous client</code> · <code>Unexpected desk layout</code></td>
 <td role="cell" data-label="Cause">The private desk layout was changed from outside</td>
 <td role="cell" data-label="Fix">Close the desk with <strong>q</strong> and start it again</td>
@@ -397,6 +417,11 @@ without that emoji. We know no way round it yet.</p>
 <td role="cell" data-label="Message"><code>Pane in copy mode. Exit copy mode in its terminal first.</code></td>
 <td role="cell" data-label="Cause">The pane chosen in Home is in copy mode</td>
 <td role="cell" data-label="Fix">Leave copy mode in that pane</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Message"><code>Your last input may not have arrived. Reopen the view and check the prompt and recent output before sending it again.</code></td>
+<td role="cell" data-label="Cause">The view ended because tmux did not answer, and KOVAN had not yet seen a picture behind what you typed or pasted last</td>
+<td role="cell" data-label="Fix">Do what it says. Your input can have arrived all the same, so look before you send it again</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Message"><code>the tmux server did not answer in time</code></td>
@@ -925,6 +950,6 @@ without that emoji. We know no way round it yet.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Before</small>Live events of Claude Code and Codex</a><a class="next" href="../kovan/iterm2.html"><small>Next</small>iTerm2 front end</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/troubleshooting.md">The text of this page on GitHub</a></p></main>
 <aside aria-label="On this page"><b>On this page</b><a class="h2" href="#i-can-see-a-terminal-but-cannot-type">I can see a terminal but cannot type</a><a class="h2" href="#the-sidebar-disappears">The sidebar disappears</a><a class="h2" href="#the-desk-does-not-start">The desk does not start</a><a class="h2" href="#groups-file-errors">Groups file errors</a><a class="h2" href="#text-is-too-small">Text is too small</a><a class="h2" href="#an-emoji-is-missing-and-the-rest-of-its-row-stands-two-columns-to-the-left">An emoji is missing and the rest of its row stands two columns to the left</a><a class="h2" href="#an-active-agent-looks-idle-or-unknown">An active agent looks idle or unknown</a><a class="h2" href="#session-and-target-errors">Session and target errors</a><a class="h2" href="#task-and-lane-errors">Task and lane errors</a><a class="h2" href="#wait-or-inbox-returned-an-error">Wait or inbox returned an error</a><a class="h2" href="#handoff-errors">Handoff errors</a><a class="h2" href="#interrupted-handoff">Interrupted handoff</a><a class="h2" href="#flow-errors">Flow errors</a><a class="h2" href="#machine-errors">Machine errors</a><a class="h2" href="#build-and-install-problems">Build and install problems</a><a class="h2" href="#browser-ssh-and-snapshot-problems">Browser, SSH and snapshot problems</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">The phone app 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.25</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Privacy</a></p></footer>
 </body>
 </html>

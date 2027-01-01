@@ -177,6 +177,26 @@ kovan -L default -t work list
 <td role="cell" data-label="Çözüm"><code>XDG_RUNTIME_DIR</code> ya da <code>HOME</code> ayarlayın ve <code>$XDG_RUNTIME_DIR/kovan/</code> klasörünü denetleyin</td>
 </tr>
 <tr role="row">
+<td role="cell" data-label="İleti ya da belirti"><code>Buraya yazma izni artık geçerli değil, bu yüzden bu terminal kapatıldı. İçinde çalışanlar sürüyor.</code> (<code>The right to type here no longer holds …</code>)</td>
+<td role="cell" data-label="Nedeni">Sahibinin dosyası (<code>operator.toml</code>, <code>machine-operator.toml</code> ya da <code>activity.toml</code>) orada yazmanıza artık izin vermiyor ya da dosya birkaç saniye yerinde yoktu</td>
+<td role="cell" data-label="Çözüm">Oturum ve içindeki programlar sürer. O sırada yazıyorduysanız yeniden göndermeden önce son satıra ve son çıktıya bakın. İzni o kurulumun sahibinden isteyin. <a href="../../en/kovan/desk.html#take-the-right-away-again">Dosya nasıl değiştirilir</a> (İngilizce)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="İleti ya da belirti">Yazma izniniz kaldırıldıktan sonra komut satırı geri gelmiyor</td>
+<td role="cell" data-label="Nedeni">tmux durmuştu ve tam o anda yeniden çalışmaya başladı; KOVAN kimsenin yazmamasını bekliyor</td>
+<td role="cell" data-label="Çözüm">Yaklaşık 30 saniye hiçbir tuşa basmayın. Her tuş süreyi yeniden başlatır</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="İleti ya da belirti"><code>Terminal bitti. Kapat: F9, sonra q</code> (<code>Terminal ended. Close: F9, then q</code>)</td>
+<td role="cell" data-label="Nedeni">Sağdaki terminal sona erdi; masa duruyor</td>
+<td role="cell" data-label="Çözüm"><strong>F9</strong>, sonra <strong>q</strong> tuşuna basın ve masayı yeniden açın</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="İleti ya da belirti"><code>Bu masa daha eski bir KOVAN ile açıldı. F9, sonra q ile kapatıp yeniden açın.</code> (<code>This desk was opened by an older KOVAN …</code>)</td>
+<td role="cell" data-label="Nedeni">Masa açıkken KOVAN güncellendi</td>
+<td role="cell" data-label="Çözüm">Yazdığını yapın. Oturumlarınız sürer</td>
+</tr>
+<tr role="row">
 <td role="cell" data-label="İleti ya da belirti"><code>Waiting for terminal</code> · <code>Ambiguous client</code> · <code>Unexpected desk layout</code></td>
 <td role="cell" data-label="Nedeni">Masanın özel düzeni dışarıdan değiştirildi</td>
 <td role="cell" data-label="Çözüm">Masayı <strong>q</strong> ile kapatıp yeniden başlatın</td>
@@ -397,6 +417,11 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 <td role="cell" data-label="İleti"><code>Panel kopyalama kipinde. Önce kendi terminalinde bu kipten çıkın.</code> (<code>Pane in copy mode. Exit copy mode in its terminal first.</code>)</td>
 <td role="cell" data-label="Nedeni">Ana ekranda seçilen panel kopyalama kipinde</td>
 <td role="cell" data-label="Çözüm">O panelde kopyalama kipinden çıkın</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="İleti"><code>Son gönderdikleriniz ulaşmamış olabilir. Yeniden göndermeden önce görünümü yeniden açın, yazı satırına ve son çıktıya bakın.</code> (<code>Your last input may not have arrived …</code>)</td>
+<td role="cell" data-label="Nedeni">tmux yanıt vermediği için görünüm kapandı; KOVAN, son yazdığınızın ya da yapıştırdığınızın ardından yeni bir görüntü almamıştı</td>
+<td role="cell" data-label="Çözüm">Yazdığını yapın. Gönderdikleriniz yine de ulaşmış olabilir; yeniden göndermeden önce bakın</td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="İleti"><code>the tmux server did not answer in time</code></td>
@@ -925,6 +950,6 @@ düzelir. Henüz bir çaresini bilmiyoruz.</p>
 </article><div class="steps"><a class="prev" href="../kovan/live-events.html"><small>Önceki</small>Claude Code ve Codex&#x27;in canlı olayları</a><a class="next" href="../kovan/iterm2.html"><small>Sonraki</small>iTerm2 ön yüzü</a></div><p class="small"><a href="https://github.com/umitkacar/kovan-z/blob/main/docs/tr/troubleshooting.md">Bu sayfanın metni GitHub'da</a></p></main>
 <aside aria-label="Bu sayfada"><b>Bu sayfada</b><a class="h2" href="#bir-terminal-görüyorum-ama-yazamıyorum">Bir terminal görüyorum ama yazamıyorum</a><a class="h2" href="#kenar-çubuğu-kayboluyor">Kenar çubuğu kayboluyor</a><a class="h2" href="#masa-açılmıyor">Masa açılmıyor</a><a class="h2" href="#grup-dosyası-hataları">Grup dosyası hataları</a><a class="h2" href="#yazı-çok-küçük">Yazı çok küçük</a><a class="h2" href="#bir-emoji-görünmüyor-ve-satırın-gerisi-iki-sütun-solda-duruyor">Bir emoji görünmüyor ve satırın gerisi iki sütun solda duruyor</a><a class="h2" href="#çalışan-bir-ajan-boşta-ya-da-bilinmiyor-görünüyor">Çalışan bir ajan boşta ya da bilinmiyor görünüyor</a><a class="h2" href="#oturum-ve-hedef-hataları">Oturum ve hedef hataları</a><a class="h2" href="#görev-ve-sütun-hataları">Görev ve sütun hataları</a><a class="h2" href="#wait-ya-da-inbox-hata-verdi">Wait ya da inbox hata verdi</a><a class="h2" href="#devir-hataları">Devir hataları</a><a class="h2" href="#yarıda-kalan-devir">Yarıda kalan devir</a><a class="h2" href="#flow-hataları">Flow hataları</a><a class="h2" href="#makine-hataları">Makine hataları</a><a class="h2" href="#derleme-ve-kurulum-sorunları">Derleme ve kurulum sorunları</a><a class="h2" href="#tarayıcı-ssh-ve-anlık-görüntü-sorunları">Tarayıcı, SSH ve anlık görüntü sorunları</a></aside>
 </div>
-<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.24</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
+<footer><p><a href="https://github.com/umitkacar/kovan-z-app">Telefon uygulaması 1.2.0</a> (Apache 2.0) · <a href="https://github.com/umitkacar/kovan-z">KOVAN 0.9.0-alpha.25</a> (<a href="https://github.com/umitkacar/kovan-z/blob/main/NOTICE">MIT</a>) · <a href="../privacy.html">Gizlilik</a></p></footer>
 </body>
 </html>
